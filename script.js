@@ -1,7 +1,7 @@
 const projects = {
   jannaMisr: {
     location: { ar: "دمياط الجديدة – جنة مصر", en: "Janna Misr, New Damietta" },
-    title: { ar: "مطبخ ووحدات حمامات وتجهيزات داخلية متكاملة", en: "Bespoke kitchen, bathroom vanities and TV wall" },
+    title: { ar: "تفاصيل متكاملة لبيت عصري", en: "A cohesive modern home" },
     description: {
       ar: "مشروع سكني في جنة مصر بمدينة دمياط الجديدة، يجمع مطبخًا بواجهات فاتحة وتشطيبات خشبية دافئة، ووحدات حمامات معلقة بأسطح حجرية، ووحدة تلفزيون مع تجاليد خشبية رأسية ووحدة عرض زجاجية مضاءة. تفاصيل متناسقة تجمع الأناقة مع الاستغلال العملي للمساحات.",
       en: "A residential interior project in Janna Misr, New Damietta, featuring a light-toned contemporary kitchen with warm wood accents, floating stone-top bathroom vanities, and a bespoke TV wall with vertical timber slats and an illuminated glass display."
@@ -168,6 +168,7 @@ function renderDialog() {
   if (project.video && video.getAttribute("src") !== project.video) video.src = project.video;
   if (!project.video) { video.pause(); video.removeAttribute("src"); video.load(); }
   document.querySelector("#dialog-video-label").textContent = lang === "ar" ? "شاهد تفاصيل المشروع" : "Watch the project tour";
+  dialogImage.style.objectFit = activeProject === "jannaMisr" ? "contain" : "cover";
   dialogImage.src = `${project.images[activeImage]}`;
   dialogImage.alt = `${project.title[lang]} — ${activeImage + 1}`;
   dialogTitle.textContent = project.title[lang];

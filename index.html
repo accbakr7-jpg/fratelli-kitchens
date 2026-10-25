@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2b1f'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20260925-2">
+  <link rel="stylesheet" href="style.css?v=20261025-1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -138,7 +138,14 @@
       </div>
 
       <div class="project-grid">
-        <button class="project-card project-card-featured reveal" type="button" data-project="madinaty">
+
+        <button class="project-card project-card-featured reveal" type="button" data-project="jannaMisr">
+          <img src="janna-misr-tv-03.webp" alt="مشروع جنة مصر بدمياط الجديدة - وحدة تلفزيون وتجاليد خشبية" width="1280" height="960" loading="lazy">
+          <span class="project-overlay"></span><span class="project-index">09</span>
+          <span class="project-info"><small class="lang-ar">دمياط الجديدة – جنة مصر</small><small class="lang-en">Janna Misr · New Damietta</small><strong class="lang-ar">مطبخ ووحدات حمامات وتجهيزات داخلية</strong><strong class="lang-en">Kitchen, vanities &amp; bespoke interiors</strong><i aria-hidden="true">↗</i></span>
+        </button>
+
+        <button class="project-card reveal" type="button" data-project="madinaty">
           <img src="madinaty-01.webp" alt="مطبخ مدينتي" width="1200" height="1600" loading="lazy">
           <span class="project-overlay"></span>
           <span class="project-index">01</span>
@@ -329,12 +336,13 @@
         <p class="eyebrow"><span></span><span id="dialog-location"></span></p>
         <h2 id="dialog-title"></h2>
         <p id="dialog-description"></p>
+        <div id="dialog-video-wrap" hidden><p class="eyebrow" id="dialog-video-label"></p><video id="dialog-video" controls playsinline preload="none" poster="janna-misr-tv-03.webp"></video></div>
         <div class="dialog-thumbnails" id="dialog-thumbnails"></div>
         <a class="button button-gold" href="#quote" id="dialog-cta"><span class="lang-ar">أريد مشروعًا مشابهًا</span><span class="lang-en">I want something similar</span></a>
       </div>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261002-1"></script>
+  <script src="script.js?v=20261025-1"></script>
 </body>
 </html>

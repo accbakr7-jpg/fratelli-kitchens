@@ -1,4 +1,15 @@
 const projects = {
+  jannaMisr: {
+    location: { ar: "دمياط الجديدة – جنة مصر", en: "Janna Misr, New Damietta" },
+    title: { ar: "مطبخ ووحدات حمامات وتجهيزات داخلية متكاملة", en: "Bespoke kitchen, bathroom vanities and TV wall" },
+    description: {
+      ar: "مشروع سكني في جنة مصر بمدينة دمياط الجديدة، يجمع مطبخًا بواجهات فاتحة وتشطيبات خشبية دافئة، ووحدات حمامات معلقة بأسطح حجرية، ووحدة تلفزيون مع تجاليد خشبية رأسية ووحدة عرض زجاجية مضاءة. تفاصيل متناسقة تجمع الأناقة مع الاستغلال العملي للمساحات.",
+      en: "A residential interior project in Janna Misr, New Damietta, featuring a light-toned contemporary kitchen with warm wood accents, floating stone-top bathroom vanities, and a bespoke TV wall with vertical timber slats and an illuminated glass display."
+    },
+    video: "janna-misr-project.mp4",
+    images: ["janna-misr-tv-03.webp", "janna-misr-tv-01.webp", "janna-misr-tv-02.webp", "janna-misr-kitchen-01.webp", "janna-misr-bathroom-01.webp", "janna-misr-bathroom-02.webp", "janna-misr-bathroom-03.webp", "janna-misr-bathroom-04.webp", "janna-misr-bathroom-05.webp", "janna-misr-bathroom-06.webp"]
+  },
+
   madinaty: {
     location: { ar: "مدينتي", en: "Madinaty" },
     title: { ar: "مطبخ مودرن فاخر بجزيرة مركزية", en: "Luxury modern kitchen with island" },
@@ -151,6 +162,12 @@ function renderDialog() {
   const lang = currentLanguage();
   const project = projects[activeProject];
   if (!project) return;
+  const videoWrap = document.querySelector("#dialog-video-wrap");
+  const video = document.querySelector("#dialog-video");
+  videoWrap.hidden = !project.video;
+  if (project.video && video.getAttribute("src") !== project.video) video.src = project.video;
+  if (!project.video) { video.pause(); video.removeAttribute("src"); video.load(); }
+  document.querySelector("#dialog-video-label").textContent = lang === "ar" ? "شاهد تفاصيل المشروع" : "Watch the project tour";
   dialogImage.src = `${project.images[activeImage]}`;
   dialogImage.alt = `${project.title[lang]} — ${activeImage + 1}`;
   dialogTitle.textContent = project.title[lang];
@@ -197,7 +214,7 @@ document.querySelector(".dialog-next").addEventListener("click", () => {
   renderDialog();
 });
 document.querySelector("#dialog-cta").addEventListener("click", () => dialog.close());
-dialog.addEventListener("close", () => { document.body.style.overflow = ""; activeProject = null; });
+dialog.addEventListener("close", () => { document.querySelector("#dialog-video").pause(); document.body.style.overflow = ""; activeProject = null; });
 dialog.addEventListener("click", (event) => {
   const bounds = dialog.getBoundingClientRect();
   const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;

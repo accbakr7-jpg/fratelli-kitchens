@@ -1,4 +1,13 @@
 const projects = {
+  baytWatan: {
+    location: { ar: "بيت وطن – دمياط الجديدة", en: "Bayt Watan, New Damietta" },
+    title: { ar: "مطبخ بيت وطن بدمياط الجديدة", en: "Bayt Watan kitchen in New Damietta" },
+    description: {
+      ar: "مطبخ بتوزيع على ثلاثة جوانب، وواجهات لامعة بلون هادئ، وأسطح عمل سوداء. تضيف وحدات العرض الزجاجية والإضاءة الدافئة تفاصيل عملية وأنيقة إلى المساحة.",
+      en: "A three-sided kitchen with soft-toned glossy cabinetry and black worktops. Glass display units and warm lighting bring practical, refined details to the space."
+    },
+    images: ["bayt-watan-kitchen-01.jpg", "bayt-watan-kitchen-02.jpg", "bayt-watan-kitchen-03.jpg"]
+  },
   jannaMisr: {
     location: { ar: "دمياط الجديدة – جنة مصر", en: "Janna Misr, New Damietta" },
     title: { ar: "تفاصيل متكاملة لبيت عصري", en: "A cohesive modern home" },

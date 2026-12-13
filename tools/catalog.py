@@ -101,7 +101,7 @@ def metadata(kind,title,url,images):
         {"@type":"ListItem","position":1,"name":"فراتيللي","item":base},
         {"@type":"ListItem","position":2,"name":title,"item":url}]}
     return '<script type="application/ld+json">'+json.dumps(trail,ensure_ascii=False)+'</script><script type="application/ld+json">'+json.dumps(node,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
-urls=[base]
+urls=[base,base+"play/"]
 for slug,ar,en,img,gallery,brief,copy,steps in catalog:
     url=base+slug+'.html'
     urls.append(url)

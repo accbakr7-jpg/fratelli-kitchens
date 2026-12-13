@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صمّم مطبخك بنفسك | FRATELLI PLAY & DESIGN</title>
+<meta name="description" content="لعبة تصميم مطبخ مجانية من فراتيللي. ارسم المساحة وركّب وحدات المطبخ وغيّر ألوانها واحفظ تصميمك على جهازك.">
+<link rel="canonical" href="https://mmfratelli.com/play/">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header><a href="../" id="home"><img src="../mm-fratelli-logo-v2.webp" width="100" height="44" alt="Fratelli"></a><div class="title"><b dir="ltr">PLAY <i>&amp;</i> DESIGN</b><small id="save" role="status"></small></div><button id="language">EN</button><button id="new" class="red" data-t="＋ مطبخ جديد|＋ New kitchen"></button></header>
+<main>
+<aside>
+<div class="heading"><h2 data-t="مكتبة الوحدات|Unit library"></h2><small>108</small></div>
+<select id="family" aria-label="الفئة / Category"></select>
+<div id="library"></div>
+<p class="note" data-t="اضغط للإضافة أو اسحب القطعة إلى مكانها. كل الأبعاد بالسنتيمتر.|Tap to add or drag a piece into place. All dimensions in cm."></p>
+</aside>
+<section id="desk">
+<div class="tools">
+<button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
+<button id="room" data-t="المقاسات|Room size"></button>
+<button id="draw" data-t="✎ ارسم الحوائط|✎ Draw walls"></button>
+<button id="all" data-t="ملء الشاشة|Full screen"></button>
+</div>
+<div id="canvas">
+<div class="canvas-head"><h1 data-t="مطبخي|My kitchen"></h1><span id="dimensions" dir="ltr"></span><select id="layer" aria-label="طبقة العرض / Layer"></select></div>
+<svg id="plan" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="المسقط الأفقي / Floor plan"></svg>
+<div id="drawing" hidden><button id="backPoint" data-t="آخر نقطة ↶|Undo point"></button><button id="closePoly" class="red" data-t="أغلق الرسم|Close shape"></button><button id="cancel" data-t="إلغاء|Cancel"></button></div>
+<div class="foot"><span id="info" role="status"></span><span id="counter"></span></div>
+</div>
+<div id="challenge"><div><b data-t="تحدّي اليوم|Design challenge"></b><span id="goal"></span></div><progress max="5" value="0"></progress><button id="shuffle" data-t="✦ فاجئني بالألوان|✦ Surprise palette"></button></div>
+</section>
+<section id="inspector">
+<div class="heading"><h2 data-t="تفاصيل القطعة|Piece details"></h2></div>
+<p id="empty" data-t="اختَر قطعة في الرسم لتغيير مقاساتها أو لونها.|Select a piece on the plan to change its size or colour."></p>
+<form id="properties" hidden>
+<h3 id="name"></h3>
+<div id="fields"></div>
+<button class="dark" data-t="تطبيق المقاسات|Apply dimensions"></button>
+<div id="colors"></div>
+<div id="actions">
+<button type="button" id="rotate" data-t="↻ تدوير|↻ Rotate"></button>
+<button type="button" id="copy" data-t="نسخ|Copy"></button>
+<button type="button" id="flip" data-t="عكس الفتح|Flip swing"></button>
+<button type="button" id="remove" data-t="حذف|Remove"></button>
+</div>
+</form>
+<div id="space"></div>
+<button id="print" data-t="طباعة المخطط|Print plan"></button>
+</section>
+</main>
+<footer data-t="مخطط مبدئي للّعب والتخطيط فقط. يراجع المهندس المقاسات والخدمات قبل التنفيذ. الحفظ على هذا المتصفح فقط.|For play and initial planning. An engineer must verify dimensions and services before installation. Saved in this browser only."></footer>
+<dialog id="popup"><form id="setup"><h2 id="modalTitle"></h2><div id="settings"></div><p id="warning"></p><div class="tools"><button class="red" data-t="تطبيق|Apply"></button><button type="button" id="abort" data-t="إلغاء|Cancel"></button></div></form></dialog>
+<script src="engine.js"></script><script src="play.js"></script>
+</body></html>

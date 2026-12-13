@@ -1,0 +1,28 @@
+const assert=require("node:assert/strict"),K=require("../play/engine");
+const products=Object.values(K.catalog).filter(c=>c.group<9);
+assert.equal(new Set(products.map(c=>c.group)).size,9);
+assert.equal(products.flatMap(c=>c.widths).length,108);
+for(const layout of ["empty","island","line","l","u","open","parallel"])assert(K.valid(K.room(layout)),layout);
+const s=K.room("empty");
+for(const c of products)for(const w of c.widths)for(let r=0;r<4;r++)
+  assert.equal(K.issue(s,K.make(c.id,0,0,r,w)),"",c.id);
+s.units=[K.make("pair")];
+assert.equal(K.issue(s,K.make("sink",59)),"collision");
+assert.equal(K.issue(s,K.make("wall")),"");
+assert.equal(K.issue(s,K.make("water")),"");
+assert.equal(K.issue(s,K.make("window",50,50)),"wall");
+assert.equal(K.issue(s,{...K.make("wall"),z:250}),"height");
+assert.equal(K.snap(s,K.make("base",63,4)).x,60);
+assert.equal(K.snap(s,K.make("base",63,4)).y,0);
+s.units=[K.make("door")];
+assert.equal(K.issue(s,K.make("base",5,45)),"collision");
+s.units=[K.make("window")];
+assert.equal(K.issue(s,K.make("wall")),"collision");
+assert(!K.valid({...s,units:[{id:"constructor"}]}));
+assert(!K.valid({...s,units:[null]}));
+s.units=[];
+s.poly=[[0,0],[440,0],[440,100],[200,100],[200,340],[0,340]];
+assert(K.valid(s));
+assert.equal(K.issue(s,K.make("base",190,90)),"outside");
+assert(!K.validPolygon([[0,0],[10,50],[60,50],[60,0]],100,100));
+console.log("Geometry, 432 rotated configurations and seven layouts passed");

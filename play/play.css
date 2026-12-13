@@ -1,0 +1,102 @@
+*{box-sizing:border-box}
+:root{--red:#b51226;--edge:#dedbd3;--ink:#222320;--paper:#f6f4ef}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Tahoma,Arial,sans-serif}
+header,main,.tools,.heading,.canvas-head,#challenge,.foot,#actions,#drawing{display:flex;align-items:center;gap:9px}
+header{background:white;border-bottom:2px solid var(--red);padding:10px 3vw}
+header img{display:block;object-fit:contain}
+.title{margin-inline-end:auto;padding-inline-start:18px;border-inline-start:1px solid var(--edge)}
+.title b{letter-spacing:2px;font:700 15px Georgia,serif}
+i,#remove,#warning,.error{color:var(--red)}
+small{display:block;font-size:12px;color:#665f53}
+button,input,select{font:inherit;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit;padding:9px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer}
+button{font-size:14px;font-weight:bold;min-height:41px}
+button:enabled:hover,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+.red{background:var(--red);color:white;border-color:var(--red)}
+.dark{background:var(--ink);color:white;width:100%}
+main{align-items:stretch;margin:18px auto;max-width:1800px;padding:0 1.6vw;gap:16px}
+aside,#inspector,#canvas,#challenge{border:1px solid var(--edge);border-radius:16px;background:white;padding:16px;min-width:0}
+aside,#inspector{width:clamp(224px,20vw,320px)}
+#desk{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:18px}
+h3{font-size:17px;color:var(--red);margin-top:16px}
+.heading{justify-content:space-between;margin-bottom:14px}
+.heading small{background:#f7eee5;padding:3px 10px;border-radius:20px}
+#family,#print{width:100%}
+#library,#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#library button{position:relative;background:#faf9f6;padding:7px 3px;touch-action:none;user-select:none;cursor:grab;font-size:13px}
+#library svg{display:block;width:100%;height:62px;margin:4px auto}
+#library small{font-size:11px;margin-top:4px}
+.note,#empty,footer,#space{color:#666157;font-size:13px;line-height:1.8}
+.tools,#actions,#drawing,.canvas-head,#challenge,.foot{flex-wrap:wrap}
+#canvas{flex:1;display:flex;flex-direction:column;justify-content:space-between;background-color:#fffefa;background-image:radial-gradient(#dfdcd3 .7px,transparent .8px);background-size:14px 14px}
+.canvas-head,.foot,#challenge{justify-content:space-between}
+.canvas-head select{font-size:14px}
+#dimensions,#counter{font:13px monospace;color:#685f51}
+#plan{display:block;width:100%;height:clamp(390px,54vh,800px);overflow:visible;touch-action:none;user-select:none}
+#plan [data-unit]{cursor:grab}
+#plan [data-unit]:focus-visible{outline:2px solid var(--red)}
+#info{font-size:14px;font-weight:bold}
+.foot{min-height:36px}
+#counter{white-space:nowrap}
+#challenge{background:#252722;color:#fff;padding:14px 18px}
+#challenge b{color:#efd098;font-size:15px}
+#challenge span{display:block;font-size:13px}
+#challenge progress{width:95px;accent-color:#e8bc69}
+#shuffle{background:#ffffff10;color:#fff;border-color:#ffffff44}
+#fields label,#settings label{font-size:13px;color:#605b53}
+#fields input,#settings input,#settings select{display:block;width:100%;font:15px Arial;margin-top:4px;color:var(--ink)}
+#colors{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#colors button{border-radius:50%;width:32px;height:32px;min-height:0}
+#colors button[aria-pressed=true]{outline:2px solid #352c23;outline-offset:2px}
+#actions button{flex:1 1 40%}
+#space{border-top:1px solid var(--edge);margin:20px 0 14px;padding-top:14px}
+footer{text-align:center;padding:6px 24px 18px}
+dialog{width:min(440px,94vw);border:none;padding:24px;border-radius:16px;color:var(--ink)}
+dialog::backdrop{background:#15151399}
+#settings{display:grid;gap:10px;margin:16px 0}
+#warning{font-size:14px;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:1050px){
+ main{display:grid;grid-template-columns:215px minmax(0,1fr)}
+ aside,#inspector{width:100%}
+ #inspector{grid-column:1/-1}
+ #fields{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #actions button{flex:1}
+}
+@media(max-width:750px){
+ header{padding:8px;gap:6px;flex-wrap:wrap}
+ header img{width:65px;height:34px}
+ .title{padding-inline-start:6px}
+ .title b{font-size:11px;letter-spacing:0}
+ small{font-size:10px}
+ button{padding:7px 9px;font-size:12px}
+ main{display:flex;flex-direction:column;padding:0 8px;margin:10px 0;gap:10px}
+ #desk{order:1;gap:6px}
+ aside{order:2;padding:10px}
+ #inspector{order:3}
+ #library{display:flex;overflow-x:auto;margin:6px 0;gap:7px;direction:inherit}
+ #library button{min-width:94px;touch-action:pan-x}
+ #library svg{height:43px}
+ #family{width:55%;padding:6px}
+ aside .heading{display:inline-flex;width:43%;margin:0}
+ aside .heading small,#all{display:none}
+ h2,h1{font-size:15px}
+ #plan{height:clamp(230px,36svh,430px)}
+ #canvas{padding:8px}
+ .tools{gap:5px}
+ #challenge{padding:8px 12px}
+ #challenge progress{display:none}
+ #challenge span{font-size:11px}
+ #fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #actions button{flex:1 1 40%}
+ #info{font-size:12px}
+ #dimensions{font-size:11px}
+ .canvas-head select{font-size:12px;padding:6px}
+}
+@media print{
+ aside,#inspector,.tools,#challenge,header button,#drawing,#layer,#save,.foot{display:none!important}
+ main,#desk{display:block}#plan{height:65vh}
+}

@@ -150,6 +150,6 @@ const Kitchen = (() => {
     if(layout==="open")addUnit("bar",90,220,0,160,1);
     return s;
   }
-  return {catalog,colors,box,footprint,make,point,opening,issue,snap,room,valid,edges,rectangle,validPolygon};
+  return {catalog,colors,box,footprint,inside,make,point,opening,issue,snap,room,valid,edges,rectangle,validPolygon};
 })();
 if(typeof module!=="undefined")module.exports=Kitchen;

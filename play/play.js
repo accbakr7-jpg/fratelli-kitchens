@@ -193,13 +193,14 @@ function fresh(id){
 }
 function render(){
   paint();
+  reviewLayout();
   const u=state.units[selected];
   $("properties").hidden=!!points||!u;
   $("empty").hidden=!$("properties").hidden;
   $("undo").disabled=!past.length||!!points;
   $("redo").disabled=!future.length||!!points;
   $("drawing").hidden=!points;
-  for(const id of ["facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
+  for(const id of ["whole","facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
   $("library").inert=!!points;
   $("layer").innerHTML=options(layers);$("layer").value=layer;
   $("dimensions").textContent=state.w+" × "+state.d+" cm";
@@ -412,6 +413,21 @@ window.addEventListener("keydown",e=>{
     update({...u,x:u.x+delta[0]*step,y:u.y+delta[1]*step});
   }
 });
+function reviewLayout(){
+ const report=Walls.review(state);
+ const lines=[t("حوائط مستخدمة |Walls used ")+report.used+" / "+report.total];
+ if(report.missing.length)lines.push(t("راجع مكان |Find space for ")+report.missing.map(id=>nameOf({id})).join(" • "));
+ if(report.narrow)lines.push(t("راجع الحركة أمام الوحدات. هدف التخطيط ممر ٩٠ سم حيث أمكن.|Review walking space. The planner targets 90 cm where possible."));
+ if(report.service)lines.push(t("حدّد أو راجع نقاط المياه والصرف والغاز والشفاط.|Check or add water, drain, gas and vent positions."));
+ lines.push(t("اقتراح مبدئي. راجع فتح الأجهزة والأبواب مع المصمم.|Preliminary layout. Review appliance and door swings with a designer."));
+ $("advice").replaceChildren(...lines.map(line=>{const item=document.createElement("p");item.textContent=line;return item;}));
+}
+$("whole").onclick=()=>{
+ const next=Walls.complete(state),n=next.units.length-state.units.length;
+ if(n){layer=0;if(!commit(next))return;}
+ $("audit").open=true;
+ note(n?t("تمت إضافة |Added ")+n+t(" قطع · تراجع لإلغاء التوزيع| pieces · Undo to restore"):t("لا توجد إضافات مناسبة|No suitable additions"));
+};
 start();
 
 let viewer;
@@ -420,7 +436,7 @@ $("preview").onclick=async()=>{
   $("tour").showModal();
   $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
   try{
-    viewer??=await import("./tour.js?v=6");
+    viewer??=await import("./tour.js?v=7");
     if($("tour").open)viewer.show(state,K,t);
   }catch(error){
     $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");

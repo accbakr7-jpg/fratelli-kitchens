@@ -71,7 +71,7 @@ const Walls = ((K) => {
     });
     return gaps;
   }
-  function best(s, a, u) {
+  function best(s, a, u, whole = false) {
     const pref = {
       twinSink: ["water", "drain", "window"],
       range: ["gas", "vent"],
@@ -115,6 +115,18 @@ const Walls = ((K) => {
     if (K.point(u))
       for (let p = 0; p + u.w <= a.length; p += 14) candidates.add(p);
     const corner = K.catalog[u.id].group === 3;
+    if (whole) {
+      for (const [l, r] of free(s, a, u.z, u.h, u.d)) {
+        if (r - l < u.w) continue;
+        candidates.add(Math.round((l + r - u.w) / 2));
+        for (const offset of [60, 90]) {
+          if (l + offset + u.w <= r) {
+            candidates.add(l + offset);
+            candidates.add(r - offset - u.w);
+          }
+        }
+      }
+    }
     const choices = [...candidates].filter(
       (p) =>
         p >= 0 &&
@@ -128,11 +140,13 @@ const Walls = ((K) => {
         }
     }
     const score = (p) =>
-      u.id === "fridge"
-        ? -p
-        : target
-          ? Math.abs(p + u.w / 2 - target.p - target.width / 2)
-          : p;
+      whole && !target && ["sink", "hob"].includes(u.id)
+        ? Math.abs(p + u.w / 2 - a.length / 2)
+        : u.id === "fridge"
+          ? -p
+          : target
+            ? Math.abs(p + u.w / 2 - target.p - target.width / 2)
+            : p;
     for (const p of choices.sort((x, y) => score(x) - score(y))) {
       if (p < 0 || p + u.w > a.length) continue;
       if (
@@ -161,10 +175,10 @@ const Walls = ((K) => {
         if (K.issue(s, hood)) continue;
       }
       const v = place(a, u, p);
-      if (!K.issue(s, v)) return v;
+      if (!K.issue(s, v) && (!whole || compatible(s, v))) return v;
     }
   }
-  function suggest(s, a) {
+  function suggest(s, a, whole = false) {
     const next = { ...s, units: s.units.slice() };
     const add = (u) => {
       if (!u || next.units.length >= 150) return false;
@@ -178,7 +192,7 @@ const Walls = ((K) => {
       [["hob", "range"], 60],
       [["washer"], 60],
     ]) {
-      if (has(ids)) continue;
+      if (whole || has(ids)) continue;
       const service =
         ids[0] === "hob"
           ? ["gas", "vent"]
@@ -238,7 +252,11 @@ const Walls = ((K) => {
               })
             )
               continue;
-            if (!K.issue(next, piece)) dp[j] = [...dp[i], piece];
+            if (
+              !K.issue(next, piece) &&
+              (!whole || upper || compatible(next, piece))
+            )
+              dp[j] = [...dp[i], piece];
           }
         }
         for (const piece of dp.filter(Boolean).at(-1)) add(piece);
@@ -246,6 +264,182 @@ const Walls = ((K) => {
     }
     return next;
   }
-  return { list, place, project, free, best, suggest };
+  // Reserve a working aisle for new base units. Do not move existing pieces.
+  function clearFront(s, u) {
+    if (K.point(u) || K.opening(u) || u.z >= 110 || K.catalog[u.id].group === 9)
+      return true;
+    const b = K.box(u),
+      r = u.r;
+    const path = {
+      x: b.x + [0, -90, 0, b.w][r],
+      y: b.y + [b.d, 0, -90, 0][r],
+      w: r % 2 ? 90 : b.w,
+      d: r % 2 ? b.d : 90,
+    };
+    if (!K.inside(s.poly, path)) return false;
+    return !s.units.some((v) => {
+      if (v === u || K.point(v) || K.opening(v) || v.z >= 110) return false;
+      const q = K.box(v);
+      if (!(
+        path.x < q.x + q.w &&
+        path.x + path.w > q.x &&
+        path.y < q.y + q.d &&
+        path.y + path.d > q.y
+      ))
+        return false;
+      // A perpendicular run may meet a corner, but never block an island aisle.
+      return (
+        [
+          "hob",
+          "range",
+          "sink",
+          "twinSink",
+          "fridge",
+          "washer",
+          "dishwasher",
+        ].includes(u.id) ||
+        v.r % 2 === r % 2 ||
+        [u, v].some((x) => ["island", "bar", "column"].includes(x.id))
+      );
+    });
+  }
+  function compatible(s, piece) {
+    if (!clearFront(s, piece)) return false;
+    return !s.units.some(
+      (v) =>
+        [
+          "hob",
+          "range",
+          "sink",
+          "twinSink",
+          "fridge",
+          "washer",
+          "dishwasher",
+          "island",
+          "bar",
+        ].includes(v.id) &&
+        !clearFront({ ...s, units: [piece] }, v) &&
+        clearFront({ ...s, units: [] }, v),
+    );
+  }
+  const core = [["sink", "twinSink"], ["hob", "range"], ["fridge"], ["washer"]];
+  function review(s) {
+    const missing = core
+      .filter((ids) => !s.units.some((v) => ids.includes(v.id)))
+      .map((ids) => ids[0]);
+    const narrow = s.units.some((u) => !clearFront(s, u));
+    const walls = list(s);
+    const used = walls.filter((a) =>
+      s.units.some((u) => K.catalog[u.id].group < 9 && project(a, u).attached),
+    ).length;
+    const service = core.slice(0, 2).some(([id, alt], i) => {
+      const v = s.units.find((u) => [id, alt].includes(u.id));
+      if (!v) return false;
+      const anchors = s.units.filter((u) =>
+        (i ? ["gas", "vent"] : ["water", "drain"]).includes(u.id),
+      );
+      return (
+        !anchors.length ||
+        anchors.some(
+          (u) =>
+            !walls.some((a) => {
+              const p = project(a, v),
+                q = project(a, u);
+              return (
+                p.attached &&
+                q.attached &&
+                q.p + q.width / 2 >= p.p &&
+                q.p + q.width / 2 <= p.p + p.width
+              );
+            }),
+        )
+      );
+    });
+    return { missing, narrow, used, total: walls.length, service };
+  }
+  function complete(s) {
+    const walls = list(s),
+      has = (plan, ids) => plan.units.some((u) => ids.includes(u.id));
+    // Compare different appliance priorities before filling gaps with storage.
+    function trial(order, reverse) {
+      const plan = { ...s, units: s.units.slice() };
+      let cost = 0;
+      for (const i of order) {
+        if (has(plan, core[i]) || plan.units.length >= 150) continue;
+        const id = core[i][0],
+          targets = [
+            ["water", "drain"],
+            ["gas", "vent"],
+            [],
+            ["water", "drain"],
+          ][i];
+        const markers = s.units.filter((u) => targets.includes(u.id));
+        let choice,
+          lowest = Infinity;
+        for (const wall of walls) {
+          const anchors = markers
+            .map((u) => project(wall, u))
+            .filter((q) => q.attached);
+          if (markers.length && !anchors.length) continue;
+          const windowHere = s.units.some(
+            (u) => u.id === "window" && project(wall, u).attached,
+          );
+          for (const width of [[80, 60], [60], [75, 60], [60, 45]][i]) {
+            if (!K.catalog[id].widths.includes(width)) continue;
+            const v = best(plan, wall, K.make(id, 0, 0, 0, width), true);
+            if (!v) continue;
+            const p = project(wall, v),
+              mid = p.p + width / 2;
+            const crowd = plan.units.filter(
+              (u) =>
+                project(wall, u).attached &&
+                u.z < 110 &&
+                K.catalog[u.id].group < 9,
+            ).length;
+            const value =
+              anchors.reduce(
+                (acc, q) => acc + Math.abs(mid - q.p - q.width / 2) * 4,
+                0,
+              ) +
+              crowd * 30 +
+              (i === 0 && windowHere ? -90 : 0) -
+              width * 0.4 -
+              wall.length * 0.04 +
+              (reverse ? -1 : 1) * walls.indexOf(wall) * 0.5;
+            if (value < lowest) {
+              lowest = value;
+              choice = v;
+            }
+          }
+        }
+        if (choice) {
+          plan.units.push(choice);
+          cost += lowest;
+        } else cost += i === 3 ? 2000 : 10000;
+      }
+      return { plan, cost };
+    }
+    let next = [
+      trial([0, 1, 2, 3], false),
+      trial([1, 0, 2, 3], true),
+      trial([2, 0, 1, 3], true),
+    ].sort((a, b) => a.cost - b.cost)[0].plan;
+    for (const wall of walls) {
+      if (!wall.right || wall.length < 90 || next.units.length >= 150) continue;
+      const corner = place(
+        wall,
+        K.make("corner", 0, 0, 0, 90),
+        wall.length - 90,
+      );
+      if (!K.issue(next, corner) && compatible(next, corner))
+        next.units.push(corner);
+    }
+    for (const wall of walls) {
+      if (next.units.length >= 150) break;
+      next = suggest(next, wall, true);
+    }
+    return next;
+  }
+  return { list, place, project, free, best, suggest, complete, review };
 })(typeof module === "undefined" ? Kitchen : require("./engine"));
 if (typeof module !== "undefined") module.exports = Walls;

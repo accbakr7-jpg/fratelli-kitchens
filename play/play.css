@@ -127,3 +127,12 @@ body:has(#tour[open]){overflow:hidden}
 #wallEditor small{color:#605c56}
 #facade{background:#252722;color:#f8db95}
 @media(max-width:760px){#wallEditor{padding:8px}.wallBody{display:block}#wallMap{height:75px}#elevation{height:32vh}.wallBar{gap:4px}#wallEditor :is(button,select){font-size:13px;padding:5px 8px}#wallTitle{font-size:14px}}
+#audit,#looks{background:#fff;border:1px solid var(--edge);border-radius:10px;padding:8px 14px;font-size:14px}
+#audit summary,#looks summary{font-weight:bold;cursor:pointer;color:#83202a}
+#advice p{margin:4px 0}
+#looks{flex-shrink:0;padding:5px 10px;border-radius:0}
+#looks .bar{padding:4px 0}
+#looks select{font-size:13px;padding:6px}
+#tour #stage{height:62dvh}
+@media(max-width:750px){#looks .bar{gap:4px}#looks select{max-width:45%}#tour #stage{min-height:220px}}
+@media print{#audit,#whole{display:none}}

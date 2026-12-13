@@ -102,6 +102,27 @@
       draw();
     }
   };
+  $("allWalls").onclick = () => {
+    const next = W.complete(draft),
+      n = next.units.length - draft.units.length;
+    if (!n) return message("لا توجد إضافات مناسبة|No suitable additions");
+    change(next, -1);
+    const result = W.review(next);
+    message(
+      "أضفنا " +
+        n +
+        " قطع. الحوائط المستخدمة " +
+        result.used +
+        " / " +
+        result.total +
+        "|Added " +
+        n +
+        " pieces. Walls used " +
+        result.used +
+        " / " +
+        result.total,
+    );
+  };
   $("autoWall").onclick = () => {
     const next = W.suggest(draft, a),
       n = next.units.length - draft.units.length;

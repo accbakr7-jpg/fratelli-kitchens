@@ -22,6 +22,14 @@ with sync_playwright() as playwright:
         for key, count in dict(kitchens=9, storage=2, living=2, bath=2, office=1, all=12).items():
             page.click(f'#categories [data-key="{key}"]')
             assert page.locator("[data-project]:visible").count() == count, key
+        page.click('#categories [data-key="upvc"]')
+        assert page.locator("#upvc-ideas a:visible").count()==2
+        page.fill("#find-work","باب")
+        assert page.locator("#upvc-ideas a:visible").get_attribute("href")=="upvc-doors.html"
+        page.click("#clear-work")
+        page.fill("#find-work","UPVC windows")
+        assert page.locator("#upvc-ideas a:visible").get_attribute("href")=="upvc-windows.html"
+        page.click("#clear-work")
         page.fill("#find-work", "مَدِينتي")
         assert page.locator("[data-project]:visible").count() == 1
         page.select_option("#area","mansoura")

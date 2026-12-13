@@ -11,7 +11,8 @@
   const categories = {
     all: ["كل الأعمال", "All work"], kitchens: ["مطابخ", "Kitchens"],
     storage: ["دريسنج ودواليب", "Wardrobes"], bath: ["وحدات حمامات", "Vanities"],
-    living: ["وحدات تلفزيون", "TV units"], office: ["تجاري وإداري", "Commercial"]
+    living: ["وحدات تلفزيون", "TV units"], office: ["تجاري وإداري", "Commercial"],
+    upvc: ["أبواب وشبابيك UPVC", "UPVC doors & windows"]
   };
   const areas = {
     all: ["كل المناطق", "All areas"], damietta: ["دمياط الجديدة", "New Damietta"],
@@ -81,12 +82,25 @@
         img.alt = (category === "all" ? item.title[currentLanguage()] : tr(categories[category])) + " · " + item.location[currentLanguage()];
       }
     }
+    const ideas = $("upvc-ideas");
+    ideas.replaceChildren();
+    if (!savedOnly && area === "all" && (category === "upvc" || (category === "all" && terms[0]))) {
+      for (const [type, keywords] of [["doors","باب أبواب ابواب بلكونة تراس door doors terrace patio"],["windows","شباك شبابيك نوافذ نافذة window windows"]]) {
+        const search = normalize("upvc يو بي في سي " + keywords);
+        if (!terms.every(term => search.split(" ").some(word => word.startsWith(term)))) continue;
+        const link = document.querySelector('.catalog a[href="upvc-'+type+'.html"]').cloneNode(true);
+        ideas.append(link);
+      }
+    }
+    ideas.hidden = !ideas.childElementCount;
     const grid = document.querySelector(".project-grid");
     grid.classList.toggle("filtered", gridCount !== grid.children.length);
     grid.hidden = !gridCount;
     document.querySelector(".collections-section").hidden = count === gridCount;
     $("matches").textContent = count ? tr([count+" من "+cards.length+" معرضًا",count+" of "+cards.length+" galleries"]) :
       tr(["لا توجد نتائج. غيّر البحث أو امسح الفلاتر.","No matches. Try another search or reset filters."]);
+    if (!ideas.hidden) $("matches").textContent = (count ? $("matches").textContent + " · " : "") +
+      tr(["تصوّرات توضيحية بالذكاء الاصطناعي لاختيار التصميم","AI-generated design examples"]);
     $("only-saved").textContent = tr(["المفضلة","Saved"])+" ("+saved.size+")";
     $("only-saved").setAttribute("aria-pressed",String(savedOnly));
   }

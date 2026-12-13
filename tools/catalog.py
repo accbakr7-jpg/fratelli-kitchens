@@ -59,7 +59,7 @@ base='https://mmfratelli.com/'
 header=html[html.index('<body>'):html.index('  <main')].replace('href="#home"','href="./"')
 for anchor in ('projects','services','process','about'):
     header=header.replace('href="#'+anchor+'"','href="./#'+anchor+'"')
-footer=html[html.index('    <section class="quote-section"'):].replace('href="#projects"','href="./#projects"')
+footer=html[html.index('    <section class="section materials"'):].replace('href="#projects"','href="./#projects"')
 shared=html[html.index('  <link rel="preconnect"'):html.index('  <script type="application/ld+json">')]
 urls=[base]
 for slug,ar,en,img,gallery,brief,copy,steps in catalog:
@@ -91,6 +91,7 @@ for slug,ar,en,img,gallery,brief,copy,steps in catalog:
         <h1>{both(ar,en)}</h1>
         <p class="hero-lead">{both(brief,copy)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#quote">{both('اطلب عرض سعر','Request a quote')}</a>{more}</div>
+        <a class="text-link" href="#materials">{both("قارن الخامات","Compare materials")} ↗</a>
       </div>
       <div class="hero-visual"><figure class="hero-photo"><img src="{img}" alt="{ar}" fetchpriority="high">{note}</figure></div>
     </section>

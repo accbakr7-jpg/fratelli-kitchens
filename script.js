@@ -161,6 +161,7 @@ function setLanguage(lang) {
   menuToggle.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu");
   updateSelectOptions();
   if (activeProject) renderDialog();
+  document.dispatchEvent(new Event("languagechange"));
   try { localStorage.setItem("fratelli-language", lang); } catch (_) {}
 }
 
@@ -192,6 +193,7 @@ function renderDialog() {
   if (!project.video) { video.pause(); video.removeAttribute("src"); video.load(); }
   document.querySelector("#dialog-video-label").textContent = lang === "ar" ? "شاهد تفاصيل المشروع" : "Watch the project tour";
   dialogImage.style.objectFit = activeProject === "jannaMisr" ? "contain" : "cover";
+  document.dispatchEvent(new Event("gallerychange"));
   dialogImage.src = `${project.images[activeImage]}`;
   dialogImage.alt = `${project.title[lang]} — ${activeImage + 1}`;
   dialogTitle.textContent = project.title[lang];
@@ -214,16 +216,22 @@ function renderDialog() {
   });
 }
 
-function openProject(projectId) {
+function projectPhotoLink() {
+  return "https://mmfratelli.com/#work=" + activeProject + "&photo=" + (activeImage + 1);
+}
+
+function openProject(projectId, start = 0) {
   activeProject = projectId;
-  activeImage = 0;
+  activeImage = start;
   renderDialog();
   dialog.showModal();
+  dialog.querySelector(".dialog-shell").scrollTop = 0;
+  dialog.querySelector(".dialog-copy").scrollTop = 0;
   document.body.style.overflow = "hidden";
 }
 
 document.querySelectorAll("[data-project]").forEach((button) => {
-  button.addEventListener("click", () => openProject(button.dataset.project));
+  button.addEventListener("click", () => openProject(button.dataset.project, Number(button.dataset.start || 0)));
 });
 
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
@@ -238,23 +246,29 @@ document.querySelector(".dialog-next").addEventListener("click", () => {
   renderDialog();
 });
 document.querySelector("#dialog-cta").addEventListener("click", () => {
-  const key = product || ({ wardrobes: "dressing-rooms", vanities: "vanities",
-    mashreq: "interiors" }[activeProject] || "kitchens");
-  if (!projectType.value && !["jannaMisr", "mansouraHome"].includes(activeProject)) {
+  const imageName = projects[activeProject].images[activeImage];
+  const key = product || (/(wardrobe|dressing)/.test(imageName) ? "dressing-rooms"
+    : /(vanity|bathroom)/.test(imageName) ? "vanities"
+    : /(-tv-|mashreq)/.test(imageName) ? "interiors" : "kitchens");
+  if (!projectType.value) {
     const choice = Array.from(projectType.options).find(o => o.dataset.key === key);
     if (choice) choice.selected = true;
     syncOpening();
   }
   const notes = document.querySelector("#project-details");
-  const ref = dialogLocation.textContent + " — " + dialogTitle.textContent;
-  if (!notes.value.includes(ref)) notes.value = [notes.value.trim(), ref].filter(Boolean).join("\n");
+  const ref = dialogLocation.textContent + " — " + dialogTitle.textContent +
+    " · " + (currentLanguage() === "ar" ? "صورة " : "Photo ") + (activeImage + 1);
+  const link = projectPhotoLink();
+  if (!notes.value.split("\n").includes(link)) {
+    notes.value = [notes.value.trim(), ref, link].filter(Boolean).join("\n");
+  }
   dialog.close();
 });
 dialog.addEventListener("close", () => { document.querySelector("#dialog-video").pause(); document.body.style.overflow = ""; activeProject = null; });
 dialog.addEventListener("click", (event) => {
   const bounds = dialog.getBoundingClientRect();
   const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-  if (!inside) dialog.close();
+  if (event.target === dialog && !inside) dialog.close();
 });
 
 document.querySelector("#quote-form").addEventListener("submit", (event) => {
@@ -265,6 +279,8 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  const comparison = document.querySelector("#material-request");
+  if (comparison && !comparison.hidden) lines.push(comparison.querySelector("span").textContent);
   if (!opening.disabled) {
     const fields = [
       ["qty", "عدد الفتحات", "Quantity"],

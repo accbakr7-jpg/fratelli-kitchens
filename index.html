@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213-3">
+  <link rel="stylesheet" href="style.css?v=20261213-5">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -74,6 +74,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
       <a href="#projects"><span class="lang-ar">مشاريعنا</span><span class="lang-en">Projects</span></a>
       <a href="#services"><span class="lang-ar">منتجاتنا</span><span class="lang-en">Products</span></a>
+      <a href="#materials"><span class="lang-ar">الخامات</span><span class="lang-en">Materials</span></a>
       <a href="#process"><span class="lang-ar">طريقة العمل</span><span class="lang-en">Process</span></a>
       <a href="#about"><span class="lang-ar">من نحن</span><span class="lang-en">About</span></a>
       <a href="#contact"><span class="lang-ar">تواصل معنا</span><span class="lang-en">Contact</span></a>
@@ -164,6 +165,16 @@
         </p>
       </div>
 
+      <div id="gallery-tools" hidden>
+        <div class="pills" id="categories" role="group"></div>
+        <div class="filter-row">
+          <label><span class="lang-ar">ابحث في الأعمال</span><span class="lang-en">Search our work</span><input type="search" id="find-work" maxlength="90" autocomplete="off"></label>
+          <label><span class="lang-ar">المدينة أو المنطقة</span><span class="lang-en">City or area</span><select id="area"></select></label>
+          <button type="button" id="only-saved" aria-pressed="false"></button>
+          <button type="button" id="clear-work"><span class="lang-ar">مسح الفلاتر</span><span class="lang-en">Reset filters</span></button>
+        </div>
+        <p role="status" id="matches"></p>
+      </div>
       <div class="project-grid">
 
         <button class="project-card project-card-featured reveal" type="button" data-project="baytWatan" id="bayt-watan">
@@ -253,6 +264,7 @@
       </div>
     </section>
 
+    <aside class="guide-link"><a href="#materials"><span class="lang-ar">محتار في الخامات؟ قارن الخيارات لمشروعك</span><span class="lang-en">Choosing a finish? Compare materials for your project</span> <b>↗</b></a></aside>
     <section class="section process-section" id="process">
       <div class="process-intro reveal">
         <p class="eyebrow"><span></span><span class="lang-ar">طريقة العمل</span><span class="lang-en">Our process</span></p>
@@ -303,6 +315,24 @@
       </details>
     </section>
 
+    <section class="section materials" id="materials" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span><span class="lang-ar">دليل الاختيار</span><span class="lang-en">Selection guide</span></p>
+          <h2 id="guide-title"><span class="lang-ar">مكتبة الخامات</span><span class="lang-en">Material library</span></h2>
+        </div>
+        <p><span class="lang-ar">اختر فئة ثم قارن بديلين. الألوان توضيحية، والتوافر والسعر والضمان تخضع لمواصفات العيّنة وعرض السعر.</span><span class="lang-en">Pick a category and compare two options. Colours are illustrative. Confirm availability, pricing and warranty against the sample and quotation.</span></p>
+      </div>
+      <div id="material-groups" class="pills" role="group" aria-labelledby="guide-title"></div>
+      <p id="material-intro"></p>
+      <div id="material-pair"></div>
+      <div id="material-table"></div>
+      <div class="material-actions">
+        <a class="button button-primary" id="use-pair" href="#quote"><span class="lang-ar">اطلب تسعير البديلين</span><span class="lang-en">Request both prices</span></a>
+        <a href="#quote"><span class="lang-ar">تخطَّ المقارنة واطلب عرض سعر</span><span class="lang-en">Skip to quote</span></a>
+      </div>
+    </section>
+
     <section class="quote-section" id="quote">
       <div class="quote-copy reveal">
         <p class="eyebrow"><span></span><span class="lang-ar">ابدأ مشروعك</span><span class="lang-en">Start your project</span></p>
@@ -339,6 +369,7 @@
           </div>
           <small><span class="lang-ar">لو المقاسات مختلفة، اكتب مقاس كل فتحة في التفاصيل. نعتمد المقاسات النهائية بعد المعاينة.</span><span class="lang-en">List different sizes in the notes. Final measurements are confirmed on site.</span></small>
         </fieldset>
+        <div class="form-wide" id="material-request" hidden><span role="status"></span><button type="button"><span class="lang-ar">إزالة المقارنة</span><span class="lang-en">Remove comparison</span></button></div>
         <label class="form-wide"><span class="lang-ar">الأبعاد التقريبية أو تفاصيل المشروع</span><span class="lang-en">Approximate dimensions or project details</span><textarea id="project-details" name="details" rows="4"></textarea></label>
         <button class="button button-primary form-wide" type="submit"><span class="lang-ar">أرسل الطلب عبر واتساب</span><span class="lang-en">Send request via WhatsApp</span><b aria-hidden="true">↗</b></button>
       </form>
@@ -373,7 +404,7 @@
     <div class="dialog-shell">
       <button class="dialog-close" type="button" aria-label="Close">×</button>
       <div class="dialog-visual">
-        <img id="dialog-image" src="" alt="">
+        <img id="dialog-image" alt="">
         <button class="dialog-arrow dialog-prev" type="button" aria-label="Previous image">‹</button>
         <button class="dialog-arrow dialog-next" type="button" aria-label="Next image">›</button>
         <span class="dialog-counter" id="dialog-counter"></span>
@@ -383,12 +414,18 @@
         <h2 id="dialog-title"></h2>
         <p id="dialog-description"></p>
         <div id="dialog-video-wrap" hidden><p class="eyebrow" id="dialog-video-label"></p><video id="dialog-video" controls playsinline preload="none" poster="janna-misr-tv-03.webp"></video></div>
+        <div class="project-actions">
+          <button type="button" id="save-work" aria-pressed="false"></button>
+          <button type="button" id="share-work"></button>
+        </div>
+        <div id="work-feedback" role="status"></div>
         <div class="dialog-thumbnails" id="dialog-thumbnails"></div>
         <a class="button button-primary" href="#quote" id="dialog-cta"><span class="lang-ar">أريد مشروعًا مشابهًا</span><span class="lang-en">I want something similar</span></a>
       </div>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261213-3"></script>
+  <script src="script.js?v=20261213-5"></script>
+  <script src="showroom.js?v=20261213-5"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213-3">
+  <link rel="stylesheet" href="style.css?v=20261213-5">
 </head>
 <body>
   <a class="skip-link" href="#main">
@@ -34,6 +34,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
       <a href="./#projects"><span class="lang-ar">مشاريعنا</span><span class="lang-en">Projects</span></a>
       <a href="./#services"><span class="lang-ar">منتجاتنا</span><span class="lang-en">Products</span></a>
+      <a href="#materials"><span class="lang-ar">الخامات</span><span class="lang-en">Materials</span></a>
       <a href="./#process"><span class="lang-ar">طريقة العمل</span><span class="lang-en">Process</span></a>
       <a href="./#about"><span class="lang-ar">من نحن</span><span class="lang-en">About</span></a>
       <a href="#contact"><span class="lang-ar">تواصل معنا</span><span class="lang-en">Contact</span></a>
@@ -52,6 +53,7 @@
         <h1><span class="lang-ar">شبابيك UPVC</span><span class="lang-en">UPVC windows</span></h1>
         <p class="hero-lead"><span class="lang-ar">اختيار الشباك يبدأ بالتهوية المطلوبة ومساحة حركة الضلفة وموقع الفتحة في الغرفة.</span><span class="lang-en">Plan a window around ventilation, clearance and where the opening sits in the room.</span></p>
         <div class="hero-actions"><a class="button button-primary" href="#quote"><span class="lang-ar">اطلب عرض سعر</span><span class="lang-en">Request a quote</span></a><a class="button button-ghost" href="upvc-doors.html"><span class="lang-ar">استكشف الأبواب</span><span class="lang-en">Explore doors</span></a></div>
+        <a class="text-link" href="#materials"><span class="lang-ar">قارن الخامات</span><span class="lang-en">Compare materials</span> ↗</a>
       </div>
       <div class="hero-visual"><figure class="hero-photo"><img src="window.svg" alt="شبابيك UPVC" fetchpriority="high"><figcaption><span class="lang-ar">رسم توضيحي للتقسيم</span><span class="lang-en">Illustrative panel layout</span></figcaption></figure></div>
     </section>
@@ -59,6 +61,24 @@
       <h2><span class="lang-ar">قبل المعاينة</span><span class="lang-en">Before the survey</span></h2>
       <div><article><small>01</small><h3><span class="lang-ar">طريقة الفتح</span><span class="lang-en">Opening style</span></h3><p><span class="lang-ar">قارن الجرّار بالمفصلي حسب مساحة الحركة وموقع الأثاث.</span><span class="lang-en">Compare sliding and hinged openings against nearby furniture.</span></p></article><article><small>02</small><h3><span class="lang-ar">الزجاج</span><span class="lang-en">Glazing</span></h3><p><span class="lang-ar">اذكر اتجاه الشمس ومصادر الضوضاء واحتياج الخصوصية عند طلب المواصفات.</span><span class="lang-en">Describe sun exposure, noise and privacy needs when requesting glass options.</span></p></article><article><small>03</small><h3><span class="lang-ar">المعاينة</span><span class="lang-en">Survey</span></h3><p><span class="lang-ar">نراجع العرض والارتفاع في ثلاث نقاط وعمق الحائط ومنسوب التشطيب قبل اعتماد المقاس.</span><span class="lang-en">We check width and height at three points, wall depth and finishes before sizing.</span></p></article></div>
     </section>
+    <section class="section materials" id="materials" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span><span class="lang-ar">دليل الاختيار</span><span class="lang-en">Selection guide</span></p>
+          <h2 id="guide-title"><span class="lang-ar">مكتبة الخامات</span><span class="lang-en">Material library</span></h2>
+        </div>
+        <p><span class="lang-ar">اختر فئة ثم قارن بديلين. الألوان توضيحية، والتوافر والسعر والضمان تخضع لمواصفات العيّنة وعرض السعر.</span><span class="lang-en">Pick a category and compare two options. Colours are illustrative. Confirm availability, pricing and warranty against the sample and quotation.</span></p>
+      </div>
+      <div id="material-groups" class="pills" role="group" aria-labelledby="guide-title"></div>
+      <p id="material-intro"></p>
+      <div id="material-pair"></div>
+      <div id="material-table"></div>
+      <div class="material-actions">
+        <a class="button button-primary" id="use-pair" href="#quote"><span class="lang-ar">اطلب تسعير البديلين</span><span class="lang-en">Request both prices</span></a>
+        <a href="#quote"><span class="lang-ar">تخطَّ المقارنة واطلب عرض سعر</span><span class="lang-en">Skip to quote</span></a>
+      </div>
+    </section>
+
     <section class="quote-section" id="quote">
       <div class="quote-copy reveal">
         <p class="eyebrow"><span></span><span class="lang-ar">ابدأ مشروعك</span><span class="lang-en">Start your project</span></p>
@@ -95,6 +115,7 @@
           </div>
           <small><span class="lang-ar">لو المقاسات مختلفة، اكتب مقاس كل فتحة في التفاصيل. نعتمد المقاسات النهائية بعد المعاينة.</span><span class="lang-en">List different sizes in the notes. Final measurements are confirmed on site.</span></small>
         </fieldset>
+        <div class="form-wide" id="material-request" hidden><span role="status"></span><button type="button"><span class="lang-ar">إزالة المقارنة</span><span class="lang-en">Remove comparison</span></button></div>
         <label class="form-wide"><span class="lang-ar">الأبعاد التقريبية أو تفاصيل المشروع</span><span class="lang-en">Approximate dimensions or project details</span><textarea id="project-details" name="details" rows="4"></textarea></label>
         <button class="button button-primary form-wide" type="submit"><span class="lang-ar">أرسل الطلب عبر واتساب</span><span class="lang-en">Send request via WhatsApp</span><b aria-hidden="true">↗</b></button>
       </form>
@@ -129,7 +150,7 @@
     <div class="dialog-shell">
       <button class="dialog-close" type="button" aria-label="Close">×</button>
       <div class="dialog-visual">
-        <img id="dialog-image" src="" alt="">
+        <img id="dialog-image" alt="">
         <button class="dialog-arrow dialog-prev" type="button" aria-label="Previous image">‹</button>
         <button class="dialog-arrow dialog-next" type="button" aria-label="Next image">›</button>
         <span class="dialog-counter" id="dialog-counter"></span>
@@ -139,12 +160,18 @@
         <h2 id="dialog-title"></h2>
         <p id="dialog-description"></p>
         <div id="dialog-video-wrap" hidden><p class="eyebrow" id="dialog-video-label"></p><video id="dialog-video" controls playsinline preload="none" poster="janna-misr-tv-03.webp"></video></div>
+        <div class="project-actions">
+          <button type="button" id="save-work" aria-pressed="false"></button>
+          <button type="button" id="share-work"></button>
+        </div>
+        <div id="work-feedback" role="status"></div>
         <div class="dialog-thumbnails" id="dialog-thumbnails"></div>
         <a class="button button-primary" href="#quote" id="dialog-cta"><span class="lang-ar">أريد مشروعًا مشابهًا</span><span class="lang-en">I want something similar</span></a>
       </div>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261213-3"></script>
+  <script src="script.js?v=20261213-5"></script>
+  <script src="showroom.js?v=20261213-5"></script>
 </body>
 </html>

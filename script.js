@@ -298,7 +298,7 @@ const preferences = (() => {
     summary();
   };
   function summary() {
-    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden])").length;
+    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden]), #design-summary:not([hidden])").length;
     const ar = currentLanguage()==="ar";
     document.querySelectorAll(".choice-count").forEach(node=>{
       node.textContent=(ar ? "اختيارات الطلب" : "Quote selections")+" ("+count+")";
@@ -313,8 +313,8 @@ const preferences = (() => {
     summary();
   }
   document.getElementById("clear-choices").onclick=()=>{
-    if (!confirm(currentLanguage()==="ar" ? "مسح الخامات والماركات والمقارنة من طلبك؟" : "Clear materials, brands and comparisons from your request?")) return;
-    for (const key of ["samples","brands","comparison"]) write(key,null);
+    if (!confirm(currentLanguage()==="ar" ? "مسح التصميم والخامات والماركات والمقارنة من طلبك؟" : "Clear design, materials, brands and comparisons from your request?")) return;
+    for (const key of ["samples","brands","comparison","design"]) write(key,null);
     restore();
   };
   window.addEventListener("storage",e=>{if(!e.key || e.key.startsWith(prefix)) restore();});
@@ -357,14 +357,15 @@ estimate.addEventListener("input", refreshRequest);
 estimate.addEventListener("invalid", () => { estimate.open = true; }, true);
 window.addEventListener("pageshow",refreshRequest);
 document.addEventListener("languagechange",refreshRequest);
-document.querySelector("#quote-form").addEventListener("submit", (event) => {
-  event.preventDefault();
+function collectBrief() {
   const lang = currentLanguage();
   const name = document.querySelector("#client-name").value.trim();
   const phone = document.querySelector("#client-phone").value.trim();
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  const design=document.getElementById("design-summary");
+  if (!design.hidden) lines.push(design.querySelector("span").textContent);
   if (root.dataset.work) lines.push("https://mmfratelli.com/work-" + root.dataset.work + ".html");
   if (intent.selectedIndex === 1) {
     lines.push(intent.selectedOptions[0].textContent);
@@ -397,6 +398,11 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   }
   lines.push(document.querySelector("#project-details").value.trim());
   const details = lines.filter(Boolean).join("\n");
+  return {lang,name,phone,city,type,details};
+}
+document.querySelector("#quote-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const {lang,name,phone,city,type,details}=collectBrief();
   const message = lang === "ar"
     ? `مرحبًا MM FRATELLI، أرغب في طلب عرض سعر.\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمدينة: ${city}\nنوع المشروع: ${type}\nالتفاصيل: ${details || "لم تُذكر"}`
     : `Hello MM FRATELLI, I would like to request a quotation.\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nProject type: ${type}\nDetails: ${details || "Not provided"}`;

@@ -592,3 +592,63 @@ html[dir=rtl] #brands h4 {text-align:right}
   #material-pair .compare-photo {aspect-ratio:1}
   .compare-tools button {padding:10px;font-size:.9rem}
 }
+
+/* WEB.10 design preferences, visual shortlist and printable brief */
+.designer-link {display:inline-flex;margin:16px 0 0;min-height:40px;align-items:center}
+#designer {background:var(--ivory);scroll-margin-top:var(--bar);padding-block:clamp(34px,5vw,76px)}
+#designer h2 {font-size:clamp(1.8rem,3.4vw,3.45rem);line-height:1.25;margin:0 0 22px}
+#studio {background:white;padding:clamp(14px,2vw,32px);border:1px solid var(--line)}
+.step-top,.studio-actions,.brief-tools,#brief-paper header,#design-summary {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.step-top h3 {font-size:clamp(1.12rem,2vw,1.6rem);margin:0}
+.step-top b,#favourites a {color:var(--accent)}
+#studio progress {width:100%;height:6px;accent-color:var(--accent);margin:14px 0 20px}
+.studio-grid,#fav-grid,.brief-visuals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.studio-grid:has(>button:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio-grid:has(>button:nth-child(2):last-child),.brief-visuals {grid-template-columns:repeat(2,minmax(0,1fr))}
+#designer button,#preview-brief,#design-summary button,.brief-tools button {font:inherit;cursor:pointer;color:var(--ink);background:white;border:1px solid var(--line);padding:11px 18px}
+#designer :is(.studio-grid,#fav-grid) button {padding:0;overflow:hidden;text-align:start;position:relative;align-self:stretch;display:flex;flex-direction:column}
+#designer button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#designer button[aria-pressed=true]::after {content:"✓";position:absolute;top:8px;inset-inline-end:8px;background:var(--accent);color:white;border-radius:50%;padding:2px 9px}
+.studio-grid img,.tones,#fav-grid img,#fav-grid .sample-photo {width:100%;height:clamp(115px,13vw,196px);object-fit:cover}
+#fav-grid .sample-photo {aspect-ratio:auto}
+#fav-grid .sample-photo:before {aspect-ratio:1;inset:auto -3%;top:50%;transform:translateY(-50%)}
+.tones {display:block;border:1px solid var(--line)}
+#designer :is(.studio-grid,#fav-grid) button > span:last-child {padding:11px 14px;font-size:1rem;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+#studio p,#favourites p {color:var(--muted);font-size:.95rem}
+.studio-actions {justify-content:flex-end}
+#designer .studio-main,#print-brief {background:var(--accent);color:white}
+#designer button:disabled {opacity:.45;cursor:default}
+#favourites {margin-top:20px;scroll-margin-top:calc(var(--bar) + 12px)}
+#favourites summary {cursor:pointer;font-size:1.2rem;font-weight:bold}
+#fav-grid {margin:16px 0;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+#sample-view #like-sample {color:var(--accent);padding:6px 0}
+#design-summary {background:var(--ivory);padding:14px;border-inline-start:3px solid var(--accent)}
+#preview-brief {border-color:var(--ink);font-weight:bold}
+#brief-view {padding:0;width:min(750px,96vw);max-height:90dvh;border:0;margin:auto}
+#brief-view::backdrop {background:#111b}
+.brief-tools {padding:10px;background:var(--ivory);position:sticky;top:0;z-index:1}
+#brief-paper {padding:clamp(18px,4vw,44px);overflow-wrap:anywhere;color:#171717}
+#brief-paper header {border-bottom:2px solid var(--accent);padding-bottom:16px}
+#brief-paper header img {width:125px;height:auto}
+#brief-paper dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px}
+#brief-paper dd {margin:0;font-weight:bold}
+#brief-paper .brief-visuals img,#brief-paper .tones {width:100%;height:140px;object-fit:cover}
+#brief-paper p {margin:6px 0;white-space:pre-wrap}
+#brief-paper footer {margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem}
+@media(max-width:720px){
+  #designer .studio-grid,#fav-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #designer :is(.studio-grid,#fav-grid) button > span:last-child {font-size:.89rem;padding:8px}
+  #designer .studio-actions button,.brief-tools button {padding:10px;font-size:.9rem}
+  #designer .studio-main {flex:1 0 100%}
+  .brief-tools {gap:5px}
+}
+@media print {
+  body:has(#brief-view[open]) > :not(#brief-view),#brief-view .brief-tools {display:none!important}
+  body:has(#brief-view[open]),#brief-view[open] {display:block!important;position:static!important;overflow:visible!important;width:100%;height:auto;max-height:none;max-width:none;margin:0;padding:0;background:white}
+  #brief-view::backdrop {display:none}
+  #brief-paper {padding:12mm;font-size:11pt;line-height:1.45}
+  #brief-paper :is(header,dl,.brief-visuals,footer,p) {break-inside:avoid}
+  #brief-paper h3 {break-after:avoid}
+}
+
+@media(max-width:720px){.studio-active .whatsapp-float {visibility:hidden}}

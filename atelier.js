@@ -75,12 +75,50 @@
     selection();
     results();
   }
-  function openSample(i){
+  const liked=new Set();
+  function drawLikes(){
+    const grid=document.getElementById("fav-grid");
+    grid.querySelectorAll("[data-fav-sample]").forEach(b=>b.remove());
+    for(const id of liked) {
+      const button=document.createElement("button");
+      button.type="button";
+      button.dataset.favSample=id;
+      button.innerHTML=photo(id)+"<span>"+local(samples[id][1])+"</span>";
+      button.onclick=()=>openSample(id,button);
+      grid.append(button);
+    }
+    document.dispatchEvent(new Event("favouriteschange"));
+  }
+  function restoreLikes(){
+    const ids=preferences.read("liked");
+    liked.clear();
+    if(Array.isArray(ids)) ids.filter(n=>Number.isInteger(n)&&samples[n]).forEach(n=>liked.add(n));
+    drawLikes();
+  }
+  document.addEventListener("restorechoices",restoreLikes);
+  document.addEventListener("languagechange",drawLikes);
+  restoreLikes();
+  function openSample(i,originButton){
     const [category,name,standard,premium,check] = samples[i];
     const [tier,origin]=chosen.get(i)||[2,0];
     modal.innerHTML='<button type="button" class="sample-close" aria-label="'+local("إغلاق|Close")+'">×</button><div class="sample-layout"><div>'+photo(i)+'<p>'+local(disclosure)+'</p></div><div><small>'+local(groups[category])+'</small><h3 id="sample-name">'+local(name)+'</h3>'+
       [standard,premium].map((spec,n)=>'<div class="spec"><strong>'+local(tiers[n])+'</strong> '+local(spec)+'</div>').join("")+
       '<p><b>'+local("عند معاينة العيّنة|Check the sample")+'</b><br>'+local(check)+'</p><label>'+local("الفئة المطلوبة|Requested tier")+'<select>'+options(tiers,tier)+'</select></label><label>'+local("المنشأ المفضّل|Preferred origin")+'<select>'+options(origins,origin)+'</select></label><button type="button" class="sample-add">'+local(chosen.has(i)?"تحديث الاختيار|Update selection":"أضف لطلب السعر|Add to quote")+'</button></div></div>';
+    const like=document.createElement("button");
+    like.type="button";
+    like.id="like-sample";
+    function updateLike(){
+      like.textContent=liked.has(i)?local("♥ إزالة من المفضلة|♥ Remove favourite"):local("♡ حفظ في المفضلة|♡ Save favourite");
+      like.setAttribute("aria-pressed",String(liked.has(i)));
+    }
+    like.onclick=()=>{
+      if(liked.has(i))liked.delete(i);else liked.add(i);
+      preferences.write("liked",[...liked]);
+      updateLike();
+      drawLikes();
+    };
+    updateLike();
+    modal.querySelector("#sample-name").after(like);
     modal.querySelector(".sample-close").onclick=()=>modal.close();
     modal.querySelector(".sample-add").onclick=()=>{
       chosen.set(i,Array.from(modal.querySelectorAll("select"),s=>Number(s.value)));
@@ -88,7 +126,8 @@
       modal.close();
       selection();
       results();
-      hub.querySelector('[data-item="'+i+'"]').focus({preventScroll:true});
+      const target=originButton ? document.querySelector('[data-fav-sample="'+i+'"]') : hub.querySelector('[data-item="'+i+'"]');
+      target?.focus({preventScroll:true});
     };
     modal.showModal();
     modal.scrollTop=0;

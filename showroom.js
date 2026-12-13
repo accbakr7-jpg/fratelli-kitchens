@@ -127,10 +127,44 @@
     $("share-work").textContent=tr(["نسخ رابط الصورة","Copy photo link"]);
   }
   document.addEventListener("gallerychange",workActions);
+  function renderSavedWork() {
+    const grid=$("fav-grid");
+    grid.querySelectorAll("[data-fav-work]").forEach(b=>b.remove());
+    for(const id of saved) {
+      const button=el("button");
+      button.type="button";
+      button.dataset.favWork=id;
+      const image=el("img");
+      image.loading="lazy";
+      image.alt="";
+      image.src=projects[id].images[0];
+      button.append(image,el("span",tr([projects[id].title.ar,projects[id].title.en])));
+      button.onclick=()=>openProject(id);
+      grid.append(button);
+    }
+    document.dispatchEvent(new Event("favouriteschange"));
+  }
+  function reloadSavedWork(){
+    try {
+      const ids=JSON.parse(localStorage.getItem(storageKey)||"[]");
+      if (Array.isArray(ids)) {
+        saved.clear();
+        ids.filter(id=>typeof id==="string" && Object.hasOwn(projects,id)).forEach(id=>saved.add(id));
+      }
+    } catch { return; }
+    renderSavedWork();
+    workActions();
+    filter();
+  }
+  window.addEventListener("storage",e=>{if(e.key===storageKey || e.key===null)reloadSavedWork();});
+  window.addEventListener("pageshow",e=>{if(e.persisted)reloadSavedWork();});
+  document.addEventListener("languagechange",renderSavedWork);
+  renderSavedWork();
   $("save-work").onclick=()=>{
     if (saved.has(activeProject)) saved.delete(activeProject); else saved.add(activeProject);
     workActions();
     filter();
+    renderSavedWork();
     try {localStorage.setItem(storageKey,JSON.stringify([...saved]));}
     catch { $("work-feedback").textContent=tr(["الحفظ متاح لهذه الزيارة فقط.","Saved for this visit only."]); }
   };

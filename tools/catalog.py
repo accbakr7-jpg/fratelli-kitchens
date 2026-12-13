@@ -89,20 +89,23 @@ base='https://mmfratelli.com/'
 header=html[html.index('<body>'):html.index('  <main')].replace('href="#home"','href="./"')
 for anchor in ('projects','services','process','about'):
     header=header.replace('href="#'+anchor+'"','href="./#'+anchor+'"')
-footer=html[html.index('    <section class="section materials"'):].replace('href="#projects"','href="./#projects"')
+footer=html[html.index('    <section id="designer"'):].replace('href="#projects"','href="./#projects"')
 shared=html[html.index('  <link rel="preconnect"'):html.index('  <script type="application/ld+json">')]
 def metadata(kind,title,url,images):
     node={"@context":"https://schema.org","@type":kind,"name":title,"url":url,"image":[base+x for x in images]}
     if kind=="Service":
-        node.update(provider={"@id":base+"#business"},areaServed="Egypt")
+        node.update(provider={"@id":base+"#business","name":"MM FRATELLI INTERIORS","@type":"HomeAndConstructionBusiness","url":base,"telephone":"+201002400999","address":{"@type":"PostalAddress","addressLocality":"Kafr El-Batikh","addressRegion":"Damietta","addressCountry":"EG"}},areaServed="Egypt",serviceType=title)
     else:
         node["isPartOf"]={"@id":base+"#website"}
-    return '<script type="application/ld+json">'+json.dumps(node,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
+    trail={"@context":"https://schema.org","@type":"BreadcrumbList","url":url,"itemListElement":[
+        {"@type":"ListItem","position":1,"name":"فراتيللي","item":base},
+        {"@type":"ListItem","position":2,"name":title,"item":url}]}
+    return '<script type="application/ld+json">'+json.dumps(trail,ensure_ascii=False)+'</script><script type="application/ld+json">'+json.dumps(node,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
 urls=[base]
 for slug,ar,en,img,gallery,brief,copy,steps in catalog:
     url=base+slug+'.html'
     urls.append(url)
-    title=ar+' | MM FRATELLI INTERIORS'
+    title=ar+' حسب الطلب في مصر | فراتيللي دمياط'
     more=(f'<button class="button button-ghost" type="button" data-project="{gallery}">{both("شاهد أعمالنا","View gallery")}</button>'
           if gallery else f'<a class="button button-ghost" href="upvc-{"doors" if slug=="upvc-windows" else "windows"}.html">{both("استكشف الأبواب","Explore doors") if slug=="upvc-windows" else both("استكشف الشبابيك","Explore windows")}</a>')
     diagram='' if gallery else f'<details class="profile-drawing"><summary>{both("شاهد رسم التقسيم","See panel layout")}</summary><img loading="lazy" src="{img}" alt="{ar}"></details>'
@@ -131,6 +134,7 @@ for slug,ar,en,img,gallery,brief,copy,steps in catalog:
         <p class="hero-lead">{both(brief,copy)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#quote">{both('اطلب عرض سعر','Request a quote')}</a>{more}</div>
         <a class="text-link" href="#materials">{both("قارن الخامات","Compare materials")} ↗</a>
+        <a class="text-link designer-link" href="#designer">{both("صمّم مشروعك","Design your project")} ↗</a>
       </div>
       <div class="hero-visual"><figure class="hero-photo"><img src="{img}" alt="{ar}" fetchpriority="high">{note}</figure></div>
     </section>
@@ -175,6 +179,7 @@ for i,(key,work) in enumerate(works.items()):
         <p class="hero-lead">{pair(desc)}</p>
         <div class="hero-actions"><a class="button button-primary" href="#quote">{both('اطلب مشروعًا مشابهًا','Request a similar project')}</a>
         <a class="button button-ghost" href="#photos">{both('صور المشروع','Project photos')} · {len(images)}</a></div>
+        <a class="text-link designer-link" href="#designer">{both("صمّم مشروعك","Design your project")} ↗</a>
       </div>
       <div class="hero-visual"><figure class="hero-photo"><img src="{images[0]}" alt="{escape(name['ar'])}" fetchpriority="high"></figure></div>
     </section>

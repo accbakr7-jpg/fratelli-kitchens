@@ -127,7 +127,7 @@ function art(u){
     s+=rect(w*.1,d*.2,w*.22,d*.37,"#c19a6b",4)+circle(w*.78,d*.38,Math.min(w,d)*.14,"#f5eee0")+circle(w*.78,d*.38,Math.min(w,d)*.09,"#769876");
   }else{
     if(kind==="pair")s+=line(w/2,0,w/2,d);
-    const n=kind==="drawers"?3:kind==="deep"?2:1;
+    const n=u.id==="four"?4:kind==="drawers"?3:kind==="deep"?2:1;
     for(let i=0;i<n;i++)s+=rect(w*.28,(i+.78)*d/n,w*.44,Math.min(2,d*.07),ink);
   }
   return s;
@@ -199,7 +199,7 @@ function render(){
   $("undo").disabled=!past.length||!!points;
   $("redo").disabled=!future.length||!!points;
   $("drawing").hidden=!points;
-  for(const id of ["preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
+  for(const id of ["facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
   $("library").inert=!!points;
   $("layer").innerHTML=options(layers);$("layer").value=layer;
   $("dimensions").textContent=state.w+" × "+state.d+" cm";
@@ -395,7 +395,7 @@ function cancelDrag(){if(drag){drag=null;render();}}
 window.addEventListener("pointercancel",cancelDrag);
 window.addEventListener("blur",cancelDrag);
 window.addEventListener("keydown",e=>{
-  if($("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
+  if($("wallEditor").open||$("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
   if(e.key==="Escape"){cancelDrag();return;}
   if(drag)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
@@ -420,7 +420,7 @@ $("preview").onclick=async()=>{
   $("tour").showModal();
   $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
   try{
-    viewer??=await import("./tour.js?v=5");
+    viewer??=await import("./tour.js?v=6");
     if($("tour").open)viewer.show(state,K,t);
   }catch(error){
     $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");

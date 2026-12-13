@@ -244,30 +244,55 @@ function mesh(s, K, eye, inside, amount) {
       for (const x of [0, w - 5]) box(x, 0, 0, 5, d, h - 4, color, wood);
       continue;
     }
-    const appliance = ["washer", "fridge", "hob"].includes(id);
+    const appliance = K.catalog[id].group === 5;
     const cap = !z && h <= 110 && !appliance ? Math.min(h * 0.08, 4) : 0;
     const foot = z ? 0 : Math.min(9, h * 0.1),
       H = h - cap - foot;
     if (foot) box(1, 1, 0, w - 2, d - 4, foot, dark);
     if (cap) box(-0.2, 0, h - cap, w + 0.4, d + 1, cap, top, 2);
-    if (id === "sink") {
+    if (["sink", "twinSink"].includes(id)) {
       box(w * 0.14, 10, h, w * 0.72, d * 0.65, 1, steel);
       box(w * 0.17, 12, h + 1, w * 0.66, d * 0.57, 0.4, "#505f66");
+      if (id === "twinSink")
+        box(w / 2 - 1, 12, h + 1.4, 2, d * 0.57, 0.5, steel);
       box(w / 2, 5, h, 3, 3, 26, steel);
       box(w / 2, 5, h + 24, 3, 17, 2, steel);
       box(w / 2, 19, h + 19, 3, 3, 6, steel);
     }
     if (appliance) {
       box(0, 0, foot, w, d - 1, H, steel);
-      if (id === "fridge") {
+      if (["fridge", "freezer"].includes(id)) {
         for (const k of [0, 1]) {
           box((k * w) / 2 + 0.4, d - 1, foot, w / 2 - 0.8, 1, H, dark);
           box(w / 2 + (k ? 2 : -4), d, h * 0.4, 2, 2, h * 0.4, steel);
         }
       } else {
-        box(2, d - 1, h * 0.18, w - 4, 1, h * 0.52, dark);
+        if (id === "washer" || id === "dryer") {
+          const radius = Math.min(w * 0.38, h * 0.31);
+          for (let j = -12; j < 12; j++) {
+            const dx = radius * Math.sqrt(1 - ((j + 0.5) / 12) ** 2);
+            box(
+              w / 2 - dx,
+              d - 1,
+              h * 0.44 + (j * radius) / 12,
+              dx * 2,
+              1.5,
+              radius / 12 + 0.03,
+              Math.abs(j) > 9 ? steel : dark,
+            );
+          }
+        } else
+          box(
+            2,
+            d - 1,
+            h * 0.18,
+            w - 4,
+            1,
+            h * 0.52,
+            id === "dishwasher" ? steel : dark,
+          );
         box(5, d, h * 0.7, w - 10, 2, 2, brass);
-        if (id === "hob") {
+        if (["hob", "range"].includes(id)) {
           box(0, 0, h, w, d, 1, dark);
           for (const k of [0.25, 0.75])
             for (const j of [0.25, 0.75]) {
@@ -291,7 +316,8 @@ function mesh(s, K, eye, inside, amount) {
     for (const x of [0, w - 1.6]) box(x, 0, foot, 1.6, d - 2, H, color, wood);
     for (const height of [foot, foot + H - 1.5])
       box(0, 0, height, w, d - 2, 1.5, color, wood);
-    const rows = id === "deep" ? 2 : id === "drawers" ? 3 : 0;
+    const rows =
+      id === "four" ? 4 : id === "deep" ? 2 : id === "drawers" ? 3 : 0;
     if (rows) {
       for (let j = 0; j < rows; j++) {
         const y = d - 2 + amount * d * (0.64 - j * 0.17),
@@ -313,7 +339,16 @@ function mesh(s, K, eye, inside, amount) {
         cream,
       );
     if (id === "shelf") continue;
-    const count = Math.ceil(w / 60);
+    if (id === "tower") {
+      box(0, d - 2, foot, w, 2, H * 0.34, color, wood);
+      box(0, d - 2, foot + H * 0.34, w, 2, H * 0.31, dark);
+      box(0, d - 2, foot + H * 0.65, w, 2, H * 0.35, color, wood);
+      box(w * 0.1, d, foot + H * 0.6, w * 0.8, 2, 2, steel);
+      continue;
+    }
+    const count = ["pair", "doubleWall", "utility", "twinSink"].includes(id)
+      ? 2
+      : Math.ceil(w / 60);
     for (let i = 0; i < count; i++) {
       const reverse = i % 2 === 1,
         W = w / count,

@@ -112,3 +112,18 @@ dialog::backdrop{background:#15151399}
 #tour label{cursor:pointer}
 body:has(#tour[open]){overflow:hidden}
 @media(max-width:750px){#tour{width:100vw;border-radius:6px}#tour .bar{padding:6px;gap:4px}#tour :is(button,select,label){padding:5px 8px;font-size:13px}#tour small{font-size:11px}}
+#wallEditor{width:min(1150px,98vw);max-width:100vw;max-height:96dvh;padding:16px;background:#faf8f4}
+.wallBar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#wallTitle{margin-inline-end:auto}
+.wallBody{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px}
+#wallSide{background:white;padding:12px;border-radius:12px;min-width:0}
+#wallMap{height:125px;display:block;width:100%}
+#wallMap path,#elevation [data-piece]{cursor:pointer}
+#elevation{display:block;width:100%;background:white;height:clamp(270px,51vh,560px);touch-action:pan-y;border-radius:10px}
+#wallFields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#wallFields input{display:block;width:100%}
+#kindWall{flex:1}
+#wallNote,#wallGaps{font-weight:bold;font-size:14px;margin:7px 0}
+#wallEditor small{color:#605c56}
+#facade{background:#252722;color:#f8db95}
+@media(max-width:760px){#wallEditor{padding:8px}.wallBody{display:block}#wallMap{height:75px}#elevation{height:32vh}.wallBar{gap:4px}#wallEditor :is(button,select){font-size:13px;padding:5px 8px}#wallTitle{font-size:14px}}

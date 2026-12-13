@@ -6,20 +6,20 @@
 <title>صمّم مطبخك بنفسك | FRATELLI PLAY & DESIGN</title>
 <meta name="description" content="لعبة تصميم مطبخ مجانية من فراتيللي. ارسم المساحة وركّب وحدات المطبخ وغيّر ألوانها واحفظ تصميمك على جهازك.">
 <link rel="canonical" href="https://mmfratelli.com/play/">
-<link rel="stylesheet" href="play.css?v=5">
+<link rel="stylesheet" href="play.css?v=6">
 </head>
 <body>
 <header><a href="../" id="home"><img src="../mm-fratelli-logo-v2.webp" width="100" height="44" alt="Fratelli"></a><div class="title"><b dir="ltr">PLAY <i>&amp;</i> DESIGN</b><small id="save" role="status"></small></div><button id="language">EN</button><button id="new" class="red" data-t="＋ مطبخ جديد|＋ New kitchen"></button></header>
 <main>
 <aside>
-<div class="heading"><h2 data-t="مكتبة الوحدات|Unit library"></h2><small>108</small></div>
+<div class="heading"><h2 data-t="مكتبة الوحدات|Unit library"></h2><small id="presetCount">158</small></div>
 <select id="family" aria-label="الفئة / Category"></select>
 <div id="library"></div>
 <p class="note" data-t="اضغط للإضافة أو اسحب القطعة إلى مكانها. كل الأبعاد بالسنتيمتر.|Tap to add or drag a piece into place. All dimensions in cm."></p>
 </aside>
 <section id="desk">
 <div class="tools">
-<button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
+<button id="facade" data-t="واجهات الحوائط|Wall designer"></button><button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
 <button id="room" data-t="المقاسات|Room size"></button>
 <button id="draw" data-t="✎ ارسم الحوائط|✎ Draw walls"></button>
 <button id="all" data-t="ملء الشاشة|Full screen"></button>
@@ -65,5 +65,26 @@
 <button id="reset3" data-t="ضبط الكاميرا|Reset view"></button></div>
 <small data-t="محاكاة بصرية فقط. تغييرات المعاينة مؤقتة وفتح الوحدات لا يفحص التعارضات.|Visual preview only. Finishes are temporary. Opening cabinets does not check clearances."></small>
 </dialog>
-<script src="engine.js"></script><script src="play.js?v=5"></script>
-</body></html>
+<dialog id="wallEditor" aria-labelledby="wallTitle">
+<div class="wallBar"><strong id="wallTitle" data-t="صمّم على الحائط|Wall designer"></strong><button id="exitWall" data-t="إلغاء|Cancel"></button><button id="applyWall" class="red" data-t="اعتماد الرسم|Apply layout"></button></div>
+<div class="wallBody">
+<div>
+<div class="wallBar"><select id="wallPick" aria-label="الحائط / Wall"></select><button id="autoWall" data-t="✦ اقترح توزيعًا|Suggest layout"></button><button id="undoWall" data-t="تراجع|Undo"></button></div>
+<svg id="elevation" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="الواجهة / Elevation"></svg>
+<div id="wallNote" role="status"></div>
+<div id="wallGaps"></div>
+<div class="wallBar" dir="ltr"><button id="cornerLeft" data-t="＋ ركنة شمال|＋ Left corner"></button><button id="cornerRight" data-t="＋ ركنة يمين|＋ Right corner"></button></div>
+<small data-t="اختَر قطعة أو اسحبها أفقيًا. التظليل يوضح العوائق. الاقتراح يملأ الحائط الحالي ويحافظ على القطع الموجودة. راجع التوصيلات والمقاسات قبل التنفيذ.|Tap or drag horizontally. Shading indicates obstructions. Suggestions fill the current wall around existing items. Check utilities and dimensions before installation."></small>
+</div>
+<div id="wallSide">
+<svg id="wallMap" xmlns="http://www.w3.org/2000/svg" aria-label="المسقط / Plan"></svg>
+<label data-t="إضافة وحدة أو فتحة|Add a unit or opening"></label>
+<div class="wallBar"><select id="kindWall" aria-label="النوع / Kind"></select><button id="addWall" class="dark" data-t="إضافة|Add"></button></div>
+<form id="wallForm" hidden>
+<strong id="wallName"></strong><div id="wallFields"></div>
+<div class="wallBar"><button class="red" data-t="تعديل|Update"></button><button id="hingeWall" type="button" data-t="عكس الفتح|Flip hinge"></button><button id="dropWall" type="button" data-t="حذف|Delete"></button></div>
+</form>
+</div>
+</div></dialog>
+<script src="engine.js?v=6"></script><script src="walls.js?v=6"></script><script src="play.js?v=6"></script>
+<script src="elevation.js?v=6"></script></body></html>

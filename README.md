@@ -23,3 +23,11 @@ IndexedDB stores one current plan in this browser. Undo history is session-only.
 The planner dynamically loads play/tour.js on demand. Its WebGL view consumes the current plan in cm without writing to storage. Drag to orbit or look around, use the plus and minus controls to zoom or walk. Finishes, lighting and opening animations are temporary. Cabinet fronts are representative, openings are shown as wall inserts and service points remain in 2D. The walkthrough uses simple clearance checks against closed furniture. It does not certify installation or hinge clearance. Unsupported devices retain the 2D editor.
 
 Run python tools/test_tour.py with WebGL-enabled Chromium alongside the planner tests. Revert the GAME.05 commit to remove the preview without migrating saved plans.
+
+### GAME.06 · Wall designer
+
+Open the wall designer, select a highlighted wall and place openings, services or units from left to right as viewed from inside. The active wall is derived from the plan winding. Hatched areas show obstructions. Both walls share the same corner footprint. All edits remain in a local draft until Apply, which makes one undoable change to the original plan. Cancel discards the draft.
+
+The catalogue now has 158 preset widths, including all 108 previous choices. Suggestions are deterministic and scoped to one wall. They use known service markers, prefer a sink by the window when plumbing is unspecified, avoid placing a new hob under a window and try to leave 40 cm of worktop between cooking and sink or fridge. This is a design preference, not an engineering standard. The automatic filler uses discrete widths. It may leave gaps. Explicit edits still require professional review for utility routing, clearances, appliance instructions and opening mechanisms. Measurements and openings must be entered by the user. No photo recognition or production drawings.
+
+Run node tools/test_walls.js and python tools/test_wall_ui.py in addition to the existing planner and WebGL tests. Keep custom plans created with new piece IDs when rolling back by retaining their catalogue entries.

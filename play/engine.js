@@ -28,6 +28,19 @@ const Kitchen = (() => {
   add(8,"bin","فرز النفايات","Sorting bins",[30,40,45,50],60,90);
   add(8,"rack","سلة سحب","Pull-out",[20,30,40,45],60,90);
   add(8,"tray","منظّم صواني","Tray storage",[30,40,50,60],60,90);
+  add(0,"twinSink","حوض مزدوج","Double sink",[80,90,100,120],60,90,0,"sink");
+  add(0,"utility","وحدة غسيل","Laundry cabinet",[60,70,80,90],60,90,0,"pair");
+  add(1,"doubleWall","علوية ضلفتين","Double wall cabinet",[60,70,80,90,100],35,70,150,"pair");
+  add(1,"bridge","فوق الثلاجة","Fridge bridge",[70,80,90,100],60,40,205,"pair");
+  add(2,"tall","وحدة طولية","Tall cabinet",[40,45,50,60,80,90],60,230,0,"tower");
+  add(2,"broom","دولاب أدوات النظافة","Broom cupboard",[35,40,45,50,60],60,220,0,"tower");
+  add(3,"blind","ركنة عمياء","Blind corner",[100,110,120],60,90,0,"corner");
+  add(4,"four","أربعة أدراج","Four drawers",[40,50,60,80],60,90,0,"drawers");
+  add(5,"dishwasher","غسالة أطباق","Dishwasher",[45,60],60,85,0,"washer");
+  add(5,"dryer","مجفف","Dryer",[55,60],60,85,0,"washer");
+  add(5,"freezer","ديب فريزر","Upright freezer",[55,60,70],65,185,0,"fridge");
+  add(5,"range","بوتاجاز عريض","Wide range",[90,100,110,120],60,90,0,"hob");
+  add(8,"laundry","سلة غسيل سحب","Laundry pull-out",[40,45,50,60],60,90,0,"bin");
   add(9,"door","باب","Door",[80,90,100],10,210);
   add(9,"window","شباك","Window",[90,120,150],10,110,100);
   add(9,"column","عمود","Column",[25,30,40],35,280);
@@ -137,6 +150,6 @@ const Kitchen = (() => {
     if(layout==="open")addUnit("bar",90,220,0,160,1);
     return s;
   }
-  return {catalog,colors,box,make,point,opening,issue,snap,room,valid,edges,rectangle,validPolygon};
+  return {catalog,colors,box,footprint,make,point,opening,issue,snap,room,valid,edges,rectangle,validPolygon};
 })();
 if(typeof module!=="undefined")module.exports=Kitchen;

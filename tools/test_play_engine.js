@@ -1,7 +1,9 @@
 const assert=require("node:assert/strict"),K=require("../play/engine");
 const products=Object.values(K.catalog).filter(c=>c.group<9);
 assert.equal(new Set(products.map(c=>c.group)).size,9);
-assert.equal(products.flatMap(c=>c.widths).length,108);
+const added="twinSink utility doubleWall bridge tall broom blind four dishwasher dryer freezer range laundry".split(" ");
+assert.equal(products.filter(c=>!added.includes(c.id)).flatMap(c=>c.widths).length,108);
+assert.equal(products.flatMap(c=>c.widths).length,158);
 for(const layout of ["empty","island","line","l","u","open","parallel"])assert(K.valid(K.room(layout)),layout);
 const s=K.room("empty");
 for(const c of products)for(const w of c.widths)for(let r=0;r<4;r++)
@@ -25,4 +27,4 @@ s.poly=[[0,0],[440,0],[440,100],[200,100],[200,340],[0,340]];
 assert(K.valid(s));
 assert.equal(K.issue(s,K.make("base",190,90)),"outside");
 assert(!K.validPolygon([[0,0],[10,50],[60,50],[60,0]],100,100));
-console.log("Geometry, 432 rotated configurations and seven layouts passed");
+console.log("Geometry, 632 rotated configurations and seven layouts passed");

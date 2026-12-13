@@ -130,9 +130,23 @@ function currentLanguage() {
   return root.dataset.lang === "en" ? "en" : "ar";
 }
 
+const defaultTitle = document.title;
+const projectType = document.querySelector("#project-type");
+const opening = document.querySelector("#opening");
+const product = root.dataset.product;
+const matchingOption = Array.from(projectType.options).find(o => product && o.dataset.key === product);
+if (matchingOption) matchingOption.selected = true;
+function syncOpening() {
+  const key = projectType.selectedOptions[0]?.dataset.key;
+  opening.hidden = opening.disabled = !key?.startsWith("upvc-");
+}
+projectType.addEventListener("change", syncOpening);
+window.addEventListener("pageshow", syncOpening);
+syncOpening();
+
 function updateSelectOptions() {
   const lang = currentLanguage();
-  document.querySelectorAll("#project-type option[data-ar]").forEach((option) => {
+  document.querySelectorAll("#quote-form option[data-ar]").forEach((option) => {
     option.textContent = option.dataset[lang];
     option.value = option.dataset[lang];
   });
@@ -142,9 +156,9 @@ function setLanguage(lang) {
   root.dataset.lang = lang;
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = lang === "ar"
-    ? "MM FRATELLI INTERIORS | مطابخ ودواليب وحلول داخلية حسب الطلب"
-    : "MM FRATELLI INTERIORS | Custom Interior Solutions";
+  document.title = lang === "ar" ? defaultTitle :
+    (root.dataset.title || "Kitchens, wardrobes & UPVC") + " | MM FRATELLI INTERIORS";
+  menuToggle.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu");
   updateSelectOptions();
   if (activeProject) renderDialog();
   try { localStorage.setItem("fratelli-language", lang); } catch (_) {}
@@ -223,7 +237,19 @@ document.querySelector(".dialog-next").addEventListener("click", () => {
   activeImage = (activeImage + 1) % count;
   renderDialog();
 });
-document.querySelector("#dialog-cta").addEventListener("click", () => dialog.close());
+document.querySelector("#dialog-cta").addEventListener("click", () => {
+  const key = product || ({ wardrobes: "dressing-rooms", vanities: "vanities",
+    mashreq: "interiors" }[activeProject] || "kitchens");
+  if (!projectType.value && !["jannaMisr", "mansouraHome"].includes(activeProject)) {
+    const choice = Array.from(projectType.options).find(o => o.dataset.key === key);
+    if (choice) choice.selected = true;
+    syncOpening();
+  }
+  const notes = document.querySelector("#project-details");
+  const ref = dialogLocation.textContent + " — " + dialogTitle.textContent;
+  if (!notes.value.includes(ref)) notes.value = [notes.value.trim(), ref].filter(Boolean).join("\n");
+  dialog.close();
+});
 dialog.addEventListener("close", () => { document.querySelector("#dialog-video").pause(); document.body.style.overflow = ""; activeProject = null; });
 dialog.addEventListener("click", (event) => {
   const bounds = dialog.getBoundingClientRect();
@@ -238,7 +264,21 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   const phone = document.querySelector("#client-phone").value.trim();
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
-  const details = document.querySelector("#project-details").value.trim();
+  const lines = [];
+  if (!opening.disabled) {
+    const fields = [
+      ["qty", "عدد الفتحات", "Quantity"],
+      ["opening-style", "الفتح", "Opening"],
+      ["opening-width", "العرض (سم)", "Width (cm)"],
+      ["opening-height", "الارتفاع (سم)", "Height (cm)"]
+    ];
+    for (const [id, ar, en] of fields) {
+      const value = document.getElementById(id).value;
+      if (value) lines.push((lang === "ar" ? ar : en) + ": " + value);
+    }
+  }
+  lines.push(document.querySelector("#project-details").value.trim());
+  const details = lines.filter(Boolean).join("\n");
   const message = lang === "ar"
     ? `مرحبًا MM FRATELLI، أرغب في طلب عرض سعر.\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمدينة: ${city}\nنوع المشروع: ${type}\nالتفاصيل: ${details || "لم تُذكر"}`
     : `Hello MM FRATELLI, I would like to request a quotation.\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nProject type: ${type}\nDetails: ${details || "Not provided"}`;

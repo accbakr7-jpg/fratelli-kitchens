@@ -283,8 +283,10 @@ $("all").onclick=async()=>{try{if(document.fullscreenElement)await document.exit
 function setup(type){
   modal=type;
   $("modalTitle").textContent=t(type==="new"?"اختر توزيع البداية|Choose a layout":"مقاسات الغرفة بالسم|Room dimensions in cm");
-  $("settings").innerHTML=type==="new"?'<select id="layout">'+Object.entries(layouts).map(([k,label])=>'<option value="'+k+'">'+t(label)+'</option>').join("")+'</select><p>'+t("يستبدل التصميم الحالي. يمكنك التراجع قبل المغادرة.|Replaces your current design. Undo before leaving to restore it.")+'</p>':
-    field("w",state.w,180)+field("d",state.d,180)+field("height",state.height,200,600);
+  $("popup").classList.toggle("gallery",type==="new");
+  document.querySelector("#setup .red").disabled=false;
+  if(type==="new")Gallery.open();
+  else $("settings").innerHTML=field("w",state.w,180)+field("d",state.d,180)+field("height",state.height,200,600);
   $("warning").textContent="";
   $("popup").showModal();
 }
@@ -294,7 +296,7 @@ $("abort").onclick=()=>$("popup").close();
 $("setup").onsubmit=e=>{
   e.preventDefault();
   let next;
-  if(modal==="new")next=K.room($("layout").value);
+  if(modal==="new"){next=Gallery.get();if(!next)return;}
   else{
     next=clone(state);
     for(const [key,value] of new FormData(e.target))next[key]=Number(value);
@@ -434,13 +436,16 @@ start();
 
 let viewer;
 $("back2").onclick=()=>$("tour").close();
-$("preview").onclick=async()=>{
+$("preview").onclick=()=>showModel(state,false);
+async function showModel(model,sample){
+  $("saveView").hidden=$("photo3").hidden=sample;
+  $("back2").textContent=t(sample?"رجوع للأشكال|Back to layouts":"رجوع للرسم|Back to plan");
   $("saveView").disabled=$("photo3").disabled=true;
   $("tour").showModal();
   $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
   try{
-    viewer??=await import("./tour.js?v=9");
-    if($("tour").open)viewer.show(state,K,t);
+    viewer??=await import("./tour.js?v=10");
+    if($("tour").open)viewer.show(model,K,t);
   }catch(error){
     $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");
     console.warn(error);

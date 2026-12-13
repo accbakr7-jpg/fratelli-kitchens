@@ -183,3 +183,20 @@ body:has(#survey[open]){overflow:hidden}
 #lengths.dark{width:auto}
 @media(min-width:781px){.shapePreview{position:sticky;top:70px}}
 @media(max-width:780px){.surveyBody{display:block}#measureMap{height:25dvh}#survey{padding:0 10px}#survey .bookHead{margin:0 -10px 10px}#lengthList label{padding:4px 8px}#survey button{padding:6px 9px;font-size:13px}}
+#popup.gallery{width:min(1110px,98vw);max-width:100vw;max-height:96dvh;padding:14px 20px;background:#faf8f4}
+body:has(#popup.gallery[open]){overflow:hidden}
+.gallery h2{font-size:20px;margin:0}
+.gallery #settings{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin:12px 0}
+.layoutGrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:65dvh;align-content:start;gap:8px;overflow:auto;padding:3px}
+.layoutGrid button{font-size:13px;padding:8px 5px}
+.layoutGrid svg{width:100%;height:86px;display:block;margin-bottom:5px}
+.layoutGrid button[aria-pressed=true],.layoutOptions button[aria-pressed=true]{border-color:var(--red);background:#fff1e9;color:#991222}
+.layoutDetail{display:flex;flex-direction:column;gap:7px;min-width:0}
+#settings .layoutDetail select{margin:0;padding:7px}
+.layoutDetail p{font-size:14px;margin:0}
+.layoutDetail small{color:#605647}
+.layoutOptions{display:flex;flex-wrap:wrap;gap:5px}
+#viewModel{background:#222621;color:#f8d696}
+#modelView{width:100%;background:white;height:clamp(185px,32dvh,360px);border:1px solid var(--edge);border-radius:12px}
+.gallery #setup>.tools{position:sticky;bottom:-14px;background:#faf8f4;padding:7px 0;justify-content:end}
+@media(max-width:780px){#popup.gallery{padding:10px}.gallery #settings{display:block}.layoutGrid{display:flex;overflow-x:auto;margin-bottom:8px}.layoutGrid button{min-width:107px;font-size:12px}.layoutGrid svg{height:57px}.layoutDetail{display:grid;grid-template-columns:1fr 1fr}.layoutDetail>*{grid-column:1/-1}#shapeSource,#cabinetMode{grid-column:auto}#settings .layoutDetail select{font-size:13px}#modelView{height:26dvh}.layoutOptions button{padding:6px;font-size:13px}.gallery #setup>.tools{bottom:-10px}}

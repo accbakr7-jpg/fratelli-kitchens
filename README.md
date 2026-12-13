@@ -51,3 +51,11 @@ Run node tools/test_share.js and python tools/test_portfolio.py alongside the pr
 The Wall lengths dialog edits all orthogonal edges in whole centimetres. Rectangles keep opposite sides equal. For irregular outlines, enter all lengths or choose an explicit correction for each unmatched axis. The preview validates closure, bounds, crossings and all units before committing. Coordinates remain in the current schema. Wall-attached items follow their wall, retaining their offset from the plan's left or top end unless flush with the far end. Review the movement list before applying. Conflicts block application. Starting with an empty measured room requires a separate confirmation and can be undone. The wall editor keeps this change in its draft until Apply layout.
 
 Run node tools/test_survey.js and python tools/test_survey.py with the other planner tests.
+
+### GAME.10 — Kitchen layout gallery
+
+Open Kitchen layouts to preview 17 furnished families or start empty. Rotate, mirror and choose one of five cabinet combinations. Preview uses a temporary plan. Apply replaces the working drawing and can be undone during the session. Save a named copy first for longer-term recovery. The original presets remain in the selector.
+
+Model dimensions start a fresh room. My room keeps the current rectangle, openings, structural elements and services while replacing furniture. A window can suppress overlapping upper units. Check the preview and try another orientation if blocked. Use the wall editor and Plan all walls for irregular rooms. Templates are design suggestions and need on-site verification before manufacture.
+
+Run `node tools/test_templates.js` and `python tools/test_gallery.py` with Playwright and CHROMIUM_PATH alongside the existing play suites. Revert the gallery commit as a unit to roll back. The saved plan format is unchanged.

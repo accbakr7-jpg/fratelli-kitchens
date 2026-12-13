@@ -6,7 +6,7 @@
 <title>صمّم مطبخك بنفسك | FRATELLI PLAY & DESIGN</title>
 <meta name="description" content="لعبة تصميم مطبخ مجانية من فراتيللي. ارسم المساحة وركّب وحدات المطبخ وغيّر ألوانها واحفظ تصميمك على جهازك.">
 <link rel="canonical" href="https://mmfratelli.com/play/">
-<link rel="stylesheet" href="play.css?v=7">
+<link rel="stylesheet" href="play.css?v=8">
 </head>
 <body>
 <header><a href="../" id="home"><img src="../mm-fratelli-logo-v2.webp" width="100" height="44" alt="Fratelli"></a><div class="title"><b dir="ltr">PLAY <i>&amp;</i> DESIGN</b><small id="save" role="status"></small></div><button id="language">EN</button><button id="new" class="red" data-t="＋ مطبخ جديد|＋ New kitchen"></button></header>
@@ -19,7 +19,7 @@
 </aside>
 <section id="desk">
 <div class="tools">
-<button id="whole" class="red" data-t="✦ وزّع المطبخ بالكامل|✦ Plan all walls"></button><button id="facade" data-t="واجهات الحوائط|Wall designer"></button><button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
+<button class="dark" id="myPlans" data-t="تصميماتي|My designs"></button><button id="quoteDesign" data-t="معاينة وتسعير|Visit &amp; quote"></button><button id="whole" class="red" data-t="✦ وزّع المطبخ بالكامل|✦ Plan all walls"></button><button id="facade" data-t="واجهات الحوائط|Wall designer"></button><button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
 <button id="room" data-t="المقاسات|Room size"></button>
 <button id="draw" data-t="✎ ارسم الحوائط|✎ Draw walls"></button>
 <button id="all" data-t="ملء الشاشة|Full screen"></button>
@@ -55,7 +55,7 @@
 <footer data-t="مخطط مبدئي للّعب والتخطيط فقط. يراجع المهندس المقاسات والخدمات قبل التنفيذ. الحفظ على هذا المتصفح فقط.|For play and initial planning. An engineer must verify dimensions and services before installation. Saved in this browser only."></footer>
 <dialog id="popup"><form id="setup"><h2 id="modalTitle"></h2><div id="settings"></div><p id="warning"></p><div class="tools"><button class="red" data-t="تطبيق|Apply"></button><button type="button" id="abort" data-t="إلغاء|Cancel"></button></div></form></dialog>
 <dialog id="tour" aria-labelledby="tourTitle">
-<div class="bar"><strong id="tourTitle" dir="ltr">FRATELLI · 3D</strong><button id="back2" data-t="رجوع للرسم|Back to plan"></button></div>
+<div class="bar"><strong id="tourTitle" dir="ltr">FRATELLI · 3D</strong><button id="saveView" disabled data-t="حفظ ومشاركة|Save &amp; share"></button><button id="photo3" disabled data-t="صورة 3D|3D image"></button><button id="back2" data-t="رجوع للرسم|Back to plan"></button></div>
 <div id="stage"><canvas id="scene" tabindex="0" aria-label="3D"></canvas><div id="hint" role="status"></div></div>
 <div class="bar">
 <button id="walk" class="red"></button><button id="near">＋</button><button id="far">−</button>
@@ -72,7 +72,7 @@
 <label><input type="checkbox" id="cutaway" checked><span data-t="كشف الواجهة|Cutaway"></span></label>
 <label><input id="openFronts" type="checkbox"><span data-t="فتح الوحدات|Open cabinets"></span></label>
 </div></details>
-<small data-t="محاكاة بصرية فقط. تغييرات المعاينة مؤقتة وفتح الوحدات لا يفحص التعارضات.|Visual preview only. Finishes are temporary. Opening cabinets does not check clearances."></small>
+<small data-t="محاكاة بصرية فقط. احفظ نسخة للاحتفاظ بالخامات. فتح الوحدات لا يفحص التعارضات.|Visual preview only. Save a copy to retain finishes. Opening cabinets does not check clearances."></small>
 </dialog>
 <dialog id="wallEditor" aria-labelledby="wallTitle">
 <div class="wallBar"><strong id="wallTitle" data-t="صمّم على الحائط|Wall designer"></strong><button id="exitWall" data-t="إلغاء|Cancel"></button><button id="applyWall" class="red" data-t="اعتماد الرسم|Apply layout"></button></div>
@@ -95,5 +95,26 @@
 </form>
 </div>
 </div></dialog>
-<script src="engine.js?v=7"></script><script src="walls.js?v=7"></script><script src="play.js?v=7"></script>
-<script src="elevation.js?v=7"></script></body></html>
+<dialog id="portfolio" aria-labelledby="bookTitle">
+<div class="bookHead"><strong id="bookTitle" data-t="تصميماتي|My designs"></strong><button id="bookClose" data-t="رجوع|Back"></button></div>
+<section id="bookMain">
+<form id="saveCopy"><input id="copyName" maxlength="50" required aria-label="اسم التصميم / Design name"><button class="red" data-t="حفظ نسخة|Save copy"></button></form>
+<small data-t="النسخ محفوظة في المتصفح ده فقط. احتفظ برابط لأي تصميم مهم قبل مسح بيانات المتصفح.|Copies stay in this browser. Keep a link for important designs before clearing site data."></small>
+<div id="bookActions"></div>
+<div id="savedGrid"></div>
+</section>
+<section id="bookCompare" hidden></section>
+<section id="bookRequest" hidden>
+<h3 data-t="طلب معاينة وتسعير|Request a visit and quotation"></h3>
+<div id="briefPlan"></div>
+<div class="bookRow"><select id="serviceType" aria-label="نوع الطلب / Request"><option data-t="معاينة وتسعير|Site visit and quotation"></option><option data-t="معاينة|Site visit"></option><option data-t="تسعير مبدئي|Preliminary quotation"></option></select><input id="district" maxlength="70" aria-label="المدينة / City"></div>
+<textarea id="requestNote" maxlength="240" rows="2" aria-label="ملاحظات / Notes"></textarea>
+<small data-t="راجع الرسالة. أي شخص معاه الرابط يقدر يفتح التصميم. المدينة والملاحظات موجودة في نص الرسالة فقط. الصور تُرفق يدويًا.|Review the message. Anyone with the link can view the design. City and notes appear only in the message. Attach images manually."></small>
+<pre id="requestPreview" dir="auto"></pre>
+<div class="bookRow"><button class="red" id="sendBrief" data-t="فتح واتساب فراتيللي|Open Fratelli WhatsApp"></button><button id="copyBrief" data-t="نسخ الرسالة|Copy message"></button><button id="copyLink" data-t="نسخ رابط التصميم|Copy design link"></button></div>
+</section>
+<section id="incoming" hidden></section>
+<p id="bookStatus" role="status"></p>
+</dialog>
+<script src="engine.js?v=8"></script><script src="walls.js?v=8"></script><script src="share.js?v=8"></script><script src="play.js?v=8"></script>
+<script src="elevation.js?v=8"></script><script src="portfolio.js?v=8"></script></body></html>

@@ -136,3 +136,29 @@ body:has(#tour[open]){overflow:hidden}
 #tour #stage{height:62dvh}
 @media(max-width:750px){#looks .bar{gap:4px}#looks select{max-width:45%}#tour #stage{min-height:220px}}
 @media print{#audit,#whole{display:none}}
+#portfolio{width:min(1020px,98vw);max-width:100vw;max-height:94dvh;background:#faf8f4;padding:0 18px 12px;overscroll-behavior:contain}
+body:has(#portfolio[open]){overflow:hidden}
+.bookHead,#saveCopy,#bookActions,.bookRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bookHead{position:sticky;top:0;z-index:1;justify-content:space-between;background:#232520;color:#edd499;padding:10px 18px;margin:0 -18px 15px}
+.bookHead button{color:#232520}
+#saveCopy input,#district{flex:1;min-width:100px}
+#bookActions{margin:12px 0;position:sticky;top:60px;z-index:1;background:#faf8f4;padding:5px 0}#bookActions .dark{width:auto}#bookActions span{font-weight:bold}
+#savedGrid,.pairGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(278px,100%),1fr))}
+.pairGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planCard,#briefPlan{display:flex;flex-direction:column;gap:6px;padding:12px;background:white;border:1px solid var(--edge);border-radius:14px;overflow-wrap:anywhere}
+#portfolio img{display:block;width:100%;height:168px;object-fit:contain;background:#f5f3ed;border-radius:9px}
+#portfolio small{color:#55534f}
+#portfolio label{cursor:pointer;display:flex;gap:6px;align-items:center}
+#portfolio input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+#portfolio .bookRow button{font-size:13px;padding:6px 9px}
+#bookCompare table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:14px;text-align:center;background:#fff}
+#bookCompare th,#bookCompare td{padding:7px;border:1px solid #ddd;overflow-wrap:anywhere}
+.different{background:#faf0da}
+#bookStatus:not(:empty){position:sticky;bottom:0;padding:10px;background:#fff6df;border:1px solid #decba3}
+#portfolio textarea,#requestPreview{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--edge);width:100%;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+#requestPreview{font-size:14px;max-height:190px;overflow:auto}
+#briefPlan{margin:12px 0;display:grid;grid-template-columns:120px 1fr}
+#briefPlan img{grid-row:span 2;height:80px}
+#incoming img{height:min(46vh,390px)}
+#myPlans{background:#262823;color:#f6d895}
+@media(max-width:700px){#portfolio{padding:0 10px 10px}.bookHead{margin:0 -10px 10px}.pairGrid{gap:4px}.pairGrid .planCard{padding:5px}.pairGrid img{max-height:130px}#bookCompare{font-size:13px}#tour .bar:first-child{letter-spacing:0}#tourTitle{display:none}}

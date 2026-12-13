@@ -39,6 +39,7 @@ function start(){
     }catch{saveStatus("off");}
     document.querySelector("main").inert=false;
     localize();
+    document.dispatchEvent(new Event("plannerready"));
   }
   localize();
   try{
@@ -137,14 +138,15 @@ function transformed(u){
   return '<g transform="translate('+x+' '+y+') rotate('+u.r*90+')">'+art(u)+'</g>';
 }
 function visible(u){return layer===0||(layer===3?K.point(u):!K.point(u)&&(layer===1?u.z<100:u.z>=100));}
-function unit(u,i,ghost=false,bad=false){
-  const b=K.box(u),active=i===selected||ghost;
+function unit(u,i,ghost=false,bad=false,copy=false){
+  const b=K.box(u),active=(!copy&&i===selected)||ghost;
   const stroke=bad?"#d90016":active?"#b51226":"#465047";
   const outline=active?'<rect width="'+b.w+'" height="'+b.d+'" rx="2" stroke="'+stroke+'" stroke-width="2.5" fill="'+(bad?"#cf162838":"transparent")+'"/>':"";
-  return '<g '+(ghost?'pointer-events="none"':'data-unit="'+i+'" role="button" tabindex="0" aria-label="'+nameOf(u)+' '+u.w+'"')+' transform="translate('+u.x+' '+u.y+')" stroke="#42463e" stroke-width=".85" opacity="'+(layer===0&&u.z>=100&&!K.opening(u)?.68:1)+'">'+transformed(u)+outline+'</g>';
+  return '<g '+(ghost||copy?'pointer-events="none"':'data-unit="'+i+'" role="button" tabindex="0" aria-label="'+nameOf(u)+' '+u.w+'"')+' transform="translate('+u.x+' '+u.y+')" stroke="#42463e" stroke-width=".85" opacity="'+((copy||layer===0)&&u.z>=100&&!K.opening(u)?.68:1)+'">'+transformed(u)+outline+'</g>';
 }
-function paint(){
-  const {w,d,poly,units}=state;
+function paint(){drawPlan(plan,state,points,false);}
+function drawPlan(plan,source,points,copy){
+  const {w,d,poly,units}=source;
   const scale=Math.max(w,d)/440;
   plan.setAttribute("viewBox",[-38*scale,-32*scale,w+76*scale,d+64*scale].join(" "));
   let html='<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#dedbd1" stroke-width=".45"/></pattern><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e2dcd2"/><path d="M0 0L5 5" stroke="#716759"/></pattern></defs>';
@@ -162,9 +164,9 @@ function paint(){
   }else{
     const priority=u=>K.point(u)?3:K.opening(u)?2:u.z>=100?1:0;
     units.map((u,i)=>({u,i})).sort((a,b)=>priority(a.u)-priority(b.u)).forEach(({u,i})=>{
-      if(visible(u))html+=unit(u,i);
+      if(copy||visible(u))html+=unit(u,i,false,false,copy);
     });
-    if(drag?.moved&&drag.candidate)html+=unit(drag.candidate,-1,true,!!drag.error);
+    if(!copy&&drag?.moved&&drag.candidate)html+=unit(drag.candidate,-1,true,!!drag.error);
   }
   plan.innerHTML=html;
 }
@@ -200,7 +202,7 @@ function render(){
   $("undo").disabled=!past.length||!!points;
   $("redo").disabled=!future.length||!!points;
   $("drawing").hidden=!points;
-  for(const id of ["whole","facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
+  for(const id of ["myPlans","quoteDesign","whole","facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
   $("library").inert=!!points;
   $("layer").innerHTML=options(layers);$("layer").value=layer;
   $("dimensions").textContent=state.w+" × "+state.d+" cm";
@@ -396,7 +398,7 @@ function cancelDrag(){if(drag){drag=null;render();}}
 window.addEventListener("pointercancel",cancelDrag);
 window.addEventListener("blur",cancelDrag);
 window.addEventListener("keydown",e=>{
-  if($("wallEditor").open||$("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
+  if($("portfolio").open||$("wallEditor").open||$("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
   if(e.key==="Escape"){cancelDrag();return;}
   if(drag)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
@@ -433,10 +435,11 @@ start();
 let viewer;
 $("back2").onclick=()=>$("tour").close();
 $("preview").onclick=async()=>{
+  $("saveView").disabled=$("photo3").disabled=true;
   $("tour").showModal();
   $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
   try{
-    viewer??=await import("./tour.js?v=7");
+    viewer??=await import("./tour.js?v=8");
     if($("tour").open)viewer.show(state,K,t);
   }catch(error){
     $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");

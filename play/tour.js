@@ -606,12 +606,12 @@ export function show(s, K, t) {
     "floorType",
     "backsplash",
   ]) {
-    $(key).selectedIndex = 0;
+    $(key).selectedIndex = DesignLink.validLook(s.looks)?s.looks[key]:0;
     on($(key), "change", render);
   }
   $("cutaway").checked = true;
   on($("cutaway"), "change", render);
-  $("led").checked = true;
+  $("led").checked = DesignLink.validLook(s.looks)?!!s.looks.led:true;
   on($("led"), "change", render);
   $("openFronts").checked = false;
   on($("openFronts"), "change", () => {
@@ -666,6 +666,8 @@ export function show(s, K, t) {
   });
   const resize = new ResizeObserver(render);
   resize.observe(canvas);
+  on(canvas,"captureview",render);
+  $("saveView").disabled=$("photo3").disabled=false;
   on(dialog, "close", () => {
     cancelAnimationFrame(frame);
     resize.disconnect();

@@ -25,7 +25,19 @@ with sync_playwright() as p:
     for summary in t.locator(".faq summary").all():
      summary.click();assert summary.locator("..").get_attribute("open") is not None;summary.click()
     assert t.locator('[data-project]').count()==12
-    assert t.evaluate('''async()=>{let a=Object.values(projects).flatMap(p=>p.images);await Promise.all(a.map(s=>{let i=new Image;i.src=s;return i.decode()}));return a.length}''')==49
+    # Decode every gallery image in bounded batches on memory-constrained browsers.
+    assert t.evaluate('''async()=>{
+     const files=Object.values(projects).flatMap(p=>p.images);
+     for(let start=0; start<files.length; start+=4){
+      await Promise.all(files.slice(start,start+4).map(async src=>{
+       const image=new Image();
+       image.src=src;
+       try { await image.decode(); } catch { throw Error("Cannot decode "+src); }
+       if(!image.naturalWidth) throw Error("Missing dimensions "+src);
+      }));
+     }
+     return files.length;
+    }''')==49
    else:assert t.evaluate('projectType.selectedOptions[0].dataset.key')==f.stem
    for el in t.locator('[data-project]').all():
     el.click()

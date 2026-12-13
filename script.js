@@ -279,6 +279,7 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  document.querySelectorAll("#sample-list li span").forEach(item => lines.push(item.textContent));
   const comparison = document.querySelector("#material-request");
   if (comparison && !comparison.hidden) lines.push(comparison.querySelector("span").textContent);
   if (!opening.disabled) {

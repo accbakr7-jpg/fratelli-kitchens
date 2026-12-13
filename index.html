@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213-5">
+  <link rel="stylesheet" href="style.css?v=20261213-6">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -319,10 +319,12 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow"><span></span><span class="lang-ar">دليل الاختيار</span><span class="lang-en">Selection guide</span></p>
-          <h2 id="guide-title"><span class="lang-ar">مكتبة الخامات</span><span class="lang-en">Material library</span></h2>
+          <h2 id="guide-title"><span class="lang-ar">مكتبة الخامات والإكسسوارات</span><span class="lang-en">Materials & hardware</span></h2>
         </div>
-        <p><span class="lang-ar">اختر فئة ثم قارن بديلين. الألوان توضيحية، والتوافر والسعر والضمان تخضع لمواصفات العيّنة وعرض السعر.</span><span class="lang-en">Pick a category and compare two options. Colours are illustrative. Confirm availability, pricing and warranty against the sample and quotation.</span></p>
+        <p><span class="lang-ar">افتح الصورة لمقارنة المواصفات وإضافة اختياراتك لطلب السعر. الألوان توضيحية، والتوافر والسعر والضمان تخضع لمواصفات العيّنة وعرض السعر.</span><span class="lang-en">Open a sample to compare specifications and build your quote. Colours are illustrative. Confirm availability, pricing and warranty against the sample and quotation.</span></p>
       </div>
+      <div id="atelier"></div>
+      <h3 class="compare-title"><span class="lang-ar">قارن بين خامتين</span><span class="lang-en">Compare two materials</span></h3>
       <div id="material-groups" class="pills" role="group" aria-labelledby="guide-title"></div>
       <p id="material-intro"></p>
       <div id="material-pair"></div>
@@ -369,6 +371,7 @@
           </div>
           <small><span class="lang-ar">لو المقاسات مختلفة، اكتب مقاس كل فتحة في التفاصيل. نعتمد المقاسات النهائية بعد المعاينة.</span><span class="lang-en">List different sizes in the notes. Final measurements are confirmed on site.</span></small>
         </fieldset>
+        <div class="form-wide" id="sample-list" hidden></div>
         <div class="form-wide" id="material-request" hidden><span role="status"></span><button type="button"><span class="lang-ar">إزالة المقارنة</span><span class="lang-en">Remove comparison</span></button></div>
         <label class="form-wide"><span class="lang-ar">الأبعاد التقريبية أو تفاصيل المشروع</span><span class="lang-en">Approximate dimensions or project details</span><textarea id="project-details" name="details" rows="4"></textarea></label>
         <button class="button button-primary form-wide" type="submit"><span class="lang-ar">أرسل الطلب عبر واتساب</span><span class="lang-en">Send request via WhatsApp</span><b aria-hidden="true">↗</b></button>
@@ -425,7 +428,8 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261213-5"></script>
-  <script src="showroom.js?v=20261213-5"></script>
+  <script src="script.js?v=20261213-6"></script>
+  <script src="showroom.js?v=20261213-6"></script>
+  <script src="atelier.js?v=20261213-6"></script>
 </body>
 </html>

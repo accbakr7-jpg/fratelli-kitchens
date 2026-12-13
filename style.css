@@ -534,8 +534,12 @@ html[data-lang] .product-hero h1 { font-size:clamp(2.4rem,4.2vw,5rem); line-heig
 .product-card {position:relative}
 .concept-label {position:absolute;inset-inline-start:12px;top:12px;color:white;background:#171717da;padding:6px 10px;font-size:.82rem}
 #upvc-ideas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-block:14px 32px;color:var(--ink)}
-#upvc-ideas img {aspect-ratio:4/5}
+#upvc-ideas img {aspect-ratio:1}
 .profile-drawing {margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
 .profile-drawing summary {cursor:pointer;font-weight:bold;color:var(--accent)}
 .profile-drawing img {width:min(100%,600px);margin:20px auto}
 @media(max-width:640px){#upvc-ideas {grid-template-columns:1fr}}
+.product-card img[src^="upvc-villa-"] {object-position:center 38%}
+html[data-product^="upvc-"] .hero-visual {aspect-ratio:1;width:100%;min-height:0;align-self:center}
+html[data-product^="upvc-"] .hero-photo img {object-fit:contain}
+html[data-product^="upvc-"] .hero-photo figcaption {bottom:0;inset-inline-start:0;font-size:clamp(.72rem,1vw,.9rem);padding:5px 12px}

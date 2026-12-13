@@ -48,7 +48,7 @@ catalog = [
 home=Path('index.html')
 html=home.read_text()
 def cover(img):
-    return "upvc-"+img.replace(".svg",".webp") if img.endswith(".svg") else img
+    return "upvc-villa-"+img.replace(".svg",".webp") if img.endswith(".svg") else img
 
 cards=[]
 for i,(slug,ar,en,img,gallery,brief,copy,steps) in enumerate(catalog,1):

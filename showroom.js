@@ -223,6 +223,20 @@
          ["اسأل عن نوع الخشب ودرجة اللصق والسُمك.","Ask about timber species, bond class and thickness."]]
       ]
     },
+    surface: {
+      name:["أسطح العمل","Worktops"],
+      intro:["قارن عيّنتين بنفس السُمك وشكل الحافة، وراجع أماكن الوصلات على مخطط مطبخك.","Compare equal thicknesses and edge profiles. Check seams on your kitchen plan."],
+      options:[
+        ["quartz",["كوارتز","Quartz"],["سطح مركّب من حبيبات معدنية ومادة رابطة.","An engineered surface of mineral particles and a binder."],
+         ["عندما تريد تكرار لون أو نمط محدد.","When you want a consistent colour or pattern."],
+         ["طابق العيّنة مع اللوح المتاح تحت إضاءة المطبخ.","Match the sample with the slab under kitchen lighting."],
+         ["راجع تعليمات الحرارة وكلفة فتحات الحوض والموقد.","Check heat guidance and sink and hob cutout costs."]],
+        ["granite",["جرانيت طبيعي","Natural granite"],["حجر طبيعي يختلف نقشه من لوح لآخر.","Natural stone with variations between slabs."],
+         ["عندما تفضّل عروقًا طبيعية مميزة.","When individual natural markings are important."],
+         ["عاين اللوح بالكامل وحدد اتجاه العروق قرب الوصلات.","Inspect the whole slab and plan grain direction at seams."],
+         ["اسأل عن معالجة السطح وتشطيب الحواف وتكلفة التركيب.","Ask about surface treatment, edge finishing and fitting costs."]]
+      ]
+    },
     glazing: {
       name:["زجاج UPVC","UPVC glazing"],
       intro:["قارن تكوين الزجاج داخل نفس القطاع. الأداء الفعلي يتأثر بالزجاج والقطاع والإحكام والتركيب معًا.","Compare glass units in the same profile. Glass, frame, seals and installation all affect overall performance."],
@@ -243,29 +257,60 @@
     }
   };
   let group=product?.startsWith("upvc-") ? "glazing" : "finish";
-  const pairs={finish:[0,1],board:[0,1],glazing:[0,1]};
+  const pairs=Object.fromEntries(Object.keys(library).map(k=>[k,[0,1]]));
+  const tiles={hpl:0,acrylic:1,melamine:2,veneer:3,mdf:4,chip:2,ply:5,quartz:6,granite:7};
+  const validPair=(key,indices)=>Object.hasOwn(library,key) && Array.isArray(indices) &&
+    indices.length===2 && indices[0]!==indices[1] && indices.every(n=>Number.isInteger(n)&&library[key].options[n]);
   let requested=null;
   const request=$("material-request");
+  function persistPair() {
+    preferences.write("comparison",{group,pairs,requested});
+  }
+  function restorePair() {
+    const saved=preferences.read("comparison");
+    for (const key of Object.keys(pairs)) {
+      const indices=saved?.pairs?.[key];
+      pairs[key]=validPair(key,indices) ? indices : [0,1];
+    }
+    group=typeof saved?.group==="string" && Object.hasOwn(library,saved.group) ? saved.group :
+      (product?.startsWith("upvc-") ? "glazing" : "finish");
+    const r=saved?.requested;
+    requested=typeof r?.group==="string" && validPair(r.group,r.indices) ? r : null;
+  }
   function renderRequest() {
     request.hidden=!requested;
+    preferences.summary();
     if (!requested) return;
     const data=library[requested.group];
     request.querySelector("span").textContent=tr(["تسعير بديلين","Price both options"])+" · "+tr(data.name)+" — "+
       requested.indices.map(i=>tr(data.options[i][1])).join(" / ");
   }
-  request.querySelector("button").onclick=()=>{requested=null;renderRequest();};
+  request.querySelector("button").onclick=()=>{requested=null;persistPair();renderRequest();};
   $("use-pair").onclick=()=>{
     requested={group,indices:[...pairs[group]]};
+    persistPair();
     renderRequest();
   };
   const labels=[["التكوين","Composition"],["متى تفكّر فيه؟","When to consider it"],["ما الذي تفحصه؟","What to check"],["قبل اعتماد السعر","Before approving a price"]];
   function compare(focusSide) {
     const data=library[group], indices=pairs[group];
     $("material-intro").textContent=tr(data.intro);
+    $("detail-view").hidden=group==="glazing";
+    $("image-note").textContent=group==="glazing" ? tr(["رسم يوضّح عدد الألواح، لا يمثّل السُمك الفعلي.","Schematic pane count, not to scale."]) :
+      tr(["صور توضيحية بالذكاء الاصطناعي. اعتمد اللون والملمس من عيّنة فعلية.","AI illustrations. Confirm colour and texture on a physical sample."]);
     $("material-pair").replaceChildren(...indices.map((selected,side)=>{
       const label=el("label");
       const swatch=el("span");
-      swatch.className="swatch "+data.options[selected][0];
+      const code=data.options[selected][0];
+      swatch.className="swatch "+code;
+      swatch.setAttribute("aria-hidden","true");
+      if (Object.hasOwn(tiles,code)) {
+        const tile=tiles[code];
+        swatch.className="sample-photo compare-photo";
+        swatch.style.setProperty("--sheet","url(samples-cd.webp)");
+        swatch.style.setProperty("--x",(tile%3)*50+"%");
+        swatch.style.setProperty("--y",Math.floor(tile/3)*50+"%");
+      }
       const select=el("select");
       select.setAttribute("aria-label",tr(side ? ["الخيار الثاني","Second option"] : ["الخيار الأول","First option"]));
       data.options.forEach((item,n)=>{
@@ -273,7 +318,7 @@
         option.disabled=n===indices[1-side];
         select.add(option);
       });
-      select.onchange=()=>{indices[side]=Number(select.value);compare(side);};
+      select.onchange=()=>{indices[side]=Number(select.value);persistPair();compare(side);};
       label.append(swatch,select);
       return label;
     }));
@@ -294,7 +339,7 @@
   }
   function drawLibrary() {
     const groups=Object.fromEntries(Object.entries(library).map(([key,data])=>[key,data.name]));
-    pills($("material-groups"),groups,group,key=>{group=key;compare();});
+    pills($("material-groups"),groups,group,key=>{group=key;persistPair();compare();});
     compare();
     renderRequest();
   }
@@ -303,6 +348,13 @@
     drawLibrary();
     workActions();
   }
+  $("swap-pair").onclick=()=>{pairs[group].reverse();persistPair();compare();};
+  $("detail-view").onclick=()=>{
+    const zoom=$("material-pair").classList.toggle("zoomed");
+    $("detail-view").setAttribute("aria-pressed",String(zoom));
+  };
+  restorePair();
+  document.addEventListener("restorechoices",()=>{restorePair();drawLibrary();});
   document.addEventListener("languagechange",localize);
   localize();
   sharedPhoto();

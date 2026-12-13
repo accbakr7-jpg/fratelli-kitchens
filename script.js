@@ -274,6 +274,54 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog && !inside) dialog.close();
 });
 
+// Only catalogue choices are persisted. No contact, project notes or appointment fields.
+const preferences = (() => {
+  const prefix = "fratelli.quote.v1.";
+  let available = true;
+  const memory = new Map();
+  const read = key => {
+    if (!available) return memory.get(key);
+    try {
+      const raw = localStorage.getItem(prefix+key);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    } catch { available=false; return memory.get(key); }
+  };
+  const write = (key,value) => {
+    memory.set(key,value);
+    if (available) {
+      try {
+        if (value == null) localStorage.removeItem(prefix+key);
+        else localStorage.setItem(prefix+key,JSON.stringify(value));
+      } catch { available=false; }
+    }
+    summary();
+  };
+  function summary() {
+    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden])").length;
+    const ar = currentLanguage()==="ar";
+    document.querySelectorAll(".choice-count").forEach(node=>{
+      node.textContent=(ar ? "اختيارات الطلب" : "Quote selections")+" ("+count+")";
+    });
+    document.getElementById("clear-choices").hidden=!count;
+    document.getElementById("storage-info").textContent=available ?
+      (ar ? "الخامات والماركات والمقارنة محفوظة على هذا المتصفح. لا نحفظ بيانات التواصل أو موعد المعاينة هنا." : "Materials, brands and comparisons stay in this browser. Contact and appointment details are not saved here.") :
+      (ar ? "التخزين غير متاح. اختياراتك متاحة في هذه الصفحة فقط." : "Storage unavailable. Choices last only on this page.");
+  }
+  function restore() {
+    document.dispatchEvent(new Event("restorechoices"));
+    summary();
+  }
+  document.getElementById("clear-choices").onclick=()=>{
+    if (!confirm(currentLanguage()==="ar" ? "مسح الخامات والماركات والمقارنة من طلبك؟" : "Clear materials, brands and comparisons from your request?")) return;
+    for (const key of ["samples","brands","comparison"]) write(key,null);
+    restore();
+  };
+  window.addEventListener("storage",e=>{if(!e.key || e.key.startsWith(prefix)) restore();});
+  window.addEventListener("pageshow",restore);
+  document.addEventListener("languagechange",summary);
+  return {read,write,summary};
+})();
 const intent = document.querySelector("#intent");
 const visit = document.querySelector("#visit-slot");
 const estimate = document.querySelector("#estimate");
@@ -283,7 +331,10 @@ const basis = document.querySelector("#basis");
 const total = document.querySelector("#total");
 const attach = document.querySelector("#attach-cost");
 function refreshRequest() {
-  visit.hidden = intent.selectedIndex !== 1;
+  visit.disabled = visit.hidden = intent.selectedIndex !== 1;
+  document.getElementById("visit-day").min = new Intl.DateTimeFormat("sv-SE",{
+    timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"
+  }).format(new Date());
   const pieces = basis.selectedIndex === 2;
   amount.step = pieces ? "1" : "0.001";
   amount.min = pieces ? "1" : "0.001";
@@ -297,6 +348,11 @@ function refreshRequest() {
     amount.value + " " + basis.selectedOptions[0].textContent + " × " + rate.value + " = " + cost + (ar ? " ج.م" : " EGP") : "";
 }
 intent.addEventListener("change", refreshRequest);
+document.querySelector("[data-survey]").onclick=()=>{
+  intent.selectedIndex=1;
+  refreshRequest();
+};
+document.getElementById("visit-day").addEventListener("focus",refreshRequest);
 estimate.addEventListener("input", refreshRequest);
 estimate.addEventListener("invalid", () => { estimate.open = true; }, true);
 window.addEventListener("pageshow",refreshRequest);
@@ -312,8 +368,14 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   if (root.dataset.work) lines.push("https://mmfratelli.com/work-" + root.dataset.work + ".html");
   if (intent.selectedIndex === 1) {
     lines.push(intent.selectedOptions[0].textContent);
+    const day = document.getElementById("visit-day").value;
+    const period = document.getElementById("visit-period");
+    const stage = document.getElementById("visit-stage");
+    if (day) lines.push((lang==="ar" ? "تاريخ مقترح: " : "Preferred date: ")+day);
+    if (period.selectedIndex>0) lines.push((lang==="ar" ? "الفترة: " : "Time: ")+period.selectedOptions[0].textContent);
+    if (stage.selectedIndex>0) lines.push((lang==="ar" ? "حالة الموقع: " : "Site: ")+stage.selectedOptions[0].textContent);
     const time = document.querySelector("#visit-time").value.trim();
-    if (time) lines.push((lang === "ar" ? "الموعد المقترح: " : "Preferred time: ") + time);
+    if (time) lines.push((lang === "ar" ? "ملاحظات المعاينة: " : "Survey notes: ") + time);
   }
   const brands = Array.from(document.querySelectorAll("#brands input:checked"), field => field.value);
   if (brands.length) lines.push((lang === "ar" ? "ماركات مفضلة: " : "Preferred brands: ") + brands.join(", "));

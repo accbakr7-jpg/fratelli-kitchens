@@ -565,3 +565,30 @@ html[dir=rtl] #brands h4 {text-align:right}
 #brands input[type=checkbox] {width:20px;height:20px;accent-color:var(--accent)}
 #brand-list strong {display:block}
 #brand-list button {padding:10px;border:1px solid var(--line);background:var(--ivory);margin:4px;cursor:pointer}
+
+/* WEB.09 comparison and survey */
+.choices-bar,.compare-tools,.saved-panel {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.choices-bar {padding:16px 20px;background:var(--ink);color:white;margin-bottom:18px}
+.choices-bar a {font-weight:600;padding:6px 0}
+.choices-bar [data-survey] {margin-inline-start:auto;background:var(--accent);padding:11px 16px}
+#compare {scroll-margin-top:calc(var(--bar) + 20px)}
+#material-pair .compare-photo {aspect-ratio:4/3;max-height:380px}
+#material-pair .compare-photo:before {inset:auto -3%;top:50%;aspect-ratio:1;transform:translateY(-50%)}
+#material-pair.zoomed .compare-photo:before {transform:translateY(-50%) scale(1.65)}
+.compare-tools {margin:16px 0 22px}
+.compare-tools button,.saved-panel button {border:1px solid var(--line);padding:10px 15px;background:white;color:var(--ink);cursor:pointer}
+.compare-tools button[aria-pressed=true] {background:var(--ink);color:white}
+.compare-tools small {color:var(--muted);line-height:1.6}
+.saved-panel,#visit-slot {min-width:0;padding:18px;background:var(--ivory);border:1px solid var(--line)}
+.saved-panel p,#visit-slot p {font-size:.95rem;line-height:1.6;margin:0 0 10px;width:100%}
+.saved-panel a,.saved-panel button {color:var(--accent);font-size:.94rem}
+#visit-slot {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#visit-slot p {grid-column:1/-1}
+#visit-slot legend {font-weight:bold}
+#visit-slot input {min-width:0}
+@media(max-width:640px){
+  #visit-slot {grid-template-columns:minmax(0,1fr)}
+  .choices-bar [data-survey] {margin:0;text-align:center;width:100%}
+  #material-pair .compare-photo {aspect-ratio:1}
+  .compare-tools button {padding:10px;font-size:.9rem}
+}

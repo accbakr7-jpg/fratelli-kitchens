@@ -53,6 +53,7 @@
       '<li><span>'+[samples[id][1],tiers[tier],origins[origin]].map(local).join(" · ")+'</span> <button type="button" data-remove="'+id+'">'+local("حذف|Remove")+'</button></li>').join("")+'</ul>';
     hub.querySelector(".sample-count").textContent = chosen.size ? local("راجع طلبك|Review quote")+" ("+chosen.size+") ↗" : "";
     hub.querySelector(".sample-count").hidden = !chosen.size;
+    preferences.summary();
   }
   function results(){
     const normalized = s=>s.toLowerCase().normalize("NFD").replace(/[\u064B-\u065F]/g,"").replace(/ة/g,"ه");
@@ -83,6 +84,7 @@
     modal.querySelector(".sample-close").onclick=()=>modal.close();
     modal.querySelector(".sample-add").onclick=()=>{
       chosen.set(i,Array.from(modal.querySelectorAll("select"),s=>Number(s.value)));
+      preferences.write("samples",[...chosen]);
       modal.close();
       selection();
       results();
@@ -106,9 +108,21 @@
   list.onclick=e=>{
     if(!e.target.hasAttribute("data-remove"))return;
     chosen.delete(Number(e.target.dataset.remove));
+    preferences.write("samples",[...chosen]);
     selection();
     results();
   };
+  function restoreSamples() {
+    chosen.clear();
+    const items = preferences.read("samples");
+    if (Array.isArray(items)) for (const entry of items) {
+      if (!Array.isArray(entry) || !Array.isArray(entry[1])) continue;
+      const [id,[tier,origin]]=entry;
+      if ([id,tier,origin].every(Number.isInteger) && samples[id] && tiers[tier] && origins[origin]) chosen.set(id,[tier,origin]);
+    }
+  }
+  restoreSamples();
+  document.addEventListener("restorechoices",()=>{restoreSamples();selection();results();});
   document.addEventListener("languagechange",render);
   render();
 })();
@@ -157,7 +171,7 @@
       remove.type = "button";
       remove.textContent = item.value+" ×";
       remove.setAttribute("aria-label",tr("حذف ","Remove ")+item.value);
-      remove.onclick = () => { item.checked=false; selections(); };
+      remove.onclick = () => { item.checked=false; saveBrands(); };
       summary.append(remove);
     }
   }
@@ -171,7 +185,19 @@
     filter();
   };
   field.oninput = filter;
-  directory.onchange = selections;
+  function saveBrands() {
+    preferences.write("brands",Array.from(directory.querySelectorAll("input:checked"),input=>input.value));
+    selections();
+  }
+  function restoreBrands() {
+    const saved = preferences.read("brands");
+    for (const checkbox of directory.querySelectorAll("input[type=checkbox]")) checkbox.checked=Array.isArray(saved) && saved.includes(checkbox.value);
+    selections();
+    preferences.summary();
+  }
+  restoreBrands();
+  document.addEventListener("restorechoices",restoreBrands);
+  directory.onchange = saveBrands;
   const refresh = () => { filter(); selections(); };
   document.addEventListener("languagechange",refresh);
   window.addEventListener("pageshow",refresh);

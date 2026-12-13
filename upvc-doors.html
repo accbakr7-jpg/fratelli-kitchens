@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213-6">
+  <link rel="stylesheet" href="style.css?v=20261213-7">
 </head>
 <body>
   <a class="skip-link" href="#main">
@@ -119,6 +119,24 @@
         </fieldset>
         <div class="form-wide" id="sample-list" hidden></div>
         <div class="form-wide" id="material-request" hidden><span role="status"></span><button type="button"><span class="lang-ar">إزالة المقارنة</span><span class="lang-en">Remove comparison</span></button></div>
+        <label class="form-wide"><span class="lang-ar">نوع الطلب</span><span class="lang-en">Request</span><select id="intent">
+          <option value="price" data-ar="عرض سعر" data-en="Quotation">عرض سعر</option>
+          <option value="visit" data-ar="معاينة وعرض سعر" data-en="Survey and quotation">معاينة وعرض سعر</option>
+        </select></label>
+        <label class="form-wide" id="visit-slot" hidden><span class="lang-ar">الموعد المفضّل للمعاينة (يُؤكَّد بالتواصل معك)</span><span class="lang-en">Preferred visit time (subject to confirmation)</span><input id="visit-time" maxlength="100" type="text"></label>
+        <details class="form-wide" id="estimate">
+          <summary><span class="lang-ar">احسب تكلفة بند من عرض عندك</span><span class="lang-en">Estimate an item using your own rate</span></summary>
+          <p><span class="lang-ar">أدخل الكمية وسعر الوحدة بالجنيه من عرضك. الناتج تقديري لهذا البند فقط ولا يُعد عرض سعر من فراتيللي.</span><span class="lang-en">Enter quantity and unit rate in EGP. This single-item estimate is not a Fratelli quotation.</span></p>
+          <label><span class="lang-ar">الوحدة</span><span class="lang-en">Unit</span><select id="basis">
+            <option data-ar="متر طولي" data-en="Linear metre">متر طولي</option>
+            <option data-ar="متر مربع" data-en="Square metre">متر مربع</option>
+            <option data-ar="قطعة" data-en="Piece">قطعة</option>
+          </select></label>
+          <label><span class="lang-ar">الكمية</span><span class="lang-en">Quantity</span><input id="amount" type="number" step="0.001" min="0.001" max="99999" inputmode="decimal"></label>
+          <label><span class="lang-ar">سعر الوحدة بالجنيه</span><span class="lang-en">Unit rate in EGP</span><input id="rate" type="number" step="0.01" min="0.01" max="900000" inputmode="decimal"></label>
+          <output id="total" aria-live="polite"></output>
+          <label><input type="checkbox" id="attach-cost"> <span class="lang-ar">أرفق التقدير بالطلب</span><span class="lang-en">Include estimate in request</span></label>
+        </details>
         <label class="form-wide"><span class="lang-ar">الأبعاد التقريبية أو تفاصيل المشروع</span><span class="lang-en">Approximate dimensions or project details</span><textarea id="project-details" name="details" rows="4"></textarea></label>
         <button class="button button-primary form-wide" type="submit"><span class="lang-ar">أرسل الطلب عبر واتساب</span><span class="lang-en">Send request via WhatsApp</span><b aria-hidden="true">↗</b></button>
       </form>
@@ -163,6 +181,7 @@
         <h2 id="dialog-title"></h2>
         <p id="dialog-description"></p>
         <div id="dialog-video-wrap" hidden><p class="eyebrow" id="dialog-video-label"></p><video id="dialog-video" controls playsinline preload="none" poster="janna-misr-tv-03.webp"></video></div>
+        <a id="work-page" class="text-link"><span class="lang-ar">صفحة المشروع</span><span class="lang-en">Project page</span> ↗</a>
         <div class="project-actions">
           <button type="button" id="save-work" aria-pressed="false"></button>
           <button type="button" id="share-work"></button>
@@ -174,8 +193,8 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261213-6"></script>
-  <script src="showroom.js?v=20261213-6"></script>
-  <script src="atelier.js?v=20261213-6"></script>
+  <script src="script.js?v=20261213-7"></script>
+  <script src="showroom.js?v=20261213-7"></script>
+  <script src="atelier.js?v=20261213-7"></script>
 </body>
 </html>

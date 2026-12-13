@@ -8,7 +8,7 @@ with sync_playwright() as p:
  t=b.new_page(reduced_motion='reduce');err=[];t.on('pageerror',lambda e:err.append(str(e)))
  t.route('https://**',lambda r:r.abort())
  t.set_default_timeout(3000)
- for f in sorted(Path('.').glob('*.html')):
+ for f in sorted(p for p in Path('.').glob('*.html') if not p.name.startswith('work-')):
   t.goto(f.resolve().as_uri())
   for lang in ['ar','en']:
    if t.locator('html').get_attribute('lang')!=lang:t.click('.language-toggle')

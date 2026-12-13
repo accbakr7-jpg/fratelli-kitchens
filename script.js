@@ -196,6 +196,9 @@ function renderDialog() {
   document.dispatchEvent(new Event("gallerychange"));
   dialogImage.src = `${project.images[activeImage]}`;
   dialogImage.alt = `${project.title[lang]} — ${activeImage + 1}`;
+  const pageLink = document.querySelector("#work-page");
+  pageLink.href = "work-" + activeProject + ".html";
+  pageLink.hidden = root.dataset.work === activeProject;
   dialogTitle.textContent = project.title[lang];
   dialogLocation.textContent = project.location[lang];
   dialogDescription.textContent = project.description[lang];
@@ -271,6 +274,33 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog && !inside) dialog.close();
 });
 
+const intent = document.querySelector("#intent");
+const visit = document.querySelector("#visit-slot");
+const estimate = document.querySelector("#estimate");
+const amount = document.querySelector("#amount");
+const rate = document.querySelector("#rate");
+const basis = document.querySelector("#basis");
+const total = document.querySelector("#total");
+const attach = document.querySelector("#attach-cost");
+function refreshRequest() {
+  visit.hidden = intent.selectedIndex !== 1;
+  const pieces = basis.selectedIndex === 2;
+  amount.step = pieces ? "1" : "0.001";
+  amount.min = pieces ? "1" : "0.001";
+  const valid = amount.value && rate.value && amount.validity.valid && rate.validity.valid;
+  attach.disabled = !valid;
+  if (!valid) attach.checked = false;
+  const ar = currentLanguage() === "ar";
+  const value = Math.round(amount.valueAsNumber * 1000) * Math.round(rate.valueAsNumber * 100);
+  const cost = (Math.round(value / 1000) / 100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  total.textContent = valid ? (ar ? "تقدير العميل " : "Client estimate ") +
+    amount.value + " " + basis.selectedOptions[0].textContent + " × " + rate.value + " = " + cost + (ar ? " ج.م" : " EGP") : "";
+}
+intent.addEventListener("change", refreshRequest);
+estimate.addEventListener("input", refreshRequest);
+estimate.addEventListener("invalid", () => { estimate.open = true; }, true);
+window.addEventListener("pageshow",refreshRequest);
+document.addEventListener("languagechange",refreshRequest);
 document.querySelector("#quote-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const lang = currentLanguage();
@@ -279,6 +309,13 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  if (root.dataset.work) lines.push("https://mmfratelli.com/work-" + root.dataset.work + ".html");
+  if (intent.selectedIndex === 1) {
+    lines.push(intent.selectedOptions[0].textContent);
+    const time = document.querySelector("#visit-time").value.trim();
+    if (time) lines.push((lang === "ar" ? "الموعد المقترح: " : "Preferred time: ") + time);
+  }
+  if (attach.checked && total.textContent) lines.push(total.textContent);
   document.querySelectorAll("#sample-list li span").forEach(item => lines.push(item.textContent));
   const comparison = document.querySelector("#material-request");
   if (comparison && !comparison.hidden) lines.push(comparison.querySelector("span").textContent);
@@ -317,3 +354,7 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 let savedLanguage = "ar";
 try { savedLanguage = localStorage.getItem("fratelli-language") || "ar"; } catch (_) {}
 setLanguage(savedLanguage === "en" ? "en" : "ar");
+
+document.querySelectorAll("[data-gallery-index]").forEach(button => {
+  button.addEventListener("click", () => openProject(root.dataset.work, Number(button.dataset.galleryIndex)));
+});

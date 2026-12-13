@@ -70,7 +70,10 @@
       '<a target="_blank" rel="noopener" href="https://www.dtcdtc.com/product/pivot-star.html">DTC PIVOT-STAR ↗</a>'+
       '<a target="_blank" rel="noopener" href="https://www.samet.com.tr/en-EN/detail/412/">SAMET MASTER ↗</a>'+
       '<a target="_blank" rel="noopener" href="https://www.salice.com/ww/en/products/hinges">Salice ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://goodwood.com.eg/products-list.php?id=4851">Good Wood ↗</a></aside>';
+      '<a target="_blank" rel="noopener" href="https://goodwood.com.eg/products-list.php?id=4851">Good Wood ↗</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.dtcdtc.com/product/top-stays-sq.html">DTC TOP-STAYS SQ ↗</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.samet.com.tr/us-EN/detail/19/smart-slide">SAMET SMART SLIDE ↗</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.salice.com/ww/en/products/accessories-for-furniture/excessories---pull-out/wired-shoe-rack-for-drawer_2">Salice EXCESSORIES ↗</a></aside>';
     const search = hub.querySelector("input");
     search.value=query;
     search.placeholder=local("ابحث عن خامة أو إكسسوار|Search materials or hardware");

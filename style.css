@@ -514,3 +514,19 @@ html[data-lang] .product-hero h1 { font-size:clamp(2.4rem,4.2vw,5rem); line-heig
   #materials .section-heading {grid-template-columns:minmax(0,1fr)}
   html[lang=en] #guide-title {font-size:clamp(1.8rem,7vw,2.15rem)}
 }
+
+.work-series h2 {font-size:clamp(2rem,4vw,4rem);margin:0}
+.work-series > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,32px);margin:32px 0}
+.work-series button {padding:0;border:0;cursor:zoom-in;background:var(--paper);position:relative}
+.work-series button:last-child:nth-child(odd) {grid-column:1/-1}
+.work-series img {width:100%;height:clamp(350px,46vw,740px);object-fit:cover}
+.work-series button span {position:absolute;inset-inline-end:12px;bottom:12px;padding:8px 14px;background:#151515e8;color:white}
+#estimate {border:1px solid var(--line);padding:18px;min-width:0}
+#estimate summary {cursor:pointer;font-weight:700}
+#estimate p {font-size:.94rem;color:var(--muted)}
+#estimate label {margin-top:12px}
+#estimate label:last-child {flex-direction:row;align-items:center}
+#estimate #attach-cost {width:20px;height:20px;accent-color:var(--accent)}
+#total {display:block;color:var(--accent);font-weight:bold;margin-top:16px;overflow-wrap:anywhere}
+@media(max-width:640px){.work-series > div {grid-template-columns:1fr}}
+#estimate:not([open]) > :not(summary) {display:none}

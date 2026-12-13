@@ -6,7 +6,7 @@
 <title>صمّم مطبخك بنفسك | FRATELLI PLAY & DESIGN</title>
 <meta name="description" content="لعبة تصميم مطبخ مجانية من فراتيللي. ارسم المساحة وركّب وحدات المطبخ وغيّر ألوانها واحفظ تصميمك على جهازك.">
 <link rel="canonical" href="https://mmfratelli.com/play/">
-<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="play.css?v=5">
 </head>
 <body>
 <header><a href="../" id="home"><img src="../mm-fratelli-logo-v2.webp" width="100" height="44" alt="Fratelli"></a><div class="title"><b dir="ltr">PLAY <i>&amp;</i> DESIGN</b><small id="save" role="status"></small></div><button id="language">EN</button><button id="new" class="red" data-t="＋ مطبخ جديد|＋ New kitchen"></button></header>
@@ -19,7 +19,7 @@
 </aside>
 <section id="desk">
 <div class="tools">
-<button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
+<button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
 <button id="room" data-t="المقاسات|Room size"></button>
 <button id="draw" data-t="✎ ارسم الحوائط|✎ Draw walls"></button>
 <button id="all" data-t="ملء الشاشة|Full screen"></button>
@@ -53,5 +53,17 @@
 </main>
 <footer data-t="مخطط مبدئي للّعب والتخطيط فقط. يراجع المهندس المقاسات والخدمات قبل التنفيذ. الحفظ على هذا المتصفح فقط.|For play and initial planning. An engineer must verify dimensions and services before installation. Saved in this browser only."></footer>
 <dialog id="popup"><form id="setup"><h2 id="modalTitle"></h2><div id="settings"></div><p id="warning"></p><div class="tools"><button class="red" data-t="تطبيق|Apply"></button><button type="button" id="abort" data-t="إلغاء|Cancel"></button></div></form></dialog>
-<script src="engine.js"></script><script src="play.js"></script>
+<dialog id="tour" aria-labelledby="tourTitle">
+<div class="bar"><strong id="tourTitle" dir="ltr">FRATELLI · 3D</strong><button id="back2" data-t="رجوع للرسم|Back to plan"></button></div>
+<div id="stage"><canvas id="scene" tabindex="0" aria-label="3D"></canvas><div id="hint" role="status"></div></div>
+<div class="bar">
+<button id="walk" class="red"></button><button id="near">＋</button><button id="far">−</button>
+<select id="finish" aria-label="الخامة / Finish"><option data-t="ألوان الرسم|Plan colours"></option><option data-t="بلوط|Oak"></option><option data-t="جوز|Walnut"></option><option data-t="عاجي|Ivory"></option></select>
+<select id="stone" aria-label="السطح / Top"><option data-t="رخام فاتح|Light marble"></option><option data-t="جرانيت داكن|Dark granite"></option></select>
+<select id="light" aria-label="الإضاءة / Light"><option data-t="نهار|Daylight"></option><option data-t="مساء|Evening"></option></select>
+<label><input id="openFronts" type="checkbox"><span data-t="فتح الوحدات|Open cabinets"></span></label>
+<button id="reset3" data-t="ضبط الكاميرا|Reset view"></button></div>
+<small data-t="محاكاة بصرية فقط. تغييرات المعاينة مؤقتة وفتح الوحدات لا يفحص التعارضات.|Visual preview only. Finishes are temporary. Opening cabinets does not check clearances."></small>
+</dialog>
+<script src="engine.js"></script><script src="play.js?v=5"></script>
 </body></html>

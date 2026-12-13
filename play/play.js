@@ -199,7 +199,7 @@ function render(){
   $("undo").disabled=!past.length||!!points;
   $("redo").disabled=!future.length||!!points;
   $("drawing").hidden=!points;
-  for(const id of ["draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
+  for(const id of ["preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
   $("library").inert=!!points;
   $("layer").innerHTML=options(layers);$("layer").value=layer;
   $("dimensions").textContent=state.w+" × "+state.d+" cm";
@@ -395,7 +395,7 @@ function cancelDrag(){if(drag){drag=null;render();}}
 window.addEventListener("pointercancel",cancelDrag);
 window.addEventListener("blur",cancelDrag);
 window.addEventListener("keydown",e=>{
-  if($("popup").open||e.target.matches("input,select")||points)return;
+  if($("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
   if(e.key==="Escape"){cancelDrag();return;}
   if(drag)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
@@ -413,3 +413,17 @@ window.addEventListener("keydown",e=>{
   }
 });
 start();
+
+let viewer;
+$("back2").onclick=()=>$("tour").close();
+$("preview").onclick=async()=>{
+  $("tour").showModal();
+  $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
+  try{
+    viewer??=await import("./tour.js?v=5");
+    if($("tour").open)viewer.show(state,K,t);
+  }catch(error){
+    $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");
+    console.warn(error);
+  }
+};

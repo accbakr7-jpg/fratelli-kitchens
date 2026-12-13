@@ -315,6 +315,8 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
     const time = document.querySelector("#visit-time").value.trim();
     if (time) lines.push((lang === "ar" ? "الموعد المقترح: " : "Preferred time: ") + time);
   }
+  const brands = Array.from(document.querySelectorAll("#brands input:checked"), field => field.value);
+  if (brands.length) lines.push((lang === "ar" ? "ماركات مفضلة: " : "Preferred brands: ") + brands.join(", "));
   if (attach.checked && total.textContent) lines.push(total.textContent);
   document.querySelectorAll("#sample-list li span").forEach(item => lines.push(item.textContent));
   const comparison = document.querySelector("#material-request");

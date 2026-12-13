@@ -65,15 +65,7 @@
   function render(){
     hub.innerHTML = '<div class="sample-tools"><input type="search"><button type="button" class="sample-reset">'+local("مسح الفلاتر|Reset filters")+'</button><a class="sample-count" href="#quote"></a></div>'+
       '<div class="sample-groups">'+groups.map((g,i)=>'<button type="button" data-group="'+i+'">'+local(g)+'</button>').join("")+'</div>'+
-      '<output></output><p>'+local(disclosure)+'</p><div class="samples"></div><button class="more-samples" type="button">'+local("عرض المزيد ＋|Show more ＋")+'</button>'+
-      '<aside><strong>'+local("صور ومواصفات من الكتالوجات الأصلية|Original catalogue photos & specifications")+'</strong>'+
-      '<a target="_blank" rel="noopener" href="https://www.dtcdtc.com/product/pivot-star.html">DTC PIVOT-STAR ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://www.samet.com.tr/en-EN/detail/412/">SAMET MASTER ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://www.salice.com/ww/en/products/hinges">Salice ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://goodwood.com.eg/products-list.php?id=4851">Good Wood ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://www.dtcdtc.com/product/top-stays-sq.html">DTC TOP-STAYS SQ ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://www.samet.com.tr/us-EN/detail/19/smart-slide">SAMET SMART SLIDE ↗</a>'+
-      '<a target="_blank" rel="noopener" href="https://www.salice.com/ww/en/products/accessories-for-furniture/excessories---pull-out/wired-shoe-rack-for-drawer_2">Salice EXCESSORIES ↗</a></aside>';
+      '<output></output><p>'+local(disclosure)+'</p><div class="samples"></div><button class="more-samples" type="button">'+local("عرض المزيد ＋|Show more ＋")+'</button>';
     const search = hub.querySelector("input");
     search.value=query;
     search.placeholder=local("ابحث عن خامة أو إكسسوار|Search materials or hardware");
@@ -119,4 +111,69 @@
   };
   document.addEventListener("languagechange",render);
   render();
+})();
+
+(() => {
+  const hub = document.getElementById("atelier");
+  if ("IntersectionObserver" in window) {
+    hub.classList.add("wait-images");
+    const near = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        hub.classList.remove("wait-images");
+        near.disconnect();
+      }
+    }, {rootMargin:"600px"});
+    near.observe(hub);
+  }
+  const directory = document.querySelector("#brands");
+  const field = directory.querySelector("#brand-query");
+  const filters = directory.querySelector(".pills");
+  const cards = Array.from(directory.querySelectorAll("[data-brand]"));
+  const summary = document.querySelector("#brand-list");
+  const jump = directory.querySelector('a[href="#quote"]');
+  const tr = (ar,en) => document.documentElement.lang === "ar" ? ar : en;
+  const clean = text => text.normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F]/g,"").toLowerCase().trim();
+  let family = "0";
+  function filter() {
+    const terms = clean(field.value).split(/\s+/);
+    let count = 0;
+    for (const card of cards) {
+      const text = clean(card.querySelector("h4").textContent+" "+card.querySelector("p").textContent);
+      card.hidden = (family !== "0" && family !== card.dataset.brand) || !terms.every(t=>text.includes(t));
+      if (!card.hidden) count++;
+    }
+    directory.querySelector("output").textContent = count ? tr("نتائج البحث ","Results ")+count : tr("لا توجد نتائج. جرّب فئة أو اسمًا آخر.","No matches. Try another category or name.");
+  }
+  function selections() {
+    const items = Array.from(directory.querySelectorAll("input:checked"));
+    summary.hidden = jump.hidden = !items.length;
+    summary.replaceChildren();
+    if (!items.length) return;
+    const title = document.createElement("strong");
+    title.textContent = tr("الماركات المفضلة","Preferred brands");
+    summary.append(title);
+    for (const item of items) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = item.value+" ×";
+      remove.setAttribute("aria-label",tr("حذف ","Remove ")+item.value);
+      remove.onclick = () => { item.checked=false; selections(); };
+      summary.append(remove);
+    }
+  }
+  filters.hidden = field.parentElement.hidden = false;
+  filters.onclick = event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    family = button.dataset.family;
+    for (const option of filters.children) option.setAttribute("aria-pressed",String(option===button));
+    if (family==="0") field.value="";
+    filter();
+  };
+  field.oninput = filter;
+  directory.onchange = selections;
+  const refresh = () => { filter(); selections(); };
+  document.addEventListener("languagechange",refresh);
+  window.addEventListener("pageshow",refresh);
+  refresh();
 })();

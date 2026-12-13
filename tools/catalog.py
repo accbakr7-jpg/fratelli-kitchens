@@ -53,11 +53,37 @@ def cover(img):
 cards=[]
 for i,(slug,ar,en,img,gallery,brief,copy,steps) in enumerate(catalog,1):
     badge='' if gallery else '<span class="concept-label">'+both("تصوّر توضيحي","Illustration")+'</span>'
+    preview='thumb-'+Path(cover(img)).stem+'.webp'
+    responsive=f' srcset="{preview} {555 if i==2 else 640}w, {cover(img)} {1280 if i==1 else 1152 if i==2 else 1254}w" sizes="(max-width:640px) 92vw, (max-width:980px) 45vw, 29vw"' if Path(preview).exists() else ''
     cards.append(f'''        <a class="product-card" href="{slug}.html">
-          <img loading="lazy" src="{cover(img)}" alt="">{badge}
+          <img loading="lazy" src="{cover(img)}"{responsive} alt="">{badge}
           <div><small>0{i}</small><h3>{both(ar,en)}</h3><b aria-hidden="true">↗</b></div>
         </a>''')
 html=re.sub(r'(<div class="catalog-grid">).*?(\n      </div>)',lambda m:m[1]+'\n'+'\n'.join(cards)+m[2],html,flags=re.S)
+# Reuse the same project records as the lightbox, without loading any DOM code.
+import json
+import subprocess
+source=Path('script.js').read_text().split('const root =')[0]
+works=json.loads(subprocess.check_output(['node','-e',source+'console.log(JSON.stringify(projects))']))
+groups=[('الكل','All'),('ألواح وأسطح','Boards & surfaces'),('مفصلات ورفع','Hinges & lifts'),('أدراج وتنظيم','Drawers & storage'),('شبابيك وأبواب','Windows & doors')]
+filters=''.join(f'<button type="button" data-family="{i}" aria-pressed="{str(i==0).lower()}">{both(*g)}</button>' for i,g in enumerate(groups))
+rows=[]
+for line in Path('tools/brands.tsv').read_text().splitlines():
+    group,name,ar,en,url=line.split('|')
+    rows.append(f'<article data-brand="{group}"><h4 dir="ltr">{escape(name)}</h4><p>{both(ar,en)}</p><a target="_blank" rel="noopener" href="{escape(url)}">{both("كتالوج الشركة","Catalogue")} ↗</a><label><input type="checkbox" value="{escape(name)}"> {both("أضف للطلب","Add to quote")}</label></article>')
+directory=f"""<section id="brands" aria-labelledby="brand-heading">
+        <h3 id="brand-heading">{both('دليل الماركات','Brand directory')}</h3>
+        <p>{both('حدّد الماركات التي تفضّلها لنسأل عن توافرها في مصر. نؤكّد بلد المنشأ والسعر والضمان حسب كود الموديل.','Select preferred brands to check availability in Egypt. Origin, pricing and warranty depend on the exact model.')}</p>
+        <div class="pills" hidden>{filters}</div>
+        <label hidden>{both('بحث بالماركة أو الاستخدام','Search by brand or use')} <input type="search" id="brand-query"></label>
+        <output aria-live="polite"></output>
+        <div class="brand-grid">{''.join(rows)}</div>
+        <a class="text-link" href="#quote" hidden>{both('راجع اختياراتك','Review selections')} ↗</a>
+      </section>"""
+links=''.join(f'<a href="work-{key}.html">{both(w["title"]["ar"],w["title"]["en"])}</a>' for key,w in works.items())
+nav=f'<details class="work-links"><summary>{both("فهرس المشاريع والمجموعات","Projects and collections")}</summary><nav>{links}</nav></details>'
+for token,content in [('brands',directory),('work-links',nav)]:
+    html=re.sub(f'<!--{token}-->.*?<!--/{token}-->',lambda _:f'<!--{token}-->{content}<!--/{token}-->',html,flags=re.S)
 home.write_text(html)
 base='https://mmfratelli.com/'
 header=html[html.index('<body>'):html.index('  <main')].replace('href="#home"','href="./"')
@@ -65,6 +91,13 @@ for anchor in ('projects','services','process','about'):
     header=header.replace('href="#'+anchor+'"','href="./#'+anchor+'"')
 footer=html[html.index('    <section class="section materials"'):].replace('href="#projects"','href="./#projects"')
 shared=html[html.index('  <link rel="preconnect"'):html.index('  <script type="application/ld+json">')]
+def metadata(kind,title,url,images):
+    node={"@context":"https://schema.org","@type":kind,"name":title,"url":url,"image":[base+x for x in images]}
+    if kind=="Service":
+        node.update(provider={"@id":base+"#business"},areaServed="Egypt")
+    else:
+        node["isPartOf"]={"@id":base+"#website"}
+    return '<script type="application/ld+json">'+json.dumps(node,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
 urls=[base]
 for slug,ar,en,img,gallery,brief,copy,steps in catalog:
     url=base+slug+'.html'
@@ -89,7 +122,7 @@ for slug,ar,en,img,gallery,brief,copy,steps in catalog:
   <meta property="og:description" content="{brief}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{base}{img}">
-{shared}</head>
+{shared}{metadata('Service',ar,url,[img])}</head>
 {header}  <main id="main">
     <section class="hero product-hero">
       <div class="hero-copy">
@@ -106,11 +139,6 @@ for slug,ar,en,img,gallery,brief,copy,steps in catalog:
       <div>{tiles}</div>{diagram}
     </section>
 {footer}''')
-# Reuse the same project records as the lightbox, without loading any DOM code.
-import json
-import subprocess
-source=Path('script.js').read_text().split('const root =')[0]
-works=json.loads(subprocess.check_output(['node','-e',source+'console.log(JSON.stringify(projects))']))
 for i,(key,work) in enumerate(works.items()):
     slug='work-'+key+'.html'
     url=base+slug
@@ -138,7 +166,7 @@ for i,(key,work) in enumerate(works.items()):
   <meta property="og:description" content="{escape(desc['ar'])}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{base}{images[0]}">
-{shared}</head>
+{shared}{metadata('ImageGallery',name['ar'],url,images)}</head>
 {header}  <main id="main">
     <section class="hero product-hero">
       <div class="hero-copy">

@@ -14,9 +14,11 @@
   }
   function change(next, i) {
     if (!K.valid(next)) return message(errors.invalid, true);
-    stack.push([draft, a, index]);
+    stack.push([draft, walls.indexOf(a), index]);
     if (stack.length > 60) stack.shift();
+    const currentWall = walls.indexOf(a);
     draft = next;
+    syncWalls(currentWall);
     index = i;
     draw();
   }
@@ -39,14 +41,9 @@
     next.units[index] = u;
     change(next, index);
   }
-  $("facade").onclick = () => {
-    draft = clone(state);
-    stack = [];
+  function syncWalls(n) {
     walls = W.list(draft);
-    moving = null;
-    const u = draft.units[selected];
-    a = walls.find((w) => u && W.project(w, u).attached) || walls[0];
-    index = u && W.project(a, u).attached ? selected : -1;
+    a = walls[n];
     $("wallPick").innerHTML = walls
       .map(
         (w, i) =>
@@ -60,6 +57,18 @@
           " cm</option>",
       )
       .join("");
+  }
+  $("editLength").onclick = () =>
+    showSurvey(draft, walls.indexOf(a), (next) => change(next, index));
+  $("facade").onclick = () => {
+    draft = clone(state);
+    stack = [];
+    walls = W.list(draft);
+    moving = null;
+    const u = draft.units[selected];
+    a = walls.find((w) => u && W.project(w, u).attached) || walls[0];
+    index = u && W.project(a, u).attached ? selected : -1;
+    syncWalls(walls.indexOf(a));
     $("kindWall").innerHTML = [9, 0, 1, 2, 3, 4, 5, 6, 8, 10]
       .map(
         (g) =>
@@ -98,7 +107,9 @@
   };
   $("undoWall").onclick = () => {
     if (stack.length) {
-      [draft, a, index] = stack.pop();
+      let n;
+      [draft, n, index] = stack.pop();
+      syncWalls(n);
       draw();
     }
   };

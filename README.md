@@ -45,3 +45,9 @@ The original current-plan IndexedDB store is unchanged. Named copies are separat
 The on-demand PNG exports are 1800 × 1360 including the brand, dimensions and concept disclaimer. Share v1 packs validated geometry, unit IDs and optional finish choices into a URL fragment using a frozen dictionary and CRC-16 for accidental corruption detection. Do not reorder the dictionary. No phone, name, note, location or image is encoded in the link. It is readable by anyone with the link, is not encrypted and cannot be revoked by deleting a copy. A request opens a WhatsApp draft for the same number as the main website. Users must send it themselves. Photos must be attached separately. Long messages can be copied manually.
 
 Run node tools/test_share.js and python tools/test_portfolio.py alongside the previous game suites. The test intercepts WhatsApp before navigation. Reverting the release preserves the original current plan store and leaves gallery records untouched, but prior clients cannot open GAME.08 links or show the gallery.
+
+### Per-wall survey lengths
+
+The Wall lengths dialog edits all orthogonal edges in whole centimetres. Rectangles keep opposite sides equal. For irregular outlines, enter all lengths or choose an explicit correction for each unmatched axis. The preview validates closure, bounds, crossings and all units before committing. Coordinates remain in the current schema. Wall-attached items follow their wall, retaining their offset from the plan's left or top end unless flush with the far end. Review the movement list before applying. Conflicts block application. Starting with an empty measured room requires a separate confirmation and can be undone. The wall editor keeps this change in its draft until Apply layout.
+
+Run node tools/test_survey.js and python tools/test_survey.py with the other planner tests.

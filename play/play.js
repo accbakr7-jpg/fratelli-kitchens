@@ -202,7 +202,7 @@ function render(){
   $("undo").disabled=!past.length||!!points;
   $("redo").disabled=!future.length||!!points;
   $("drawing").hidden=!points;
-  for(const id of ["myPlans","quoteDesign","whole","facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
+  for(const id of ["lengths","myPlans","quoteDesign","whole","facade","preview","draw","new","room","layer","shuffle","print","family"])$(id).disabled=!!points;
   $("library").inert=!!points;
   $("layer").innerHTML=options(layers);$("layer").value=layer;
   $("dimensions").textContent=state.w+" × "+state.d+" cm";
@@ -398,7 +398,7 @@ function cancelDrag(){if(drag){drag=null;render();}}
 window.addEventListener("pointercancel",cancelDrag);
 window.addEventListener("blur",cancelDrag);
 window.addEventListener("keydown",e=>{
-  if($("portfolio").open||$("wallEditor").open||$("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
+  if($("survey").open||$("portfolio").open||$("wallEditor").open||$("tour").open||$("popup").open||e.target.matches("input,select")||points)return;
   if(e.key==="Escape"){cancelDrag();return;}
   if(drag)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
@@ -439,7 +439,7 @@ $("preview").onclick=async()=>{
   $("tour").showModal();
   $("hint").textContent=t("تجهيز المعاينة…|Preparing scene…");
   try{
-    viewer??=await import("./tour.js?v=8");
+    viewer??=await import("./tour.js?v=9");
     if($("tour").open)viewer.show(state,K,t);
   }catch(error){
     $("hint").textContent=t("تعذر عرض 3D. تأكد من الاتصال ودعم WebGL أو ارجع للرسم.|3D unavailable. Check connection and WebGL support or return to plan.");

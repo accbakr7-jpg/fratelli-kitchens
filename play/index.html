@@ -6,7 +6,7 @@
 <title>صمّم مطبخك بنفسك | FRATELLI PLAY & DESIGN</title>
 <meta name="description" content="لعبة تصميم مطبخ مجانية من فراتيللي. ارسم المساحة وركّب وحدات المطبخ وغيّر ألوانها واحفظ تصميمك على جهازك.">
 <link rel="canonical" href="https://mmfratelli.com/play/">
-<link rel="stylesheet" href="play.css?v=8">
+<link rel="stylesheet" href="play.css?v=9">
 </head>
 <body>
 <header><a href="../" id="home"><img src="../mm-fratelli-logo-v2.webp" width="100" height="44" alt="Fratelli"></a><div class="title"><b dir="ltr">PLAY <i>&amp;</i> DESIGN</b><small id="save" role="status"></small></div><button id="language">EN</button><button id="new" class="red" data-t="＋ مطبخ جديد|＋ New kitchen"></button></header>
@@ -20,6 +20,7 @@
 <section id="desk">
 <div class="tools">
 <button class="dark" id="myPlans" data-t="تصميماتي|My designs"></button><button id="quoteDesign" data-t="معاينة وتسعير|Visit &amp; quote"></button><button id="whole" class="red" data-t="✦ وزّع المطبخ بالكامل|✦ Plan all walls"></button><button id="facade" data-t="واجهات الحوائط|Wall designer"></button><button class="red" id="preview" data-t="عرض 3D|View 3D"></button><button id="undo" data-t="↶ تراجع|↶ Undo"></button><button id="redo" data-t="↷ إعادة|↷ Redo"></button>
+<button id="lengths" class="dark" data-t="أطوال الحوائط|Wall lengths"></button>
 <button id="room" data-t="المقاسات|Room size"></button>
 <button id="draw" data-t="✎ ارسم الحوائط|✎ Draw walls"></button>
 <button id="all" data-t="ملء الشاشة|Full screen"></button>
@@ -78,7 +79,7 @@
 <div class="wallBar"><strong id="wallTitle" data-t="صمّم على الحائط|Wall designer"></strong><button id="exitWall" data-t="إلغاء|Cancel"></button><button id="applyWall" class="red" data-t="اعتماد الرسم|Apply layout"></button></div>
 <div class="wallBody">
 <div>
-<div class="wallBar"><select id="wallPick" aria-label="الحائط / Wall"></select><button id="allWalls" class="red" data-t="✦ كل الحوائط|✦ All walls"></button><button id="autoWall" data-t="✦ اقترح توزيعًا|Suggest layout"></button><button id="undoWall" data-t="تراجع|Undo"></button></div>
+<div class="wallBar"><select id="wallPick" aria-label="الحائط / Wall"></select><button id="editLength" data-t="تعديل الطول|Edit length"></button><button id="allWalls" class="red" data-t="✦ كل الحوائط|✦ All walls"></button><button id="autoWall" data-t="✦ اقترح توزيعًا|Suggest layout"></button><button id="undoWall" data-t="تراجع|Undo"></button></div>
 <svg id="elevation" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="الواجهة / Elevation"></svg>
 <div id="wallNote" role="status"></div>
 <div id="wallGaps"></div>
@@ -116,5 +117,18 @@
 <section id="incoming" hidden></section>
 <p id="bookStatus" role="status"></p>
 </dialog>
-<script src="engine.js?v=8"></script><script src="walls.js?v=8"></script><script src="share.js?v=8"></script><script src="play.js?v=8"></script>
-<script src="elevation.js?v=8"></script><script src="portfolio.js?v=8"></script></body></html>
+<dialog id="survey" aria-labelledby="measureTitle">
+<div class="bookHead"><strong id="measureTitle" data-t="أطوال الحوائط بالسنتيمتر|Wall lengths in cm"></strong><button id="exitMeasure" data-t="إلغاء|Cancel"></button></div>
+<div class="surveyBody">
+<div class="shapePreview">
+<svg id="measureMap" xmlns="http://www.w3.org/2000/svg" aria-label="مخطط الحوائط / Wall plan"></svg>
+<div id="measureInfo" role="status"></div>
+<div id="balance"></div>
+<details id="moveList"><summary></summary><div></div></details>
+</div>
+<div><p id="measureHelp"></p><div id="lengthList" dir="ltr"></div></div>
+</div>
+<div class="measureFoot"><button id="restoreMeasure" data-t="الأطوال الأصلية|Reset lengths"></button><button id="applyMeasure" class="red" data-t="تطبيق الأطوال|Apply lengths"></button></div>
+</dialog>
+<script src="engine.js?v=9"></script><script src="walls.js?v=9"></script><script src="share.js?v=9"></script><script src="play.js?v=9"></script>
+<script src="measure.js?v=9"></script><script src="survey-ui.js?v=9"></script><script src="elevation.js?v=9"></script><script src="portfolio.js?v=9"></script></body></html>

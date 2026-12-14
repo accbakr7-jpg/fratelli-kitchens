@@ -521,15 +521,7 @@ html[data-lang] .product-hero h1 { font-size:clamp(2.4rem,4.2vw,5rem); line-heig
 .work-series button:last-child:nth-child(odd) {grid-column:1/-1}
 .work-series img {width:100%;height:clamp(350px,46vw,740px);object-fit:cover}
 .work-series button span {position:absolute;inset-inline-end:12px;bottom:12px;padding:8px 14px;background:#151515e8;color:white}
-#estimate {border:1px solid var(--line);padding:18px;min-width:0}
-#estimate summary {cursor:pointer;font-weight:700}
-#estimate p {font-size:.94rem;color:var(--muted)}
-#estimate label {margin-top:12px}
-#estimate label:last-child {flex-direction:row;align-items:center}
-#estimate #attach-cost {width:20px;height:20px;accent-color:var(--accent)}
-#total {display:block;color:var(--accent);font-weight:bold;margin-top:16px;overflow-wrap:anywhere}
 @media(max-width:640px){.work-series > div {grid-template-columns:1fr}}
-#estimate:not([open]) > :not(summary) {display:none}
 
 .product-card {position:relative}
 .concept-label {position:absolute;inset-inline-start:12px;top:12px;color:white;background:#171717da;padding:6px 10px;font-size:.82rem}
@@ -652,3 +644,24 @@ html[dir=rtl] #brands h4 {text-align:right}
 }
 
 @media(max-width:720px){.studio-active .whatsapp-float {visibility:hidden}}
+#packages{scroll-margin-top:92px;background:#f9f8f5}
+#fit-title{font-size:clamp(1.7rem,3.7vw,3.4rem);line-height:1.35}
+#packages p{max-width:75ch;margin:12px 0 26px;color:#585451}
+.fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fit-card{background:white;border:1px solid #d7d2cc;display:flex;flex-direction:column}
+.fit-card svg{display:block;width:100%}
+.fit-card>div{padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;flex:1}
+.fit-card h3{font-size:1.5rem}
+.fit-card ul{margin:15px 0 24px;padding-inline-start:18px;line-height:1.8}
+.fit-card button{margin-top:auto;border:1px solid #242222;color:#242222;background:white;min-height:46px;font:inherit;cursor:pointer}
+.fit-card:has([aria-pressed=true]){outline:2px solid #a51028}
+.fit-card button[aria-pressed=true],.fit-card button:hover{background:#a51028;color:white;border-color:#a51028}
+.fit-card button[aria-pressed=true]::before{content:"✓ "}
+.fit-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+#quantity{min-width:0;padding:15px;border:1px solid var(--line)}
+#quantity summary{cursor:pointer}
+#quantity label{margin-top:12px}
+#quantity:not([open])>label{display:none}
+@media(max-width:780px){.fit-grid{grid-template-columns:1fr}.fit-card svg{max-height:145px;background:#eee9e0}}
+.collection-card > *{min-width:0;overflow-wrap:anywhere}
+.process-intro,.process-section li>div{min-width:0;overflow-wrap:anywhere}

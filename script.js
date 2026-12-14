@@ -148,7 +148,7 @@ function updateSelectOptions() {
   const lang = currentLanguage();
   document.querySelectorAll("#quote-form option[data-ar]").forEach((option) => {
     option.textContent = option.dataset[lang];
-    option.value = option.dataset[lang];
+    if (option.parentElement.id !== "fit-level") option.value = option.dataset[lang];
   });
 }
 
@@ -324,12 +324,40 @@ const preferences = (() => {
 })();
 const intent = document.querySelector("#intent");
 const visit = document.querySelector("#visit-slot");
-const estimate = document.querySelector("#estimate");
 const amount = document.querySelector("#amount");
-const rate = document.querySelector("#rate");
 const basis = document.querySelector("#basis");
-const total = document.querySelector("#total");
-const attach = document.querySelector("#attach-cost");
+const fitLevel = document.getElementById("fit-level");
+const fitKey = "fratelli-fit-v1";
+function displayFit() {
+  document.querySelectorAll("[data-fit]").forEach(button => {
+    button.setAttribute("aria-pressed",String(button.dataset.fit === fitLevel.value));
+  });
+  const ar = currentLanguage() === "ar";
+  document.getElementById("fit-status").textContent = fitLevel.value
+    ? (ar ? "اختيارك ✓ " : "Selected ✓ ") + fitLevel.selectedOptions[0].dataset[currentLanguage()]
+    : (ar ? "ممكن تسيب الاختيار لفريق فراتيللي" : "You can ask our team for guidance");
+}
+function saveFit() {
+  try { localStorage.setItem(fitKey,fitLevel.value); } catch (_) {}
+  displayFit();
+}
+function restoreFit() {
+  try {
+    const value = localStorage.getItem(fitKey);
+    if (Array.from(fitLevel.options).some(o=>o.value===value)) fitLevel.value=value;
+  } catch (_) {}
+  displayFit();
+}
+document.querySelectorAll("[data-fit]").forEach(button => {
+  button.onclick=()=>{
+    fitLevel.value=button.dataset.fit===fitLevel.value ? "" : button.dataset.fit;
+    saveFit();
+  };
+});
+fitLevel.onchange=saveFit;
+window.addEventListener("pageshow",restoreFit);
+document.addEventListener("languagechange",displayFit);
+restoreFit();
 function refreshRequest() {
   visit.disabled = visit.hidden = intent.selectedIndex !== 1;
   document.getElementById("visit-day").min = new Intl.DateTimeFormat("sv-SE",{
@@ -338,14 +366,7 @@ function refreshRequest() {
   const pieces = basis.selectedIndex === 2;
   amount.step = pieces ? "1" : "0.001";
   amount.min = pieces ? "1" : "0.001";
-  const valid = amount.value && rate.value && amount.validity.valid && rate.validity.valid;
-  attach.disabled = !valid;
-  if (!valid) attach.checked = false;
-  const ar = currentLanguage() === "ar";
-  const value = Math.round(amount.valueAsNumber * 1000) * Math.round(rate.valueAsNumber * 100);
-  const cost = (Math.round(value / 1000) / 100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-  total.textContent = valid ? (ar ? "تقدير العميل " : "Client estimate ") +
-    amount.value + " " + basis.selectedOptions[0].textContent + " × " + rate.value + " = " + cost + (ar ? " ج.م" : " EGP") : "";
+  if (amount.value) document.getElementById("quantity").open=true;
 }
 intent.addEventListener("change", refreshRequest);
 document.querySelector("[data-survey]").onclick=()=>{
@@ -353,8 +374,8 @@ document.querySelector("[data-survey]").onclick=()=>{
   refreshRequest();
 };
 document.getElementById("visit-day").addEventListener("focus",refreshRequest);
-estimate.addEventListener("input", refreshRequest);
-estimate.addEventListener("invalid", () => { estimate.open = true; }, true);
+basis.onchange=refreshRequest;
+amount.oninvalid=()=>{document.getElementById("quantity").open=true;};
 window.addEventListener("pageshow",refreshRequest);
 document.addEventListener("languagechange",refreshRequest);
 function collectBrief() {
@@ -380,7 +401,8 @@ function collectBrief() {
   }
   const brands = Array.from(document.querySelectorAll("#brands input:checked"), field => field.value);
   if (brands.length) lines.push((lang === "ar" ? "ماركات مفضلة: " : "Preferred brands: ") + brands.join(", "));
-  if (attach.checked && total.textContent) lines.push(total.textContent);
+  if (fitLevel.value) lines.push((lang==="ar"?"مستوى التجهيز — ":"Fit-out — ")+fitLevel.selectedOptions[0].dataset[lang]);
+  if (amount.value && amount.validity.valid) lines.push((lang==="ar"?"الكمية التقريبية — ":"Approximate quantity — ")+amount.value+" "+basis.selectedOptions[0].dataset[lang]);
   document.querySelectorAll("#sample-list li span").forEach(item => lines.push(item.textContent));
   const comparison = document.querySelector("#material-request");
   if (comparison && !comparison.hidden) lines.push(comparison.querySelector("span").textContent);

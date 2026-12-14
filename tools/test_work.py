@@ -1,4 +1,4 @@
-"""Exercise standalone project pages, estimate opt-in and visit requests."""
+"""Exercise standalone project pages, private quote levels and visit requests."""
 from pathlib import Path
 import os
 from urllib.parse import unquote
@@ -43,20 +43,30 @@ with sync_playwright() as pw:
         p.select_option("#project-type",index=1)
         p.select_option("#intent",index=1)
         p.fill("#visit-time","Friday 17")
-        p.click("#estimate summary")
+        assert not p.locator("#rate,#total,#attach-cost").count()
+        for level in ("essential","plus","premium"):
+            p.click("[data-fit="+level+"]")
+            assert p.input_value("#fit-level")==level
+            assert p.locator("[data-fit][aria-pressed=true]").count()==1
+        p.click("#quantity summary")
         p.fill("#amount","2.5")
-        p.fill("#rate","3000.50")
-        assert "7,501.25" in p.inner_text("#total")
-        p.check("#attach-cost")
         p.click("#quote-form [type=submit]")
         msg=unquote(p.evaluate("mockURL"))
-        assert all(x in msg for x in ["Friday 17","7,501.25","work-madinaty.html"])
+        tier="بريميوم" if lang=="ar" else "Premium"
+        assert all(x in msg for x in ["Friday 17",tier,"2.5","work-madinaty.html"]),msg
+        assert "EGP" not in msg and "ج.م" not in msg
         p.select_option("#intent",index=0)
-        p.uncheck("#attach-cost")
+        p.select_option("#fit-level","")
+        p.select_option("#basis",index=2)
+        assert not p.evaluate("amount.validity.valid")
+        p.fill("#amount","")
         p.click("#quote-form [type=submit]")
         msg=unquote(p.evaluate("mockURL"))
-        assert "Friday 17" not in msg and "7,501.25" not in msg
-        p.select_option("#basis",index=2)
-        assert p.is_disabled("#attach-cost")
+        assert "Friday 17" not in msg and tier not in msg
+        p.click("[data-fit=plus]")
+        p.reload()
+        assert p.input_value("#fit-level")=="plus"
+        p.click("[data-fit=plus]")
+        assert not p.input_value("#fit-level")
     assert not errors,errors
     print("PASS")

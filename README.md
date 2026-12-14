@@ -59,3 +59,11 @@ Open Kitchen layouts to preview 17 furnished families or start empty. Rotate, mi
 Model dimensions start a fresh room. My room keeps the current rectangle, openings, structural elements and services while replacing furniture. A window can suppress overlapping upper units. Check the preview and try another orientation if blocked. Use the wall editor and Plan all walls for irregular rooms. Templates are design suggestions and need on-site verification before manufacture.
 
 Run `node tools/test_templates.js` and `python tools/test_gallery.py` with Playwright and CHROMIUM_PATH alongside the existing play suites. Revert the gallery commit as a unit to roll back. The saved plan format is unchanged.
+
+### WEB.11 — Private quotations
+
+The three illustrative fit-out levels are optional and saved in this browser. The cards and request form share a single selection. Customers may specify a quantity or request help without choosing a level. Rates, calculated amounts and margins stay outside the public site and game. The final quote is handled directly by Fratelli. The old client-entered rate calculator has been retired for this reason.
+
+Edit the shared packages in index.html and regenerate with python tools/catalog.py. Test both languages with tools/test_catalog.py, tools/test_choices.py and tools/test_work.py using CHROMIUM_PATH.
+
+Next in order are realistic finish previews, matching before/after photography, guided recommendations, survey bookings, private client accounts, production tracking and factory videos. Kitchen game challenges use points instead of currency. Photo uploads and ERP integration need consent, restricted storage and authenticated server-side access.

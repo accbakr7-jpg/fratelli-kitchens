@@ -101,13 +101,15 @@ def metadata(kind,title,url,images):
         {"@type":"ListItem","position":1,"name":"فراتيللي","item":base},
         {"@type":"ListItem","position":2,"name":title,"item":url}]}
     return '<script type="application/ld+json">'+json.dumps(trail,ensure_ascii=False)+'</script><script type="application/ld+json">'+json.dumps(node,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
-urls=[base,base+"play/"]
+urls=[base,base+"play/",base+"upvc/"]
 for slug,ar,en,img,gallery,brief,copy,steps in catalog:
     url=base+slug+'.html'
     urls.append(url)
     title=ar+' حسب الطلب في مصر | فراتيللي دمياط'
     more=(f'<button class="button button-ghost" type="button" data-project="{gallery}">{both("شاهد أعمالنا","View gallery")}</button>'
           if gallery else f'<a class="button button-ghost" href="upvc-{"doors" if slug=="upvc-windows" else "windows"}.html">{both("استكشف الأبواب","Explore doors") if slug=="upvc-windows" else both("استكشف الشبابيك","Explore windows")}</a>')
+    if slug.startswith('upvc-'):
+        more+='<a class="button button-ghost" href="upvc/">'+both("أعمالنا المنفذة · ٥٠ صورة","Our installations · 50 photos")+'</a>'
     diagram='' if gallery else f'<details class="profile-drawing"><summary>{both("شاهد رسم التقسيم","See panel layout")}</summary><img loading="lazy" src="{img}" alt="{ar}"></details>'
     img=cover(img)
     note='' if gallery else '<figcaption>'+both('تصوّر توضيحي مولّد بالذكاء الاصطناعي','AI-generated illustration')+'</figcaption>'
@@ -142,7 +144,7 @@ for slug,ar,en,img,gallery,brief,copy,steps in catalog:
       <h2>{both('قبل المعاينة','Before the survey')}</h2>
       <div>{tiles}</div>{diagram}
     </section>
-{footer}''')
+{footer.replace('</body>','<script src="upvc-entry.js"></script></body>') if slug.startswith("upvc-") else footer}''')
 for i,(key,work) in enumerate(works.items()):
     slug='work-'+key+'.html'
     url=base+slug

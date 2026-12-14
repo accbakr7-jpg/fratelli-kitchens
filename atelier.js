@@ -7,8 +7,6 @@
   const groups = ["الكل|All","واجهات وألواح|Boards & fronts","أسطح|Worktops","حركة وفتح|Movement","تنظيم المطبخ|Kitchen storage","دريسنج|Wardrobes","شبابيك وأبواب|Windows & doors"];
   const origins = ["أي منشأ|Any origin","مصر|Egypt","الصين|China","تركيا|Turkey","إيطاليا|Italy","أخرى|Other"];
   const tiers = ["تجاري|Standard","بريميوم|Premium","تسعير الاثنين|Quote both"];
-  // Each row follows its photograph in a 3 × 3 sheet. Specifications are requests, never stock claims.
-  const sheets = ["cd","7d","b4"];
   const samples = [
     [1,"لامينيت HPL|HPL laminate","سادة بحافة ظاهرة|Solid colour, visible edging","نقشة خشب بحافة مطابقة|Wood grain with matched edging","افحص التحام الحافة عند الزوايا|Check corner seams for gaps"],
     [1,"أكريليك لامع|Gloss acrylic","لون لامع قياسي|Standard gloss","طبقة مقاومة للخدش موثقة|Documented scratch-resistant coating","انظر لانعكاس الضوء من الجانب|Check reflections from an angle"],
@@ -44,8 +42,9 @@
   modal.setAttribute("aria-labelledby","sample-name");
   document.body.append(modal);
   let group = 0, limit = 6, query = "";
-  const disclosure = "صور توضيحية مولّدة بالذكاء الاصطناعي. المواصفات أمثلة للطلب، ويُؤكّد المنشأ والتوافر لكل موديل قبل التعاقد.|AI illustrations. Specifications are examples to request. Confirm each model’s origin and availability before ordering.";
-  const photo = i => '<span class="sample-photo" aria-hidden="true" style="--sheet:url(samples-' + sheets[Math.floor(i/9)] + '.webp);--x:' + (i%3)*50 + '%;--y:' + (Math.floor(i/3)%3)*50 + '%"></span>';
+  const disclosure="الصور من مشروعاتنا وتعرض سياق الاستخدام. نوع القطعة ومواصفاتها ومنشؤها تُراجع على العيّنة قبل التعاقد.|Our projects show the setting. Confirm the exact item, specifications and origin from a sample before ordering.";
+  const settings=["madinaty-01.webp","rehab-01.webp","thumb-bayt-watan-kitchen-01.webp","shorouk-02.webp","janna-misr-tv-03.webp","mashreq-01.webp","rehab-01.webp","madinaty-01.webp","vanity-01.webp","thumb-mansoura-home-dressing-01.webp","madinaty-01.webp","rehab-01.webp","vanity-01.webp","thumb-bayt-watan-kitchen-01.webp","rehab-01.webp","shorouk-02.webp","madinaty-01.webp","thumb-bayt-watan-kitchen-01.webp",...Array(6).fill("thumb-mansoura-home-dressing-01.webp"),"upvc/20.webp","upvc/35.webp","upvc/28.webp"];
+  const photo=i=>'<span class="sample-photo real-setting" aria-hidden="true" style="background:center/cover url('+settings[i]+')"></span>';
   const options = (pairs, selected) => pairs.map((p,i)=>'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+local(p)+'</option>').join("");
   function selection() {
     list.hidden = !chosen.size;

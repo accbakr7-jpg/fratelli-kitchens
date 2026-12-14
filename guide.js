@@ -13,8 +13,8 @@ function setupGuide(samples,openSample){
     "dressing-rooms":["thumb-mansoura-home-dressing-01.webp","ملابس معلّقة|Hanging clothes","ملابس مطوية|Folded clothes","أحذية وإكسسوارات|Shoes & accessories"],
     vanities:["vanity-01.webp","تخزين|Storage","سهولة التنظيف|Easy cleaning"],
     interiors:["mashreq-01.webp","استقبال العملاء|Reception","مساحة عمل|Workstations","عرض المنتجات|Product display"],
-    "upvc-windows":["thumb-upvc-villa-window.webp","تهوية|Ventilation","هدوء وعزل|Noise reduction","توفير المساحة|Save space"],
-    "upvc-doors":["thumb-upvc-villa-door.webp","سهولة المرور|Easy access","عزل|Insulation","توفير المساحة|Save space"]
+    "upvc-windows":["upvc/20.webp","تهوية|Ventilation","هدوء وعزل|Noise reduction","توفير المساحة|Save space"],
+    "upvc-doors":["upvc/03.webp","سهولة المرور|Easy access","عزل|Insulation","توفير المساحة|Save space"]
   };
   const wallOptions=["لسه مش متأكد|Not sure","حائط واحد|One wall","حائطان متجاوران|Adjacent walls","حائطان متقابلان|Opposite walls","ثلاثة حوائط|Three walls"];
   const selectedKey=()=>projectType.selectedOptions[0]?.dataset.key;

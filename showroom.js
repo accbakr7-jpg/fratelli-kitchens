@@ -100,7 +100,7 @@
     $("matches").textContent = count ? tr([count+" من "+cards.length+" معرضًا",count+" of "+cards.length+" galleries"]) :
       tr(["لا توجد نتائج. غيّر البحث أو امسح الفلاتر.","No matches. Try another search or reset filters."]);
     if (!ideas.hidden) $("matches").textContent = (count ? $("matches").textContent + " · " : "") +
-      tr(["تصوّرات توضيحية بالذكاء الاصطناعي لاختيار التصميم","AI-generated design examples"]);
+      tr(["أعمال فراتيللي المنفذة","Fratelli installations"]);
     $("only-saved").textContent = tr(["المفضلة","Saved"])+" ("+saved.size+")";
     $("only-saved").setAttribute("aria-pressed",String(savedOnly));
   }
@@ -292,7 +292,6 @@
   };
   let group=product?.startsWith("upvc-") ? "glazing" : "finish";
   const pairs=Object.fromEntries(Object.keys(library).map(k=>[k,[0,1]]));
-  const tiles={hpl:0,acrylic:1,melamine:2,veneer:3,mdf:4,chip:2,ply:5,quartz:6,granite:7};
   const validPair=(key,indices)=>Object.hasOwn(library,key) && Array.isArray(indices) &&
     indices.length===2 && indices[0]!==indices[1] && indices.every(n=>Number.isInteger(n)&&library[key].options[n]);
   let requested=null;
@@ -331,20 +330,13 @@
     $("material-intro").textContent=tr(data.intro);
     $("detail-view").hidden=group==="glazing";
     $("image-note").textContent=group==="glazing" ? tr(["رسم يوضّح عدد الألواح، لا يمثّل السُمك الفعلي.","Schematic pane count, not to scale."]) :
-      tr(["صور توضيحية بالذكاء الاصطناعي. اعتمد اللون والملمس من عيّنة فعلية.","AI illustrations. Confirm colour and texture on a physical sample."]);
+      tr(["مراجع لونية تقريبية. اعتمد اللون والملمس من عيّنة فعلية.","Approximate colour references. Confirm colour and texture on a physical sample."]);
     $("material-pair").replaceChildren(...indices.map((selected,side)=>{
       const label=el("label");
       const swatch=el("span");
       const code=data.options[selected][0];
       swatch.className="swatch "+code;
       swatch.setAttribute("aria-hidden","true");
-      if (Object.hasOwn(tiles,code)) {
-        const tile=tiles[code];
-        swatch.className="sample-photo compare-photo";
-        swatch.style.setProperty("--sheet","url(samples-cd.webp)");
-        swatch.style.setProperty("--x",(tile%3)*50+"%");
-        swatch.style.setProperty("--y",Math.floor(tile/3)*50+"%");
-      }
       const select=el("select");
       select.setAttribute("aria-label",tr(side ? ["الخيار الثاني","Second option"] : ["الخيار الأول","First option"]));
       data.options.forEach((item,n)=>{

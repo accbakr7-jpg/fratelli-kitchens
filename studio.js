@@ -17,7 +17,7 @@
   const covers={
     kitchens:"thumb-bayt-watan-kitchen-01.webp","dressing-rooms":"thumb-mansoura-home-dressing-01.webp",
     vanities:"vanity-01.webp",interiors:"mashreq-01.webp",
-    "upvc-windows":"thumb-upvc-villa-window.webp","upvc-doors":"thumb-upvc-villa-door.webp"
+    "upvc-windows":"upvc/20.webp","upvc-doors":"upvc/03.webp"
   };
   const styles=[
     ["مودرن هادئ","Soft modern","madinaty-01.webp"],
@@ -25,8 +25,8 @@
     ["تباين جريء","Bold contrast","shorouk-02.webp"]
   ];
   const openings=[
-    ["مفصلي","Hinged","thumb-upvc-villa-window.webp"],
-    ["جرّار","Sliding","thumb-upvc-villa-door.webp"]
+    ["مفصلي","Hinged","upvc/35.webp"],
+    ["جرّار","Sliding","upvc/28.webp"]
   ];
   const colours=[
     ["أبيض عاجي","Ivory",["#fffaf1","#ede2cf","#b99b73"]],
@@ -172,7 +172,7 @@
       preferences.write("design",null);restore();navigate(0);
     });
     if(draft.kind)actions.prepend(reset);
-    studio.replaceChildren(top,progress,grid,node("p",t("الصور والألوان للاسترشاد. صور UPVC توضيحية بالذكاء الاصطناعي. نراجع المقاسات والعينة قبل التنفيذ.","Images and colours are references. UPVC illustrations are AI-generated. Dimensions and samples are confirmed before production.")),actions);
+    studio.replaceChildren(top,progress,grid,node("p",t("الصور والألوان للاسترشاد. صور UPVC من أعمالنا. نراجع المقاسات والعينة قبل التنفيذ.","Images and colours are references. UPVC photos show our installations. Dimensions and samples are confirmed before production.")),actions);
   }
   projectType.addEventListener("change",()=>{
     if(attached && projectType.selectedOptions[0]?.dataset.key!==draft.kind){attached=false;save();}
@@ -216,7 +216,7 @@
       const visuals=node("div","","brief-visuals");
       const photo=visual(themes(draft.kind)[draft.style]);photo.loading="eager";
       visuals.append(photo,visual(colours[draft.tone]));
-      paper.append(visuals,node("small",t("مرجع بصري فقط. صور UPVC مولّدة بالذكاء الاصطناعي.","Visual reference only. UPVC imagery is AI-generated.")));
+      paper.append(visuals,node("small",t("مرجع بصري فقط. صور UPVC من أعمالنا.","Visual reference only. UPVC photos show our installations.")));
     }
     if(!$("finish-summary").hidden && !$("finish-apply").disabled){
       const previewPhoto=picture($("finish-canvas").toDataURL("image/jpeg",.88));

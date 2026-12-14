@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     p=new()
     p.goto(base)
     urls=[]
-    for slug,cover in [('windows','20'),('doors','03')]:
+    for slug,cover in [('windows','21'),('doors','03')]:
         link='upvc-'+slug+'.html'
         assert p.get_attribute('.product-card[href="'+link+'"] img','src')=='upvc/'+cover+'.webp'
         assert not p.locator('.concept-label').count()

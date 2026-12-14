@@ -48,7 +48,7 @@ catalog = [
 home=Path('index.html')
 html=home.read_text()
 def cover(img):
-    return {"window.svg":"upvc/20.webp","door.svg":"upvc/03.webp"}.get(img,img)
+    return {"window.svg":"upvc/21.webp","door.svg":"upvc/03.webp"}.get(img,img)
 
 def installations(slug):
     if not slug.startswith("upvc-"): return ""

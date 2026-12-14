@@ -94,7 +94,7 @@ shared=html[html.index('  <link rel="preconnect"'):html.index('  <script type="a
 def metadata(kind,title,url,images):
     node={"@context":"https://schema.org","@type":kind,"name":title,"url":url,"image":[base+x for x in images]}
     if kind=="Service":
-        node.update(provider={"@id":base+"#business","name":"MM FRATELLI INTERIORS","@type":"HomeAndConstructionBusiness","url":base,"telephone":"+201002400999","address":{"@type":"PostalAddress","addressLocality":"Kafr El-Batikh","addressRegion":"Damietta","addressCountry":"EG"}},areaServed="Egypt",serviceType=title)
+        node.update(provider={"@id":base+"#business","name":"MM FRATELLI INTERIORS","@type":"HomeAndConstructionBusiness","url":base,"telephone":"+201002400999","email":"info@mmfratelli.com","address":{"@type":"PostalAddress","addressLocality":"Kafr El-Batikh","addressRegion":"Damietta","addressCountry":"EG"}},areaServed="Egypt",serviceType=title)
     else:
         node["isPartOf"]={"@id":base+"#website"}
     trail={"@context":"https://schema.org","@type":"BreadcrumbList","url":url,"itemListElement":[

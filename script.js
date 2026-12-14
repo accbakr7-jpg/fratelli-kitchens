@@ -299,7 +299,7 @@ const preferences = (() => {
     summary();
   };
   function summary() {
-    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden]), #design-summary:not([hidden]), #finish-summary:not([hidden])").length;
+    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden]), #design-summary:not([hidden]), #finish-summary:not([hidden]), #guide-summary:not([hidden])").length;
     const ar = currentLanguage()==="ar";
     document.querySelectorAll(".choice-count").forEach(node=>{
       node.textContent=(ar ? "اختيارات الطلب" : "Quote selections")+" ("+count+")";
@@ -314,8 +314,8 @@ const preferences = (() => {
     summary();
   }
   document.getElementById("clear-choices").onclick=()=>{
-    if (!confirm(currentLanguage()==="ar" ? "مسح التصميم والتشطيبات والخامات والماركات والمقارنة من طلبك؟" : "Clear design, finishes, materials, brands and comparisons from your request?")) return;
-    for (const key of ["samples","brands","comparison","design","finish"]) write(key,null);
+    if (!confirm(currentLanguage()==="ar" ? "مسح الترشيح والمقاسات والتصميم والتشطيبات والخامات والماركات والمقارنة من طلبك؟" : "Clear recommendation, measurements, design, finishes, materials, brands and comparisons from your request?")) return;
+    for (const key of ["samples","brands","comparison","design","finish","guide"]) write(key,null);
     restore();
   };
   window.addEventListener("storage",e=>{if(!e.key || e.key.startsWith(prefix)) restore();});
@@ -330,6 +330,7 @@ const basis = document.querySelector("#basis");
 const fitLevel = document.getElementById("fit-level");
 const fitKey = "fratelli-fit-v1";
 function displayFit() {
+  document.dispatchEvent(new Event("fitchange"));
   document.querySelectorAll("[data-fit]").forEach(button => {
     button.setAttribute("aria-pressed",String(button.dataset.fit === fitLevel.value));
   });
@@ -386,6 +387,8 @@ function collectBrief() {
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  const guide=document.getElementById("guide-summary");
+  if (!guide.hidden) lines.push(guide.querySelector("span").textContent);
   const design=document.getElementById("design-summary");
   if (!design.hidden) lines.push(design.querySelector("span").textContent);
   const finish=document.getElementById("finish-summary");

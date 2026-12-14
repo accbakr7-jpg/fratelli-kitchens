@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261214-13">
+  <link rel="stylesheet" href="style.css?v=20261214-14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "url": "https://mmfratelli.com/work-madinaty.html", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "فراتيللي", "item": "https://mmfratelli.com/"}, {"@type": "ListItem", "position": 2, "name": "مطبخ مودرن فاخر بجزيرة مركزية", "item": "https://mmfratelli.com/work-madinaty.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageGallery", "name": "مطبخ مودرن فاخر بجزيرة مركزية", "url": "https://mmfratelli.com/work-madinaty.html", "image": ["https://mmfratelli.com/madinaty-01.webp", "https://mmfratelli.com/madinaty-02.webp", "https://mmfratelli.com/madinaty-03.webp"], "isPartOf": {"@id": "https://mmfratelli.com/#website"}}</script></head>
 <body>
   <a class="skip-link" href="#main">
@@ -73,6 +73,33 @@
       <p class="eyebrow"><span></span><span class="lang-ar">اختياراتك</span><span class="lang-en">Your brief</span></p>
       <h2 id="designer-title"><span class="lang-ar">صمّم مشروعك مع فراتيللي</span><span class="lang-en">Design with Fratelli</span></h2>
       <a class="text-link" href="#finishes"><span class="lang-ar">جرّب التشطيبات على صورة مطبخ</span><span class="lang-en">Try finishes on a kitchen photo</span> ↗</a>
+      <section id="assistant" aria-labelledby="guide-title-main">
+        <div class="guide-base">
+          <p class="eyebrow"><span></span><span class="lang-ar">مساعد فراتيللي</span><span class="lang-en">Fratelli assistant</span></p>
+          <h3 id="guide-title-main"><span class="lang-ar">إيه الأنسب لمساحتك؟</span><span class="lang-en">What fits your space?</span></h3>
+          <p><span class="lang-ar">اختار أولوياتك وشوف اقتراح مبدئي. لو لسه ما قستش، سيب المقاسات فاضية.</span><span class="lang-en">Choose your priorities for a first recommendation. Leave both measurements blank if unsure.</span></p>
+          <form id="guide-form">
+            <label><span class="lang-ar">نوع المشروع</span><span class="lang-en">Project</span><select id="guide-kind"></select></label>
+            <label><span class="lang-ar">أهم احتياج</span><span class="lang-en">Main priority</span><select id="guide-need"></select></label>
+            <label><span class="lang-ar">الحوائط المتاحة</span><span class="lang-en">Available walls</span><select id="guide-walls"></select></label>
+            <label><span class="lang-ar">مستوى التجهيز</span><span class="lang-en">Fit-out level</span><select id="guide-tier"></select></label>
+            <label><span></span><input type="number" id="guide-width" min="1" max="9999" step="1" inputmode="numeric"></label>
+            <label><span></span><input type="number" id="guide-depth" min="1" max="9999" step="1" inputmode="numeric"></label>
+            <button type="submit" class="button button-primary"><span class="lang-ar">شوف ترشيح فراتيللي</span><span class="lang-en">Get my recommendation</span> ↗</button>
+          </form>
+        </div>
+        <div id="guide-result" hidden>
+          <img id="guide-photo" alt="" loading="lazy">
+          <small id="guide-size" dir="ltr"></small><h4 id="guide-layout" tabindex="-1"></h4>
+          <p id="guide-why"></p><p id="guide-hint"></p>
+          <strong><span class="lang-ar">افتح العيّنات المقترحة</span><span class="lang-en">Explore suggested samples</span></strong>
+          <div id="guide-samples"></div>
+          <p id="guide-check"></p>
+          <small><span class="lang-ar">الصورة للإلهام. عند الإضافة، يُحفظ الترشيح والمقاسات على هذا المتصفح لحين مراجعتها في المعاينة.</span><span class="lang-en">Photo for inspiration. Adding the recommendation saves it and the dimensions in this browser. Verify on site.</span></small>
+          <div><button type="button" id="guide-use" class="button button-primary"><span class="lang-ar">أضف الترشيح لطلبي</span><span class="lang-en">Add to my enquiry</span></button>
+          <a href="#finishes" id="guide-preview"><span class="lang-ar">جرّب الألوان</span><span class="lang-en">Try colours</span></a></div>
+        </div>
+      </section>
       <div id="studio"></div>
       <details id="favourites"><summary><span class="lang-ar">مفضلاتي</span><span class="lang-en">My favourites</span> <span id="fav-total"></span></summary>
         <p><span class="lang-ar">افتح المشروع أو العيّنة لإضافتها للطلب. حفظها هنا لا يرسلها تلقائيًا.</span><span class="lang-en">Open a project or sample to include it in your request. Favourites are not sent automatically.</span></p>
@@ -180,6 +207,7 @@
  <ul><li><span class="lang-ar">تفاصيل وتشطيبات مخصصة</span><span class="lang-en">Bespoke finishes and details</span></li><li><span class="lang-ar">أنظمة سحب واستغلال الزوايا</span><span class="lang-en">Pull-outs and corner systems</span></li><li><span class="lang-ar">إضاءة مدمجة وتخزين حسب الاستخدام</span><span class="lang-en">Integrated lighting and custom storage</span></li></ul>
  <button type="button" data-fit="premium" aria-pressed="false"><span class="lang-ar">اختار بريميوم</span><span class="lang-en">Choose Premium</span></button></div></article></div>
       <a class="text-link" href="#finishes"><span class="lang-ar">جرّب ألوان الضلف والرخام</span><span class="lang-en">Try door and worktop colours</span> ↗</a>
+      <a href="#assistant" class="text-link"><span class="lang-ar">محتار؟ اسأل مساعد فراتيللي</span><span class="lang-en">Unsure? Try the Fratelli assistant</span> ↗</a>
       <div class="fit-next"><strong id="fit-status" role="status"></strong><a class="button button-primary" href="#quote"><span class="lang-ar">كمّل طلبك</span><span class="lang-en">Continue to enquiry</span> ↗</a></div>
     </section>
 
@@ -217,6 +245,10 @@
           <a href="#materials"><span class="lang-ar">مراجعة المكتبة</span><span class="lang-en">Review library</span></a>
           <button type="button" id="clear-choices" hidden><span class="lang-ar">مسح اختيارات الطلب</span><span class="lang-en">Clear quote selections</span></button>
         </section>
+        <div class="form-wide" id="guide-summary" hidden><span></span>
+          <a href="#assistant" id="guide-edit"><span class="lang-ar">تعديل</span><span class="lang-en">Edit</span></a>
+          <button type="button" id="guide-remove"><span class="lang-ar">إزالة</span><span class="lang-en">Remove</span></button>
+        </div>
         <div class="form-wide" id="finish-summary" hidden><span></span> <a href="#finishes"><span class="lang-ar">تعديل</span><span class="lang-en">Edit</span></a> <button id="finish-remove" type="button"></button></div>
         <div class="form-wide" id="design-summary" hidden></div>
         <label><span class="lang-ar">الاسم</span><span class="lang-en">Name</span><input id="client-name" name="name" type="text" autocomplete="name" required></label>
@@ -332,9 +364,10 @@
     <div class="brief-tools"><button type="button" id="back-brief"><span class="lang-ar">العودة للتعديل</span><span class="lang-en">Back to edit</span></button><button id="print-brief" type="button"><span class="lang-ar">طباعة أو حفظ PDF</span><span class="lang-en">Print or save PDF</span></button></div>
     <article id="brief-paper"></article>
   </dialog>
-  <script src="script.js?v=20261214-12"></script>
+  <script src="script.js?v=20261214-14"></script>
   <script src="showroom.js?v=20261213-12"></script>
-  <script src="atelier.js?v=20261213-12"></script>
+  <script src="guide.js?v=20261214-14"></script>
+  <script src="atelier.js?v=20261214-14"></script>
   <script src="finish.js?v=20261214-13"></script>
   <script src="studio.js?v=20261214-12"></script>
 </body>

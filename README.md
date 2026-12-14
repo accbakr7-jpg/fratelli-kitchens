@@ -79,3 +79,9 @@ Run python tools/test_finish.py with Playwright alongside the studio, choices, c
 At /#finishes, compare the actual project photo to the simulated finish, or pin the current selection and change colours to compare two alternatives. Drag across the photo or use the keyboard arrows, Home and End. Swap makes the pinned option current. The kitchen enquiry and printable image use the current full design. Pins are temporary and cleared when switching scenes, restoring choices or leaving comparison. No images are uploaded. The comparison does not represent a construction timeline.
 
 Run python tools/test_split.py and tools/test_finish.py with Playwright to check all three scenes and the enquiry flow.
+
+### WEB.14 — Fratelli assistant
+
+Open /#assistant. Local rules in guide.js use six product categories, 18 priorities, the fit-out level, optional paired dimensions and kitchen wall availability. The 230 and 280 cm cutoffs on the shorter room side are conservative prompts for discussion. They do not validate clearances, openings, services or manufacturing dimensions. The project photo is illustrative and sample details come from atelier.js. No external model, pricing engine or automatic submission is used.
+
+Only adding to the enquiry stores the recommendation inputs locally. The shared level and active project determine what appears in the request. Test using python tools/test_guide.py alongside the existing catalog, work, studio, choices, finishes, split and atelier checks.

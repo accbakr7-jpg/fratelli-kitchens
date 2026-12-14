@@ -727,3 +727,27 @@ html[dir=rtl] #brands h4 {text-align:right}
 #finish-split span{font-size:.68rem;padding:3px 5px}
 }
 @media(max-height:700px) and (max-width:900px){.finish-stage{position:static}}
+
+/* WEB.14 */
+#assistant{scroll-margin-top:100px;margin:32px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #ded6ca;background:#f7f4ee;color:#252321}
+#assistant:has(#guide-result[hidden])::after{content:"";background:linear-gradient(0deg,#15100d2e,transparent),url(madinaty-02.webp) center 55%/cover}
+.guide-base,#guide-result{padding:clamp(18px,3vw,44px);min-width:0;overflow-wrap:anywhere}
+#guide-title-main,#guide-layout{font-size:clamp(1.5rem,2.2vw,2.5rem);line-height:1.3;margin:8px 0}
+#assistant p:not(.eyebrow){font-size:.95rem;margin:9px 0 16px}
+#guide-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#guide-form label{font-size:.89rem;font-weight:600;min-width:0}
+#guide-form select,#guide-form input{width:100%;margin-top:4px;padding:9px;min-height:46px;background:white;border:1px solid #ccc4b9;font:inherit;color:#262321;border-radius:3px}
+#guide-form button{grid-column:1/-1}
+#assistant .button{white-space:normal;height:auto}
+#guide-result{background:#fff}
+#guide-photo{width:100%;height:clamp(125px,14vw,200px);object-fit:cover;object-position:center 48%;margin-bottom:20px}
+#guide-hint{border-inline-start:3px solid #a87632;padding-inline-start:10px}
+#guide-samples,#guide-result>div:last-child{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#guide-samples button{font-size:.87rem;color:#78162a;border:1px solid #d8c1bc;border-radius:22px;background:white;min-height:40px;padding:6px 14px;cursor:pointer}
+#guide-samples button:hover{background:#f6ece9}
+#guide-summary{background:#f7f4ee;color:#252321;padding:14px;border-inline-start:3px solid #a87632}
+#guide-summary>span{display:block}
+#guide-summary button,#guide-summary a,#guide-preview{color:#831628;text-decoration:underline;cursor:pointer;background:none;border:0;padding:8px}
+@media(max-width:900px){#assistant{grid-template-columns:minmax(0,1fr)}#assistant:has(#guide-result[hidden])::after{display:none}}
+@media(max-width:520px){#guide-form label:has(select){grid-column:1/-1}#guide-form{gap:10px}}
+#assistant .button-primary{background:#971728;color:white;border-color:#971728;cursor:pointer}#assistant .button-primary:hover{background:#741226}#guide-layout{scroll-margin-top:115px}

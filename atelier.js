@@ -127,11 +127,12 @@
       selection();
       results();
       const target=originButton ? document.querySelector('[data-fav-sample="'+i+'"]') : hub.querySelector('[data-item="'+i+'"]');
-      target?.focus({preventScroll:true});
+      (originButton?.isConnected ? originButton : target)?.focus({preventScroll:true});
     };
     modal.showModal();
     modal.scrollTop=0;
   }
+  setupGuide(samples,openSample);
   hub.onclick=e=>{
     const b=e.target.closest("button");
     if(!b)return;

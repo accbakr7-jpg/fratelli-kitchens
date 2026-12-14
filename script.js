@@ -381,6 +381,32 @@ basis.onchange=refreshRequest;
 amount.oninvalid=()=>{document.getElementById("quantity").open=true;};
 window.addEventListener("pageshow",refreshRequest);
 document.addEventListener("languagechange",refreshRequest);
+let renewCode=location.hash.startsWith("#renew-")?location.hash.slice(7):"";
+if (renewCode && window.renewChoice?.(renewCode,0)) {
+  const box=document.createElement("div"), label=document.createElement("p"), remove=document.createElement("button");
+  box.className="form-wide";
+  box.id="renew-summary";
+  remove.type="button";
+  remove.className="button button-ghost";
+  box.append(label,remove);
+  projectType.closest("label").after(box);
+  projectType.querySelector('[data-key="kitchens"]').selected=true;
+  projectType.dispatchEvent(new Event("change"));
+  intent.selectedIndex=1;
+  refreshRequest();
+  const updateRenew=()=>{
+    const english=currentLanguage()==="en";
+    box.hidden=!renewCode||projectType.selectedOptions[0]?.dataset.key!=="kitchens";
+    label.textContent=(english?"Renovation · ":"تجديد المطبخ · ")+renewChoice(renewCode,+english);
+    remove.textContent=english?"Remove selections":"إزالة الاختيارات";
+  };
+  document.addEventListener("languagechange",updateRenew);
+  projectType.addEventListener("change",updateRenew);
+  remove.onclick=()=>{renewCode="";box.remove();};
+  updateRenew();
+  history.replaceState(null,"","#quote");
+  document.getElementById("quote").scrollIntoView();
+}
 function collectBrief() {
   const lang = currentLanguage();
   const name = document.querySelector("#client-name").value.trim();
@@ -388,6 +414,8 @@ function collectBrief() {
   const city = document.querySelector("#client-city").value.trim();
   const type = document.querySelector("#project-type").value;
   const lines = [];
+  const renewal=document.getElementById("renew-summary");
+  if(renewal&&!renewal.hidden)lines.push(renewal.querySelector("p").textContent);
   const guide=document.getElementById("guide-summary");
   if (!guide.hidden) lines.push(guide.querySelector("span").textContent);
   const design=document.getElementById("design-summary");

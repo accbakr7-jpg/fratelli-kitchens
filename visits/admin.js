@@ -34,7 +34,7 @@ function logout() {
   rows = [];
   el("cards").replaceChildren();
   el("stats").textContent = "";
-  for (const id of ["query", "filter", "date", "pass", "otp", "email"]) {
+  for (const id of ["query", "filter", "phase", "date", "pass", "otp", "email"]) {
     el(id).value = "";
   }
   el("login").hidden = false;
@@ -131,7 +131,7 @@ async function refresh(active) {
   message("");
 }
 el("reload").onclick = (e) => task(e.target, refresh);
-for (const id of ["query", "filter", "date"]) el(id).oninput = render;
+for (const id of ["query", "filter", "phase", "date"]) el(id).oninput = render;
 function node(parent, tag, text = "") {
   const n = document.createElement(tag);
   n.textContent = text;
@@ -148,6 +148,8 @@ function render() {
     t + " " + rows.filter((x) => x.state === s).length
   ).join("  ·  ");
   for (const x of rows) {
+    const phase=el("phase").value,stage=x.progress?.dates?.length||0;
+    if(phase!==""&&(x.state!=="completed"||stage!==Number(phase)))continue;
     const day = (x.scheduled || x.preferred).slice(0, 10),
       ref = x.id.slice(0, 8).toUpperCase();
     if (
@@ -161,6 +163,7 @@ function render() {
       "summary",
       [
         states[x.state],
+        stage?stageLabel(stage):"",
         x.customer,
         x.city,
         day,
@@ -183,6 +186,7 @@ function render() {
     );
     if (["completed", "cancelled"].includes(x.state)) {
       node(card, "p", x.note);
+      if(x.state==="completed")production(card,x);
       continue;
     }
     const form = node(card, "form");
@@ -244,4 +248,40 @@ function render() {
     };
   }
   if (!cards.childElementCount) node(cards, "p", "لا توجد طلبات مطابقة");
+}
+
+const stageLabel=(i)=>i?projectStages[i-1][0]:"بعد المعاينة";
+for(let i=0;i<=projectStages.length;i++)el("phase").add(new Option(stageLabel(i),i));
+function production(card,x){
+  const p=x.progress||{dates:[],revision:0},step=p.dates.length;
+  const panel=node(card,"section");panel.className="production";
+  node(panel,"h3","تنفيذ المشروع · "+stageLabel(step));
+  const log=node(panel,"ol");
+  p.dates.forEach((day,i)=>node(log,"li",stageLabel(i+1)+" · "+day));
+  node(panel,"p","التحديث يظهر للعميل فور الحفظ. سجّل المرحلة بعد تحققها فقط. التواريخ بتوقيت القاهرة.");
+  const date=node(node(panel,"label","التسليم المتوقع (اختياري)"),"input");
+  date.type="date";date.min=cairoDay();
+  date.value=p.estimated||"";
+  if(step===6)date.parentElement.hidden=true;
+  const info=node(panel,"p");info.setAttribute("role","status");
+  function action(target,label){
+    const btn=node(panel,"button",label);btn.type="button";
+    btn.onclick=()=>{
+      const estimated=target===0||target===6?null:date.value||null;
+      if(estimated&&!date.reportValidity())return;
+      if(target===step&&estimated===(p.estimated||null)){info.textContent="لم يتغير التاريخ.";return}
+      const change=label+" — "+x.customer+" · "+x.id.slice(0,8).toUpperCase();
+      if(panel.inert||!confirm(change+"\n"+(estimated?"التسليم المتوقع "+estimated:"بدون تاريخ تقديري")+"\nتأكيد النشر للعميل؟"))return;
+      panel.inert=true;
+      task(btn,async active=>{
+        await visitAPI({action:"progress",id:x.id,revision:p.revision,stage:target,estimated},jwt);
+        if(!active())return;
+        await refresh(active);
+        if(active())message("تم تحديث المشروع · "+x.id.slice(0,8).toUpperCase()+" · "+stageLabel(target))
+      }).finally(()=>panel.inert=false);
+    }
+  }
+  if(step<6) action(step+1,"تسجيل "+stageLabel(step+1));
+  if(step>0&&step<6)action(step,"تحديث موعد التسليم فقط");
+  if(step>0)action(step-1,"تصحيح آخر مرحلة والعودة إلى "+stageLabel(step-1));
 }

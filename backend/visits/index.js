@@ -134,8 +134,18 @@ async function run(req) {
     return {
       items: await db`select ${
         db(fields)
-      } from fratelli_visits.requests order by created_at desc,id limit 100 offset ${offset}`,
+      },fratelli_visits.timeline(id) as progress from fratelli_visits.requests order by created_at desc,id limit 100 offset ${offset}`,
     };
+  }
+  if (b.action === "progress") {
+    check(typeof b.id==="string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(b.id));
+    check(Number.isSafeInteger(b.revision)&&b.revision>=0&&b.revision<2147483647);
+    check(Number.isInteger(b.stage)&&b.stage>=0&&b.stage<=6);
+    const eta=b.estimated===null?null:day(b.estimated);
+    check(!eta || (b.stage>0 && b.stage<6 && eta>=today()));
+    const [row]=await db`select fratelli_visits.advance(${b.id},${actor},${b.revision},${b.stage},${eta}) as revision`;
+    check(row.revision>0,409);
+    return row;
   }
   check(
     b.action === "change" && /^[0-9a-f-]{36}$/.test(b.id) &&

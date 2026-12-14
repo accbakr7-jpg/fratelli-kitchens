@@ -9,7 +9,7 @@
     content="default-src 'self';connect-src https://eqkvijbqesmxmmuuycrb.supabase.co;object-src 'none';base-uri 'none';form-action 'none'"
   >
   <title>إدارة المعاينات | فراتيللي</title>
-  <link rel="stylesheet" href="admin.css?v=15">
+  <link rel="stylesheet" href="admin.css?v=17">
   <header><b>FRATELLI</b><button hidden id="exit">خروج</button></header>
   <main>
     <h1>إدارة المعاينات</h1>
@@ -48,7 +48,7 @@
           aria-label="بحث"
         ><select id="filter" aria-label="الحالة">
           <option value="">كل الحالات</option>
-        </select><input type="date" id="date" aria-label="يوم المعاينة"><button
+        </select><select id="phase" aria-label="مرحلة التنفيذ"><option value="">كل مراحل التنفيذ</option></select><input type="date" id="date" aria-label="يوم المعاينة"><button
           id="reload"
         >
           تحديث
@@ -62,5 +62,6 @@
     </section>
   </main>
   <script src="../visit-api.js?v=15"></script>
-  <script src="admin.js?v=15"></script>
+  <script src="../stages.js?v=17"></script>
+  <script src="admin.js?v=17"></script>
 </html>

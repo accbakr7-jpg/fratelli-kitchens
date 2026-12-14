@@ -254,6 +254,33 @@
       ctx.strokeRect(b.x, b.y, b.w, b.d);
     }
   }
+  function timeline(card,r){
+    const dates=r.progress?.dates||[],step=dates.length;
+    if(!step){
+      node(card,"p",t("لم يُسجّل بدء تنفيذ للمشروع بعد.","No project stages recorded yet."));
+      return;
+    }
+    const panel=node(card,"section");panel.className="timeline";
+    const label=i=>projectStages[i][en?1:0];
+    node(panel,"strong",t("آخر تحديث للمشروع","Latest milestone"));
+    node(panel,"h3",label(step-1));
+    const eta=r.progress.estimated;
+    if(step<6&&eta){
+      const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo"}).format(new Date());
+      node(panel,"p",(eta<today?t("موعد تقديري سابق، بانتظار التحديث","Previous estimate, awaiting update"):t("التسليم المتوقع","Estimated handover"))+" · "+eta)
+    }
+    if(step===6)node(panel,"p",t("تاريخ التسليم الفعلي","Actual handover")+" · "+dates[5]);
+    const list=node(panel,"ol");
+    projectStages.forEach((_,i)=>{
+      const li=node(list,"li");
+      li.className=i<step?"recorded":"";
+      if(i===step-1)li.setAttribute("aria-current","step");
+      node(li,"span",label(i));
+      if(i<step)node(li,"time",dates[i]).dateTime=dates[i];
+      else node(li,"span",i===step?t("التالي","Next"):t("لاحقًا","Later"))
+    });
+    node(panel,"p",t("التواريخ حسب تسجيل الفريق بتوقيت القاهرة.","Dates recorded by the team in Cairo time."));
+  }
   function render() {
     const requests = $("requests"),
       designs = $("designs");
@@ -288,6 +315,7 @@
               " · " +
               times[r.slot || r.period],
           );
+        if(r.state==="completed")timeline(card,r);
       } else
         node(
           card,

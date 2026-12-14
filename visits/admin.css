@@ -99,3 +99,8 @@ details form {
 textarea {
   min-height: 90px;
 }
+.production{border-top:2px solid #98162d;margin-top:20px;padding-top:10px}
+.production h3{color:#86142b}
+.production li{padding-block:5px}
+.production input{max-width:360px}
+.production button{white-space:normal}

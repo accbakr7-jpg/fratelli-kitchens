@@ -43,7 +43,7 @@ async function run(req) {
   check(typeof body?.token === "string" && /^[a-f0-9]{32}$/.test(body.token));
   const key = await hash(body.token);
   const [r] =
-    await db`select id,project,state,preferred::text,period,scheduled::text,slot from fratelli_visits.requests where token_hash=${key}`;
+    await db`select id,project,state,preferred::text,period,scheduled::text,slot,case when state='completed' then fratelli_visits.timeline(id) - 'revision' end as progress from fratelli_visits.requests where token_hash=${key}`;
   check(r, 404);
   if (body.action === "summary") return r;
   if (body.action === "open") {

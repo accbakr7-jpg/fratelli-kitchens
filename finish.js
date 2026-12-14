@@ -5,37 +5,82 @@
   const t=pair=>pair.split("|")[currentLanguage()==="ar"?0:1];
   const colours=[
     ["عاجي|Ivory","#eee8d9"],["كشمير|Cashmere","#c2ada0"],["زيتوني|Olive","#65725b"],
-    ["بترولي|Petrol","#28515b"],["فحمي|Charcoal","#38393d"],["بلوط|Oak","#c59662"],["جوز|Walnut","#795039"]
+    ["بترولي|Petrol","#28515b"],["فحمي|Charcoal","#38393d"],["بلوط|Oak","#c59662"],["جوز|Walnut","#795039"],
+    ["أبيض ناصع|Pure white","#fcfcfa"],["أوف وايت|Off-white","#f6f2ec"],["بيج كارات|Carat beige","#dfcbae"],
+    ["جريج|Greige","#b7afa2"],["توب|Taupe grey","#908278"],["موكا|Mocha","#745748"],["إسبريسو|Espresso","#43332d"],
+    ["رمادي فاتح|Light grey","#d1d2d0"],["رمادي ترابي|Dust grey","#979690"],["رمادي ماسي|Diamond grey","#565858"],
+    ["أسود|Black","#202124"],["أزرق ضبابي|Misty blue","#9baeba"],["أزرق المحيط|Ocean blue","#446b85"],["كحلي|Navy","#253347"],
+    ["أخضر سيج|Sage","#a3af98"],["أخضر حجري|Stone green","#858e80"],["أخضر فيورد|Fjord green","#658a86"],
+    ["أخضر تنوبي|Fir green","#254537"],["طوبي|Terracotta","#ac5944"],["نبيتي|Burgundy","#6b2638"],["روز ترابي|Dusty rose","#c78f88"],
+    ["بلوط أبيض|White oak","#dfd3ba"],["أكاسيا فاتح|Light acacia","#d7b788"],["بلوط بني|Brown oak","#905f3a"],
+    ["جوز داكن|Dark walnut","#523929"],["رمادي خشبي|Grey ash","#8c8175"],["زان|Beech","#d6a377"],["خشب مدخن|Smoked oak","#514c46"]
   ];
   const rows=[
     ["علوي|Upper",colours],["سفلي|Lower",colours],
     ["تشطيب الضلف|Door finish",[["مطفي|Matt","#ada69e"],["لامع|Gloss","#e2dfd7"],["عروق خشب|Wood grain","#af8256"]]],
-    ["سطح العمل|Worktop",[["جرانيت أسود|Black granite","#212022"],["رخام أبيض|White marble","#e7e6e1"],["رخام رملي|Sand marble","#c9b293"],["رخام رمادي|Grey marble","#787877"]]],
-    ["المقابض|Handles",[["بدون|Handleless","#fff"],["أسود|Black","#252526"],["ذهبي|Brass","#bd914f"],["فضي|Steel","#acaeb0"]]]
+    ["سطح العمل|Worktop",[["جرانيت أسود|Black granite","#212022"],["رخام أبيض|White marble","#e7e6e1"],["رخام رملي|Sand marble","#c9b293"],["رخام رمادي|Grey marble","#787877"],["كالاكاتا ذهبي|Calacatta gold","#f7f4ef"],["رخام أسود|Black marble","#302f30"],["ترافرتين|Travertine","#d3be9f"]]],
+    ["المقابض|Handles",[["بدون|Handleless","#fff"],["أسود|Black","#252526"],["ذهبي|Brass","#bd914f"],["فضي|Steel","#acaeb0"],["نحاسي|Copper","#bb7051"],["برونزي|Bronze","#826246"]]]
   ];
-  const initial=[0,2,0,1,2];
+  const initial=[8,23,1,0,2];
+  // Photo-space polygons use half-resolution coordinates. Each crop is 600 × 450.
+  const scenes=[
+    {name:"الرحاب · منظر واسع|Al Rehab · Wide",src:"rehab-01.webp",top:165,
+      masks:[
+    [[0,125,220,277,282,280,283,349,224,350,0,354],[422,278,600,149,600,350,567,349,571,225,500,261,494,347,420,347]],
+    [[0,507,131,447,142,551,68,628,0,677],[195,425,243,390,282,390,282,434,241,434,199,486],[365,388,402,388,461,416,459,478,406,434,365,434],[516,445,600,479,600,639,510,510]],
+    [[0,455,173,387,288,385,283,390,244,390,0,505],[361,383,430,384,600,431,600,434,508,409,471,411,550,435,600,453,600,478,400,388,364,388]]
+  ],
+      pulls:[[205,415,228,404],[265,402,279,402],[265,416,279,416],[265,430,279,430],[426,428,444,440],[447,422,458,428],[517,465,548,480],[548,520,598,556]]},
+    {name:"الرحاب · عن قرب|Al Rehab · Detail",src:"rehab-02.webp",top:85,
+      masks:[
+        [[0,78,97,149,217,158,221,295,100,294,0,301],[479,164,600,89,600,300,474,294]],
+        [[52,423,137,370,217,370,217,456,137,456,60,555],[369,370,442,370,553,425,544,535,441,456,371,456]],
+        [[0,383,69,357,226,357,221,370,138,370,0,453,0,418,64,414,98,389,0,389],[359,356,505,361,600,391,600,417,558,415,600,437,600,448,439,370,364,370]]],
+      pulls:[[54,440,92,417],[108,452,128,438],[176,391,210,391],[176,420,210,420],[176,448,210,448],[481,444,519,472],[524,437,553,455]]},
+    {name:"بيت وطن · دمياط الجديدة|Bayt Watan · New Damietta",src:"bayt-watan-kitchen-01.jpg"}
+  ];
+  let scene=-1;
+  const picker=$("finish-scene");
+  function loadScene(next){
+    if(next===scene)return;
+    scene=next;picker.value=String(next);
+    base=null;parts=null;
+    ui.disabled=$("finish-compare").disabled=$("finish-apply").disabled=true;
+    $("finish-error").hidden=true;
+    const spec=scenes[next];
+    original.style.objectPosition="50% "+((spec.top||0)/350*100)+"%";
+    if(original.getAttribute("src")!==spec.src)original.src=spec.src;
+    if(original.complete&&original.naturalWidth)prepare();
+  }
+
   let pick,attached,compare=false,base,parts,ctx;
   const summary=$("finish-summary");
+  function optionName(i,j){
+    return i===4&&j===0&&scene!==2?t("الأصلي|Original"):t(rows[i][1][j][0]);
+  }
   function describe(){
-    return t("مطبخ بيت وطن، تصور مبدئي|Bayt Watan kitchen preview")+" — "+rows.map(([label,opts],i)=>t(label)+" · "+t(opts[pick[i]][0])).join(" / ");
+    return t("تصور تقريبي · |Preview · ")+t(scenes[scene].name)+" — "+rows.map(([label,opts],i)=>t(label)+" · "+optionName(i,pick[i])).join(" / ");
   }
   function sync(){
+    if(!pick)return;
     const active=attached&&projectType.selectedOptions[0]?.dataset.key==="kitchens";
     summary.hidden=!active;
     summary.querySelector("span").textContent=active?describe():"";
     $("finish-remove").textContent=t("إزالة|Remove");
     preferences.summary();
   }
-  function save(){preferences.write("finish",{pick,attached});sync();}
+  function save(){preferences.write("finish",{pick,attached,scene});sync();}
   function refresh(){
+    scenes.forEach((spec,i)=>picker.options[i].textContent=t(spec.name));
+    original.alt=t(scenes[scene].name);
     rows.forEach(([label,opts],i)=>{
       const group=ui.children[i];
       group.querySelector("strong").textContent=t(label);
-      group.querySelector("span").textContent=t(opts[pick[i]][0]);
+      group.querySelector("span").textContent=optionName(i,pick[i]);
       opts.forEach(([name],j)=>{
         const btn=group.querySelectorAll("button")[j];
-        btn.title=t(name);
-        btn.setAttribute("aria-label",t(label)+" · "+t(name));
+        btn.title=optionName(i,j);
+        btn.setAttribute("aria-label",t(label)+" · "+btn.title);
         btn.setAttribute("aria-pressed",String(j===pick[i]));
       });
     });
@@ -51,6 +96,7 @@
     const valid=Array.isArray(data?.pick)&&data.pick.length===rows.length&&rows.every((row,i)=>Number.isInteger(data.pick[i])&&!!row[1][data.pick[i]]);
     pick=valid?data.pick.slice():initial.slice();
     attached=valid&&data.attached===true;
+    loadScene(valid?(Number.isInteger(data.scene)&&scenes[data.scene]?data.scene:2):0);
     if(attached&&!projectType.value){
       projectType.querySelector('[data-key="kitchens"]').selected=true;
       syncOpening();
@@ -71,7 +117,8 @@
     });
     ui.append(group);
   });
-  $("finish-reset").onclick=()=>{preferences.write("finish",null);restore();};
+  picker.onchange=()=>{compare=false;loadScene(Number(picker.value));save();refresh();};
+  $("finish-reset").onclick=()=>{pick=initial.slice();attached=false;compare=false;save();paint();refresh();};
   $("finish-remove").onclick=()=>{attached=false;save();};
   $("finish-compare").onclick=()=>{compare=!compare;refresh();};
   $("finish-apply").onclick=()=>{
@@ -83,7 +130,6 @@
   document.addEventListener("projectkindchange",sync);
   document.addEventListener("languagechange",refresh);
   document.addEventListener("restorechoices",restore);
-  restore();
 
   // Masks and handle anchors in 640 × 480 photo coordinates.
   const regions=[
@@ -115,7 +161,10 @@
     if(base||!original.naturalWidth)return;
     ctx=canvas.getContext("2d");
     if(!ctx){$("finish-error").hidden=false;return;}
-    ctx.drawImage(original,0,0,1280,960);
+    const spec=scenes[scene];
+    if(original.getAttribute("src")!==spec.src)return;
+    if(spec.masks)ctx.drawImage(original,0,spec.top*2,1200,900,0,0,1280,960);
+    else ctx.drawImage(original,0,0,1280,960);
     try { base=ctx.getImageData(0,0,1280,960); }
     catch (error) {
       if(error.name!=="SecurityError")throw error;
@@ -124,15 +173,21 @@
     }
     const mask=document.createElement("canvas");
     mask.width=1280;mask.height=960;
-    const m=mask.getContext("2d",{willReadFrequently:true});m.scale(2,2);
-    parts=regions.map((paths,index)=>{
-      m.clearRect(0,0,640,480);
+    const m=mask.getContext("2d",{willReadFrequently:true});if(spec.masks){m.scale(1280/600,1280/600);m.translate(0,-spec.top);}
+    else m.scale(2,2);
+    parts=(spec.masks||regions).map((paths,index)=>{
+      m.clearRect(0,0,640,800);
       for(const path of paths){
         m.beginPath();
         for(let n=0;n<path.length;n+=2)m.lineTo(path[n],path[n+1]);
         m.closePath();m.fill();
       }
-      if(index===2){
+      if(index===2&&scene===0){
+        m.beginPath();
+        for(const [x,y] of [[108,414],[158,394],[216,396],[178,409]])m.lineTo(x,y);
+        m.closePath();m.globalCompositeOperation="destination-out";m.fill();m.globalCompositeOperation="source-over";
+      }
+      if(index===2&&!spec.masks){
         m.beginPath();m.ellipse(266,285,9,16,0,0,Math.PI*2);m.fillStyle="white";m.globalCompositeOperation="destination-out";m.fill();m.globalCompositeOperation="source-over";
       }
       const data=m.getImageData(0,0,1280,960).data;
@@ -142,7 +197,7 @@
         const x=(i/4%1280)/2,y=Math.floor(i/5120)/2;
         const l=.3*base.data[i]+.59*base.data[i+1]+.11*base.data[i+2];
         const stone=index===2;
-        if(!stone&&l<48)continue;
+        if(!stone&&l<(spec.masks?92:48))continue;
         const u=stone?x+y*1.9:x+(x>340?.04:-.034)*y;
         const v=stone?y+.2*x:y;
         idx.push(i);
@@ -154,8 +209,8 @@
         }else{
           const grain=u+3*noise(u/40,v/72)+noise(u/7,v/28);
           texture.push(.83+.19*noise(grain*.9,v/55)+.1*noise(grain/6,v/69)+.045*Math.sin(grain*4));
-          shade.push(Math.min(1.08,l/164));
-          shine.push(Math.max(0,l-168));
+          shade.push(spec.masks?Math.min(1.06,(l/224)**1.55):Math.min(1.08,l/164));
+          shine.push(Math.max(0,l-(spec.masks?205:168)));
         }
       }
       return {idx:new Uint32Array(idx),shade:new Float32Array(shade),texture:new Float32Array(texture),shine:new Float32Array(shine)};
@@ -165,7 +220,7 @@
     paint();refresh();
   }
   function paint(){
-    if(!base)return;
+    if(!base||!parts)return;
     const frame=new ImageData(new Uint8ClampedArray(base.data),1280,960);
     parts.forEach(({idx,shade,texture,shine},k)=>{
       if(k===2&&!pick[3])return;
@@ -173,13 +228,24 @@
       for(let j=0;j<idx.length;j++){
         const i=idx[j],a=shade[j]*((k===2||pick[2]===2)?texture[j]:1);
         const light=shine[j]*(k===2?1:pick[2]===1?2.45:.57);
-        for(let n=0;n<3;n++)frame.data[i+n]=c[n]*a+light+(base.data[i+n]-base.data[i+1])*.23;
+        const stone=pick[3];
+        const vein=k===2?Math.max(0,.90-texture[j]):0;
+        for(let n=0;n<3;n++){
+          let v=c[n]*a+light+(base.data[i+n]-base.data[i+1])*(scenes[scene].masks ? .115:.23);
+          if(k===2&&stone===4)v-=vein*[0,230,495][n];
+          if(k===2&&stone===5)v+=vein*560;
+          if(k===2&&stone===6)v+=7*Math.sin(i/5120*1.5+texture[j]);
+          frame.data[i+n]=v;
+        }
       }
     });
     ctx.putImageData(frame,0,0);
     if(!pick[4])return;
-    ctx.save();ctx.scale(2,2);
-    for(const [x,y,x2,y2] of handles){
+    ctx.save();
+    const spec=scenes[scene];
+    if(spec.masks){ctx.scale(1280/600,1280/600);ctx.translate(0,-spec.top);}
+    else ctx.scale(2,2);
+    for(const [x,y,x2,y2] of spec.pulls||handles){
       ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y2-y,x2-x));
       const len=Math.hypot(x2-x,y2-y),color=rows[4][1][pick[4]][1];
       const g=ctx.createLinearGradient(0,-1.6,0,1.6);
@@ -192,5 +258,5 @@
   }
   original.addEventListener("load",prepare);
   original.onerror=()=>{$("finish-error").hidden=false;};
-  if(original.complete&&original.naturalWidth)prepare();
+  restore();
 })();

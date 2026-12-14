@@ -70,6 +70,6 @@ Next in order are realistic finish previews, matching before/after photography, 
 
 ### WEB.12 — Kitchen finish preview
 
-Open /#finishes over HTTP(S). The comparison uses the original Bayt Watan kitchen photograph. Keep its crop and aspect ratio unchanged when editing the photo masks in finish.js. Seven independent upper and lower colours, three surface effects, four worktops and four handle choices are illustrative. Confirm samples on site. Only selection indices and attachment status are stored. The kitchen request includes the combination in text, while the printable preview includes the rendered photo.
+Open /#finishes over HTTP(S). The comparison opens on Al Rehab with wide and detail views. Bayt Watan remains available and is used for legacy selections. Keep the original crops and aspect ratios aligned with finish.js masks. Each cabinet row offers 35 colours. The three surface effects, seven worktops and six hardware choices are illustrative. Confirm samples on site. Only selection indices and attachment status are stored. The kitchen request includes the combination in text, while the printable preview includes the rendered photo.
 
 Run python tools/test_finish.py with Playwright alongside the studio, choices, catalog and work suites. The test serves local files on one origin and intercepts messaging. Local file URLs can block canvas pixel reads.

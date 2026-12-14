@@ -27,12 +27,20 @@ with sync_playwright() as pw:
     def snap():
         return p.evaluate("document.querySelector('#finish-canvas').toDataURL('image/jpeg',.6)")
     first=snap()
-    for idx,count in enumerate([7,7,3,4,4]):
+    assert p.input_value("#finish-scene")=="0"
+    for idx,count in enumerate([35,35,3,7,6]):
         seen=set()
         for j in range(count):
             p.click(f'[data-finish="{idx}-{j}"]')
             seen.add(snap())
         assert len(seen)==count,(idx,len(seen))
+    p.click('[data-finish="1-6"]')
+    p.click('[data-finish="4-3"]')
+    wide=snap()
+    for scene in ("2","1","0","1"):
+        p.select_option("#finish-scene",scene)
+        p.wait_for_function("!document.querySelector('#finish-apply').disabled")
+        assert (snap()==wide)==(scene=="0")
     final=snap()
     p.click("#finish-compare")
     assert p.is_hidden("#finish-canvas") and p.is_visible("#finish-source")
@@ -52,7 +60,7 @@ with sync_playwright() as pw:
         p.fill("#client-"+field,value)
     p.click("#quote-form [type=submit]")
     msg=unquote(p.evaluate("mockURL"))
-    assert "جوز" in msg and "فضي" in msg and "EGP" not in msg,msg
+    assert "الرحاب" in msg and "جوز" in msg and "فضي" in msg and "EGP" not in msg,msg
     p.goto(base+"kitchens.html#finishes")
     p.wait_for_function("!document.querySelector('#finish-apply').disabled")
     assert snap()==final
@@ -61,6 +69,8 @@ with sync_playwright() as pw:
     p.click("#finish-remove")
     assert p.is_hidden("#finish-summary")
     p.click("#finish-reset")
+    p.select_option("#finish-scene","0")
+    p.wait_for_function("!document.querySelector('#finish-apply').disabled")
     assert snap()==first
     assert not errors,errors
-    print('PASS 25 finishes, compare, persistence, removal, quote and print preview')
+    print('PASS 3 views and 86 finish choices, compare, persistence, removal, quote and print preview')

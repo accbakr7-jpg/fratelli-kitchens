@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex,nofollow" /><meta
+    name="referrer"
+    content="no-referrer"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self';connect-src https://eqkvijbqesmxmmuuycrb.supabase.co;object-src 'none';base-uri 'none';form-action 'none';frame-src 'none'"
+  />
+  <title>بوابة العميل | FRATELLI</title
+  ><link rel="stylesheet" href="portal.css?v=16" />
+  <header>
+    <a href="../"
+      ><img
+        src="../mm-fratelli-logo-v2.webp"
+        width="115"
+        height="50"
+        alt="Fratelli" /></a
+    ><button id="lang">English</button
+    ><button hidden id="exit" data-en="Sign out">خروج</button>
+  </header>
+  <main>
+    <div id="welcome">
+      <div class="intro">
+        <small>FRATELLI INTERIORS</small>
+        <h1 data-en="Your project, in one place">مشروعك في مكان واحد</h1>
+        <p
+          data-en="Enter the private code from your visit receipt to track appointments and save kitchen plans."
+        >
+          بكود المتابعة الموجود في إيصال طلب المعاينة، تابع مواعيدك واحفظ
+          تصميمات مطبخك.
+        </p>
+        <form id="login">
+          <label for="code" data-en="Private tracking code"
+            >كود المتابعة الخاص</label
+          ><input
+            type="password"
+            autocomplete="off"
+            id="code"
+            dir="ltr"
+            required
+            maxlength="40"
+            placeholder="FR-…"
+          /><button class="red" data-en="Open my portal">افتح بوابتي</button>
+        </form>
+        <p
+          data-en="Keep your main code safe. Anyone with it can view and edit your saved plans and view linked appointments. Always use the same main code."
+        >
+          احتفظ بالكود الأساسي واستخدمه كل مرة. أي شخص معاه الكود يقدر يشوف
+          المواعيد المرتبطة ويعدّل التصميمات المحفوظة.
+        </p>
+        <a href="../#book" data-en="Request your first visit"
+          >اطلب أول معاينة</a
+        >
+      </div>
+      <img class="hero" src="../rehab-01.webp" alt="" />
+    </div>
+    <p id="notice" role="status"></p>
+    <section id="desk" hidden>
+      <div class="row">
+        <h1 data-en="My projects">مشروعاتي</h1>
+        <button id="refresh" data-en="Refresh">تحديث</button>
+      </div>
+      <h2 data-en="Requests & visits">طلباتي ومواعيدي</h2>
+      <p
+        data-en="Cairo time. Only confirmed appointments are final. Contact Fratelli for changes and pricing."
+      >
+        المواعيد بتوقيت القاهرة. الموعد المقترح ينتظر تأكيد الفريق. للتعديل
+        والتسعير تواصل مع فراتيللي.
+      </p>
+      <div id="requests" class="grid"></div>
+      <details>
+        <summary data-en="Link another request">ربط طلب آخر</summary>
+        <form id="link">
+          <label
+            for="other"
+            data-en="Other receipt code • its status will be visible through your main code"
+            >كود الطلب الآخر • حالته هتظهر لحامل الكود الأساسي</label
+          ><input
+            required
+            type="password"
+            dir="ltr"
+            autocomplete="off"
+            maxlength="40"
+            id="other"
+          /><button data-en="Link request">ربط الطلب</button>
+        </form>
+      </details>
+      <h2 data-en="My kitchen designs">تصميمات مطبخي</h2>
+      <div id="designs" class="grid"></div>
+      <details id="import">
+        <summary data-en="Choose a saved plan from this device">
+          اختار تصميم محفوظ على الجهاز ده
+        </summary>
+        <p
+          data-en="Only the plan and name are copied to your portal, without photos. Use your own device."
+        >
+          هنحفظ نسخة مشفّرة من المخطط واسمه فقط، بدون صور. استخدم جهازك الشخصي.
+        </p>
+        <div id="local"></div>
+      </details>
+      <div class="row">
+        <a class="red" href="../play/" data-en="Design a kitchen">صمّم مطبخك</a
+        ><a href="../#book" data-en="New visit">معاينة جديدة</a
+        ><a href="../#quote" data-en="Contact Fratelli">تواصل مع فراتيللي</a>
+      </div>
+    </section>
+  </main>
+  <script src="../play/engine.js?v=10"></script>
+  <script src="../play/share.js?v=10"></script>
+  <script src="portal.js?v=16"></script>
+</html>

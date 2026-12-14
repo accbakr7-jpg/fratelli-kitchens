@@ -649,7 +649,12 @@ html[dir=rtl] #brands h4 {text-align:right}
 #packages p{max-width:75ch;margin:12px 0 26px;color:#585451}
 .fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fit-card{background:white;border:1px solid #d7d2cc;display:flex;flex-direction:column}
-.fit-card svg{display:block;width:100%}
+.fit-photo{display:flex;align-items:flex-end;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;padding:18px;color:white;background:#282624;font-weight:600;flex:none}
+.fit-photo img,.fit-photo::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fit-photo::after{content:"";background:linear-gradient(transparent 55%,rgb(0 0 0/.8));z-index:-1}
+.fit-photo b{display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;width:32px;height:32px}
+.fit-photo:focus-visible{outline:3px solid white;outline-offset:-5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.fit-photo img{transition:transform .4s}.fit-photo:hover img{transform:scale(1.045)}}
 .fit-card>div{padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;flex:1}
 .fit-card h3{font-size:1.5rem}
 .fit-card ul{margin:15px 0 24px;padding-inline-start:18px;line-height:1.8}
@@ -662,6 +667,6 @@ html[dir=rtl] #brands h4 {text-align:right}
 #quantity summary{cursor:pointer}
 #quantity label{margin-top:12px}
 #quantity:not([open])>label{display:none}
-@media(max-width:780px){.fit-grid{grid-template-columns:1fr}.fit-card svg{max-height:145px;background:#eee9e0}}
+@media(max-width:780px){.fit-grid{grid-template-columns:1fr}}
 .collection-card > *{min-width:0;overflow-wrap:anywhere}
 .process-intro,.process-section li>div{min-width:0;overflow-wrap:anywhere}

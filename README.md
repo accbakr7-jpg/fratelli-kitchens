@@ -67,3 +67,9 @@ The three illustrative fit-out levels are optional and saved in this browser. Th
 Edit the shared packages in index.html and regenerate with python tools/catalog.py. Test both languages with tools/test_catalog.py, tools/test_choices.py and tools/test_work.py using CHROMIUM_PATH.
 
 Next in order are realistic finish previews, matching before/after photography, guided recommendations, survey bookings, private client accounts, production tracking and factory videos. Kitchen game challenges use points instead of currency. Photo uploads and ERP integration need consent, restricted storage and authenticated server-side access.
+
+### WEB.12 — Kitchen finish preview
+
+Open /#finishes over HTTP(S). The comparison uses the original Bayt Watan kitchen photograph. Keep its crop and aspect ratio unchanged when editing the photo masks in finish.js. Seven independent upper and lower colours, three surface effects, four worktops and four handle choices are illustrative. Confirm samples on site. Only selection indices and attachment status are stored. The kitchen request includes the combination in text, while the printable preview includes the rendered photo.
+
+Run python tools/test_finish.py with Playwright alongside the studio, choices, catalog and work suites. The test serves local files on one origin and intercepts messaging. Local file URLs can block canvas pixel reads.

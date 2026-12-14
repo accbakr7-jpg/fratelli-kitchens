@@ -139,6 +139,7 @@ if (matchingOption) matchingOption.selected = true;
 function syncOpening() {
   const key = projectType.selectedOptions[0]?.dataset.key;
   opening.hidden = opening.disabled = !key?.startsWith("upvc-");
+  document.dispatchEvent(new Event("projectkindchange"));
 }
 projectType.addEventListener("change", syncOpening);
 window.addEventListener("pageshow", syncOpening);
@@ -298,7 +299,7 @@ const preferences = (() => {
     summary();
   };
   function summary() {
-    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden]), #design-summary:not([hidden])").length;
+    const count = document.querySelectorAll("#sample-list li, #brands input:checked, #material-request:not([hidden]), #design-summary:not([hidden]), #finish-summary:not([hidden])").length;
     const ar = currentLanguage()==="ar";
     document.querySelectorAll(".choice-count").forEach(node=>{
       node.textContent=(ar ? "اختيارات الطلب" : "Quote selections")+" ("+count+")";
@@ -313,8 +314,8 @@ const preferences = (() => {
     summary();
   }
   document.getElementById("clear-choices").onclick=()=>{
-    if (!confirm(currentLanguage()==="ar" ? "مسح التصميم والخامات والماركات والمقارنة من طلبك؟" : "Clear design, materials, brands and comparisons from your request?")) return;
-    for (const key of ["samples","brands","comparison","design"]) write(key,null);
+    if (!confirm(currentLanguage()==="ar" ? "مسح التصميم والتشطيبات والخامات والماركات والمقارنة من طلبك؟" : "Clear design, finishes, materials, brands and comparisons from your request?")) return;
+    for (const key of ["samples","brands","comparison","design","finish"]) write(key,null);
     restore();
   };
   window.addEventListener("storage",e=>{if(!e.key || e.key.startsWith(prefix)) restore();});
@@ -387,6 +388,8 @@ function collectBrief() {
   const lines = [];
   const design=document.getElementById("design-summary");
   if (!design.hidden) lines.push(design.querySelector("span").textContent);
+  const finish=document.getElementById("finish-summary");
+  if (!finish.hidden && projectType.selectedOptions[0]?.dataset.key==="kitchens") lines.push(finish.querySelector("span").textContent);
   if (root.dataset.work) lines.push("https://mmfratelli.com/work-" + root.dataset.work + ".html");
   if (intent.selectedIndex === 1) {
     lines.push(intent.selectedOptions[0].textContent);

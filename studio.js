@@ -218,6 +218,12 @@
       visuals.append(photo,visual(colours[draft.tone]));
       paper.append(visuals,node("small",t("مرجع بصري فقط. صور UPVC مولّدة بالذكاء الاصطناعي.","Visual reference only. UPVC imagery is AI-generated.")));
     }
+    if(!$("finish-summary").hidden && !$("finish-apply").disabled){
+      const previewPhoto=picture($("finish-canvas").toDataURL("image/jpeg",.88));
+      previewPhoto.loading="eager";
+      previewPhoto.className="finish-proof";
+      paper.append(previewPhoto);
+    }
     paper.append(node("h3",t("تفاصيل الطلب","Request details")));
     for(const line of (details||t("لم تُضف تفاصيل بعد.","No details added yet.")).split("\n")){
       const p=node("p",line);p.dir="auto";paper.append(p);

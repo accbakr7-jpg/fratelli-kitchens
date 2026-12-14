@@ -6,10 +6,10 @@
   />
   <meta name="referrer" content="no-referrer" /><meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self';img-src 'self' blob: data:;connect-src https://eqkvijbqesmxmmuuycrb.supabase.co;object-src 'none';base-uri 'none';form-action 'none'"
+    content="default-src 'self';img-src 'self' blob: data:;connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'"
   />
   <title>صوّر مطبخك وتخيّل التجديد | FRATELLI</title>
-  <link rel="stylesheet" href="renew.css?v=19" />
+  <link rel="stylesheet" href="renew.css?v=20" />
   <header>
     <a href="../"
       ><img
@@ -38,7 +38,7 @@
           >
         </div>
         <div id="compare" hidden>
-          <div class="row">
+          <div class="row" dir="ltr">
             <span data-en="After">بعد</span
             ><input
               type="range"
@@ -71,19 +71,19 @@
           جهازك فقط.
         </p>
         <details id="local" hidden>
-          <summary data-en="Test a cabinet colour locally">
-            جرّب لون الضلفة على جهازك
+          <summary data-en="Edit the photo on your device">
+            عدّل الصورة على جهازك
           </summary>
-          <p
-            data-en="Tap around a cabinet door to mark at least three corners. Apply, then repeat for other doors. This changes colour only."
-          >
-            اضغط على أركان الضلفة في الصورة بالترتيب وحدّد ٣ نقاط على الأقل، ثم
-            طبّق اللون. كرّر للضلف التانية. التجربة دي للّون فقط.
-          </p>
+          <div class="row" id="tools">
+            <button data-mode="door" data-en="Doors">الضلف</button>
+            <button data-mode="stone" data-en="Worktop">الرخام</button>
+            <button data-mode="pull" data-en="Handles">المقابض</button>
+          </div>
+          <p id="hint"></p>
           <div class="row">
-            <button id="apply" data-en="Apply colour">طبّق اللون</button
-            ><button id="undo" data-en="Undo">تراجع</button
-            ><button id="reset" data-en="Original">الأصل</button>
+            <button id="apply" data-en="Apply">تطبيق</button>
+            <button id="undo" data-en="Undo">تراجع</button>
+            <button id="reset" data-en="Original">الأصل</button>
           </div>
         </details>
       </section>
@@ -91,33 +91,12 @@
         <h2 data-en="Your finishes">اختياراتك</h2>
         <fieldset id="controls"></fieldset>
         <p id="choices"></p>
-        <div id="cloud">
-          <h2 data-en="AI renovation">تصوّر بالذكاء الاصطناعي</h2>
-          <p id="availability" role="status"></p>
-          <label
-            ><input type="checkbox" id="consent" /><span
-              data-en="I have permission to use this photo and agree to send a resized copy without original metadata and my selections through Fratelli to OpenAI. Provider retention policies apply."
-              >معايا حق استخدام الصورة وبوافق على إرسال نسخة مضغوطة بدون بيانات
-              الملف الأصلية واختياراتي عبر فراتيللي إلى OpenAI. تنطبق سياسة
-              احتفاظ مزوّد الخدمة بالبيانات.</span
-            ></label
-          >
-          <a
-            href="https://platform.openai.com/docs/guides/your-data"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-en="Provider data policy"
-            >سياسة بيانات مزوّد الخدمة</a
-          >
-          <button
-            class="red"
-            disabled
-            id="generate"
-            data-en="Generate my preview"
-          >
-            ولّد تصوّر لمطبخي
-          </button>
-        </div>
+        <p
+          data-en="Photo editing runs entirely on your device. Select a door, worktop or handle area to preview finishes. Style, lighting and extras are visit preferences only."
+        >
+          الصورة بتفضل على جهازك. حدّد الضلفة أو سطح العمل أو مكان المقبض لمعاينة
+          الخامات. الطراز والإضاءة والإضافات بتتسجّل في طلب المعاينة فقط.
+        </p>
         <p id="notice" role="status" tabindex="-1"></p>
         <p
           data-en="Illustrative only. Layout and materials need an engineer’s review. The visit request includes your selections only. Save your image to share separately."
@@ -136,5 +115,5 @@
     </div>
   </main>
   <script src="options.js?v=19"></script>
-  <script src="renew.js?v=19"></script>
+  <script src="renew.js?v=20"></script>
 </html>

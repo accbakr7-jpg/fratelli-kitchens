@@ -1,8 +1,6 @@
 "use strict";
 (() => {
-  const $ = (id) => document.getElementById(id),
-    api =
-      "https://eqkvijbqesmxmmuuycrb.supabase.co/functions/v1/fratelli-renew";
+  const $ = (id) => document.getElementById(id);
   let en = false;
   try {
     en = localStorage.getItem("fratelli-language") === "en";
@@ -24,52 +22,47 @@
   ];
   let source = null,
     after = null,
-    ai = false,
+    mode = "door",
     regions = [],
     points = [],
-    serial = 0,
-    request = null,
-    availability = "loading";
+    serial = 0;
   function tell(text) {
     $("notice").textContent = text;
   }
   function badge() {
-    $("badge").textContent = ai
-      ? t("تصوّر بالذكاء الاصطناعي", "AI concept")
-      : after
-        ? t("تجربة لون محلية", "Local colour preview")
-        : source
-          ? t("الأصل", "Original")
-          : t("الرحاب • من أعمال فراتيللي", "Al Rehab • Fratelli project");
+    $("badge").textContent = after
+      ? t("معاينة محلية", "Local preview")
+      : source
+        ? t("الأصل", "Original")
+        : t("الرحاب • من أعمال فراتيللي", "Al Rehab • Fratelli project");
     $("badge").hidden = !!source && $("local").open;
   }
   function update() {
-    $("controls").disabled = !!request;
-    $("generate").disabled =
-      !source || !!request || !$("consent").checked || availability !== "ready";
-    $("consent").disabled = !!request || !source || availability !== "ready";
-    $("availability").textContent = {
-      loading: t("جاري التحقق…", "Checking…"),
-      ready: t(
-        "التوليد يستخدم الصورة الأصلية واختياراتك الحالية.",
-        "Generation uses the original photo and current choices.",
-      ),
-      full: t(
-        "اكتملت حصة اليوم. جرّب غدًا بتوقيت القاهرة.",
-        "Daily limit reached. Try tomorrow, Cairo time.",
-      ),
-      off: t(
-        "التوليد السحابي غير متاح حاليًا. تقدر تجرّب اللون على جهازك.",
-        "AI is currently unavailable. Try colours locally.",
-      ),
-    }[availability];
+    document
+      .querySelectorAll("[data-mode]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(mode === b.dataset.mode)),
+      );
+    $("hint").textContent =
+      (mode === "pull"
+        ? t(
+            "حدّد طرفي المقبض على الصورة. لإخفاء المقابض المضافة اختار بدون مقابض ظاهرة.",
+            "Mark the two ends of a handle. Handleless hides added handles.",
+          )
+        : t(
+            "اضغط على أركان المساحة بالترتيب، ٣ نقاط على الأقل، ثم تطبيق.",
+            "Tap at least three corners in order, then Apply.",
+          )) +
+      " (" +
+      points.length +
+      ")";
     $("compare").hidden = !after;
     $("local").hidden = $("clear").hidden = !source;
     $("scene").hidden = !source;
     $("cover").hidden = !!source;
-    $("apply").disabled = points.length < 3 || !!request;
-    $("undo").disabled = (!points.length && !regions.length) || !!request;
-    $("reset").disabled = !!request;
+    $("apply").disabled = points.length < (mode === "pull" ? 2 : 3);
+    $("undo").disabled = !points.length && !regions.length;
+
     $("choices").textContent = renewChoice(code(), +en);
     $("visit").href = "../#renew-" + code();
     [...$("palette").children].forEach((b, i) =>
@@ -96,18 +89,8 @@
       Renovation[key].forEach((v, j) => select.add(new Option(v[+en], j)));
       select.selectedIndex = values[i];
       select.onchange = () => {
-        if (request) return;
         values[i] = select.selectedIndex;
-        if (ai) {
-          after = null;
-          ai = false;
-          tell(
-            t(
-              "اتغيرت الاختيارات. ولّد تصور جديد.",
-              "Selections changed. Generate again.",
-            ),
-          );
-        }
+        if (regions.length) $("slider").value = 0;
         if (regions.length) paint();
         else draw();
         update();
@@ -137,7 +120,7 @@
     try {
       localStorage.setItem("fratelli-language", t("ar", "en"));
     } catch {}
-    if (!request) tell("");
+    tell("");
     localize();
   };
   function path(c, pts) {
@@ -180,46 +163,246 @@
       }
     }
   }
+  function handle(c, pts) {
+    if (values[4] === 3) return;
+    const [[x, y], [a, b]] = pts,
+      l = Math.hypot(a - x, b - y),
+      r = Math.max(1.5, Math.min(scene.width * 0.007, l * 0.07));
+    const metals = [
+      ["#654526", "#ffe6a5", "#b17c33"],
+      ["#0d0d0d", "#575757", "#181818"],
+      ["#53575b", "#f8f9fa", "#898d91"],
+    ];
+    c.save();
+    c.translate(x, y);
+    c.rotate(Math.atan2(b - y, a - x));
+    c.shadowColor = "#0009";
+    c.shadowBlur = r;
+    c.shadowOffsetY = r;
+    c.fillStyle = metals[values[4]][0];
+    for (const pos of [0, l]) c.fillRect(pos - r, -r, r * 2, r * 3);
+    const g = c.createLinearGradient(0, -r, 0, r);
+    metals[values[4]].forEach((s, i) => g.addColorStop([0, 0.32, 1][i], s));
+    c.lineCap = "round";
+    c.strokeStyle = g;
+    c.lineWidth = 2 * r;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(l, 0);
+    c.stroke();
+    c.restore();
+  }
   function paint() {
-    ai = false;
     after = null;
     if (regions.length) {
+      const w = scene.width,
+        h = scene.height;
       after = document.createElement("canvas");
-      after.width = scene.width;
-      after.height = scene.height;
+      after.width = w;
+      after.height = h;
       const c = after.getContext("2d");
-      c.drawImage(source, 0, 0);
-      c.save();
-      c.beginPath();
-      for (const pts of regions) {
-        c.moveTo(...pts[0]);
-        for (const pt of pts.slice(1)) c.lineTo(...pt);
-        c.closePath();
+      for (const { mode, pts } of regions) {
+        if (mode === "pull") continue;
+        path(c, pts);
+        c.fillStyle = mode === "door" ? "red" : "blue";
+        c.fill();
       }
-      c.clip();
-      c.fillStyle = Renovation.color[values[1]][2];
-      c.globalAlpha = 0.64;
-      c.fillRect(0, 0, after.width, after.height);
-      c.globalAlpha = 1;
-      c.globalCompositeOperation = "color";
-      c.fillRect(0, 0, after.width, after.height);
-      c.restore();
+      const mask = c.getImageData(0, 0, w, h).data;
+      c.drawImage(source, 0, 0);
+      const image = c.getImageData(0, 0, w, h),
+        pixels = image.data;
+      const door = Renovation.color[values[1]][2]
+        .slice(1)
+        .match(/../g)
+        .map((n) => parseInt(n, 16));
+      const stone = [
+        [236, 233, 226],
+        [39, 39, 42],
+        [203, 176, 143],
+        [222, 221, 218],
+      ][values[3]];
+      const sin = Math.sin,
+        scale = 720 / w;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (!mask[i + 3]) continue;
+        const x = ((i / 4) % w) * scale,
+          y = Math.floor(i / 4 / w) * scale;
+        const work = mask[i + 2] > mask[i],
+          base = work ? stone : door;
+        const lum =
+          (pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114) /
+          255;
+        const grain = sin(x * 128.3 + y * 75.7) * 43758.5;
+        const grit = grain - Math.floor(grain) - 0.5;
+        let fx = 0;
+        if (work) {
+          const vein = Math.abs(
+            sin(
+              x * 0.028 +
+                y * 0.074 +
+                sin(x * 0.041) * 0.4 +
+                0.22 * sin(y * 0.13) +
+                0.08 * sin(x * 0.42 + y * 0.17) +
+                grit * 0.09,
+            ),
+          );
+          fx =
+            values[3] === 1
+              ? grit * 28 + (grit > 0.47 ? 48 : 0)
+              : grit * 7 - Math.exp(-vein * 18) * [12, 0, 37, 74][values[3]];
+        } else if (values[2] === 2) {
+          const u = x + sin(y * 0.026 + x * 0.01) * 2 + sin(y * 0.08) * 0.4;
+          fx =
+            sin(u * 0.4) * 7 +
+            sin(u * 2.7) * 6 +
+            grit * 8 -
+            17 * Math.pow(Math.abs(sin(u * 0.16)), 16);
+        } else if (values[2] === 1)
+          fx =
+            44 * Math.pow(lum, 7) +
+            17 * Math.max(0, sin(x * 0.044 + y * 0.013)) ** 9;
+        else if (values[2] === 3) fx = 18 * lum ** 4;
+        const alpha = mask[i + 3] / 255;
+        for (let j = 0; j < 3; j++) {
+          const tone = base[j] * (0.54 + 0.58 * lum) + fx + 22 * (lum - 0.5);
+          pixels[i + j] = pixels[i + j] * (1 - alpha) + tone * alpha;
+        }
+      }
+      c.putImageData(image, 0, 0);
+      for (const r of regions) if (r.mode === "pull") handle(c, r.pts);
     }
     draw();
     update();
   }
+  function preset() {
+    const add = (mode, coords) =>
+      regions.push({
+        mode,
+        pts: coords.map(([x, y]) => [
+          (x * scene.width) / 360,
+          (y * scene.height) / 480,
+        ]),
+      });
+    for (const a of [
+      [
+        [0, 117],
+        [28, 131],
+        [36, 213],
+        [0, 214],
+      ],
+      [
+        [30, 132],
+        [79, 155],
+        [84, 211],
+        [38, 213],
+      ],
+      [
+        [81, 156],
+        [100, 166],
+        [102, 210],
+        [86, 211],
+      ],
+      [
+        [102, 167],
+        [132, 181],
+        [134, 209],
+        [104, 210],
+      ],
+      [
+        [135, 182],
+        [144, 182],
+        [145, 209],
+        [136, 209],
+      ],
+      [
+        [146, 182],
+        [169, 182],
+        [169, 209],
+        [147, 209],
+      ],
+      [
+        [255, 180],
+        [297, 159],
+        [296, 207],
+        [254, 207],
+      ],
+      [
+        [347, 135],
+        [360, 129],
+        [360, 207],
+        [341, 207],
+      ],
+      [
+        [0, 306],
+        [27, 295],
+        [39, 378],
+        [0, 402],
+      ],
+      [
+        [29, 294],
+        [79, 270],
+        [84, 329],
+        [41, 376],
+      ],
+      [
+        [311, 267],
+        [360, 289],
+        [360, 376],
+        [308, 321],
+      ],
+    ])
+      add("door", a);
+    add("stone", [
+      [0, 269],
+      [123, 230],
+      [166, 230],
+      [166, 233],
+      [133, 234],
+      [0, 299],
+    ]);
+    add("stone", [
+      [256, 230],
+      [360, 258],
+      [360, 284],
+      [257, 245],
+      [268, 244],
+      [308, 256],
+      [320, 253],
+      [271, 239],
+      [256, 236],
+    ]);
+    for (const p of [
+      [
+        [42, 200],
+        [74, 199],
+      ],
+      [
+        [261, 200],
+        [287, 200],
+      ],
+      [
+        [321, 280],
+        [348, 293],
+      ],
+      [
+        [40, 299],
+        [71, 282],
+      ],
+    ])
+      add("pull", p);
+    paint();
+  }
   function reset() {
     serial++;
-    request?.abort();
-    request = null;
+    mode = "door";
     source = after = null;
     points = [];
     regions = [];
-    ai = false;
+
     scene.width = scene.height = 1;
     $("file").value = "";
     $("local").open = false;
-    $("consent").checked = false;
+
     $("slider").value = 50;
     tell("");
     update();
@@ -258,6 +441,7 @@
       draw();
       update();
       $("local").open = true;
+      if (!file) preset();
     } catch {
       if (id === serial) {
         reset();
@@ -287,7 +471,12 @@
     badge();
   };
   scene.onclick = (e) => {
-    if (!source || !$("local").open || request || points.length >= 64) return;
+    if (
+      !source ||
+      !$("local").open ||
+      points.length >= (mode === "pull" ? 2 : 64)
+    )
+      return;
     const r = scene.getBoundingClientRect();
     points.push([
       ((e.clientX - r.left) * scene.width) / r.width,
@@ -297,10 +486,10 @@
     update();
   };
   $("apply").onclick = () => {
-    if (points.length < 3) return;
-    regions.push(points);
+    if ($("apply").disabled) return;
+    regions.push({ mode, pts: points });
     points = [];
-    $("slider").value = 5;
+    $("slider").value = 0;
     paint();
   };
   $("undo").onclick = () => {
@@ -326,82 +515,19 @@
     canvas.height = after.height;
     canvas.getContext("2d").drawImage(after, 0, 0, canvas.width, canvas.height);
     const link = document.createElement("a");
-    link.download =
-      "Fratelli-" + (ai ? "AI" : "Colour") + "-" + code() + ".jpg";
+    link.download = "Fratelli-" + "Preview" + "-" + code() + ".jpg";
     link.href = canvas.toDataURL("image/jpeg", 0.92);
     link.click();
   };
-  $("consent").onchange = update;
-  $("generate").onclick = async () => {
-    if ($("generate").disabled) return;
-    const id = serial,
-      controller = (request = new AbortController()),
-      timeout = setTimeout(() => controller.abort(), 130000);
-    points = [];
-    $("local").open = false;
-    update();
-    tell(
-      t(
-        "بنجهّز تصوّر مطبخك… احتفظ بالصفحة مفتوحة.",
-        "Creating your concept… Keep this tab open.",
-      ),
-    );
-    try {
-      const image = source.toDataURL("image/jpeg", 0.86).split(",")[1];
-      const response = await fetch(api, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        credentials: "omit",
-        body: JSON.stringify({ consent: true, code: code(), image }),
-      });
-      if (id !== serial) return;
-      if (response.status === 429) availability = "full";
-      if (!response.ok) throw Error();
-      const result = new Image();
-      result.src = "data:image/png;base64," + (await response.json()).image;
-      await result.decode();
-      if (id !== serial) return;
-      after = result;
-      ai = true;
-      regions = [];
-      $("slider").value = 50;
-      draw();
-      tell(
-        t(
-          "حرّك الفاصل لمقارنة النتيجة بالأصل.",
-          "Drag to compare with the original.",
-        ),
-      );
-      $("stage").scrollIntoView({ block: "center" });
-    } catch {
-      if (id === serial)
-        tell(
-          t(
-            "التوليد ما اكتملش. راجع حالة الخدمة أو جرّب اللون محليًا.",
-            "Generation did not complete. Check availability or try local colours.",
-          ),
-        );
-    } finally {
-      clearTimeout(timeout);
-      if (id === serial) {
-        request = null;
-        $("consent").checked = false;
+  document.querySelectorAll("[data-mode]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        mode = b.dataset.mode;
+        points = [];
+        draw();
         update();
-      }
-    }
-  };
+      }),
+  );
   window.addEventListener("pagehide", reset);
   localize();
-  fetch(api, {
-    cache: "no-store",
-    credentials: "omit",
-    signal: AbortSignal.timeout(30000),
-  })
-    .then((r) => r.json())
-    .then((v) => {
-      availability = v.ready ? (v.full ? "full" : "ready") : "off";
-    })
-    .catch(() => (availability = "off"))
-    .finally(update);
 })();

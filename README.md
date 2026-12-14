@@ -103,8 +103,6 @@ In /visits/ open a completed visit and explicitly record contract approval, prod
 
 Apply backend/progress/schema.sql after WEB.15, run backend/progress/test.sql (requires an enrolled manager and rolls back its synthetic data), deploy both updated Edge functions and publish the site. The private log includes staff IDs and revisions. The customer timeline returns dates and estimated handover only. Keep the order of stages.js stable. Test with tools/test_progress.py, tools/test_booking.py and tools/test_portal.py.
 
-### WEB.19 · /renew/
-Local colour preview uses manually outlined areas and the original photo. It never uploads the source. Only the explicit generation button after consent sends the resized JPEG and structured options to the fratelli-renew Edge Function. The provider receives the image for editing. Do not log image bodies or keys. Do not promise zero provider retention. Images are not included in survey requests. The link carries only seven catalogue indices, whose order must remain stable.
-
-Deploy backend/renew/schema.sql once on the private visits schema. Deploy backend/renew/index.js and renew/options.js together as index.js and options.js in fratelli-renew with public access and the FRATELLI_IMAGE_KEY secret in Supabase. Removing the secret disables generation. The endpoint is public, so the database enforces a shared cap of ten provider attempts per Cairo day, including failures. CORS is not authentication. GET reports configuration and quota only, not key validity or available provider credits. Never put provider credentials in the repository.
-Run node tools/test_renew_api.js and python tools/test_renew.py for offline tests.
+### WEB.19 · Local renovation editor
+The editor works entirely in the browser. No provider, secret, upload or paid generation. Visitors outline doors and worktops or mark the two ends of an added handle. Only catalogue indices pass to the quote form. Keep option order stable. The old endpoint is retired and returns 410 for POST. Do not apply the historical quota migration for new installs.
+Run node tools/test_renew_api.js and python tools/test_renew.py.

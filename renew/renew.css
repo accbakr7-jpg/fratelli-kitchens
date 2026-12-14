@@ -188,6 +188,76 @@ select {
   accent-color: #981732;
   height: 35px;
 }
+.red,
+.book {
+  color: white;
+  background: #981732;
+  border: 0;
+}
+.pick {
+  position: relative;
+  overflow: hidden;
+}
+.pick:focus-within {
+  outline: 3px solid #2566ab;
+}
+#file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.row {
+  margin-top: 14px;
+  justify-content: flex-start;
+}
+fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+fieldset label {
+  min-width: 0;
+  font-size: 15px;
+}
+select {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+}
+#palette {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#palette button {
+  border-radius: 50%;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid #0002;
+}
+#palette [aria-pressed="true"] {
+  outline: 2px solid #981732;
+  outline-offset: 2px;
+}
+#choices {
+  background: #f7f4ef;
+  padding: 12px;
+  font-size: 14px;
+}
+#slider {
+  flex: 1;
+  min-width: 80px;
+  accent-color: #981732;
+  height: 35px;
+}
 #cloud {
   border-top: 1px solid #ddd;
   padding-top: 16px;
@@ -250,4 +320,21 @@ summary {
   section {
     position: static;
   }
+}
+
+#tools [aria-pressed="true"],
+#apply {
+  background: #94152c;
+  color: white;
+}
+#hint {
+  font-size: 15px;
+  margin-block: 10px;
+}
+#local {
+  padding: 14px;
+}
+#tools button {
+  flex: 1;
+  padding: 8px;
 }

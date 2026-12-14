@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261214-12c">
+  <link rel="stylesheet" href="style.css?v=20261214-13">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "url": "https://mmfratelli.com/upvc-windows.html", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "فراتيللي", "item": "https://mmfratelli.com/"}, {"@type": "ListItem", "position": 2, "name": "شبابيك UPVC", "item": "https://mmfratelli.com/upvc-windows.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "شبابيك UPVC", "url": "https://mmfratelli.com/upvc-windows.html", "image": ["https://mmfratelli.com/upvc-villa-window.webp"], "provider": {"@id": "https://mmfratelli.com/#business", "name": "MM FRATELLI INTERIORS", "@type": "HomeAndConstructionBusiness", "url": "https://mmfratelli.com/", "telephone": "+201002400999", "email": "info@mmfratelli.com", "address": {"@type": "PostalAddress", "addressLocality": "Kafr El-Batikh", "addressRegion": "Damietta", "addressCountry": "EG"}}, "areaServed": "Egypt", "serviceType": "شبابيك UPVC"}</script></head>
 <body>
   <a class="skip-link" href="#main">
@@ -84,9 +84,22 @@
           <div class="finish-photo">
             <img id="finish-source" src="rehab-01.webp" width="1200" height="1600" alt="Fratelli · Al Rehab" loading="lazy">
             <canvas id="finish-canvas" role="img" hidden width="1280" height="960"></canvas>
+            <canvas id="finish-reference" width="1280" height="960" hidden aria-hidden="true"></canvas>
+            <div id="finish-split" hidden>
+              <span class="split-left"></span><span class="split-right"></span>
+              <i aria-hidden="true"></i>
+              <input id="finish-divider" dir="ltr" type="range" min="0" max="100" value="50" aria-describedby="split-help">
+            </div>
           </div>
-          <div class="finish-actions"><button id="finish-compare" type="button" disabled></button>
+          <div class="finish-actions">
+            <button id="finish-slide" type="button" aria-pressed="false" disabled></button>
+            <button id="finish-pin" type="button" aria-pressed="false" disabled></button>
+            <button id="finish-compare" type="button" disabled></button>
           <button id="finish-reset" type="button"><span class="lang-ar">استعادة البداية</span><span class="lang-en">Reset finishes</span></button></div>
+          <div id="split-tools" hidden>
+            <small id="split-help"></small>
+            <button id="finish-swap" type="button" hidden></button>
+          </div>
           <p id="finish-error" hidden><span class="lang-ar">تعذر تحميل الصورة. أعد تحميل الصفحة.</span><span class="lang-en">Image unavailable. Reload the page.</span></p>
         </div>
         <div>
@@ -315,7 +328,7 @@
   <script src="script.js?v=20261214-12"></script>
   <script src="showroom.js?v=20261213-12"></script>
   <script src="atelier.js?v=20261213-12"></script>
-  <script src="finish.js?v=20261214-12c"></script>
+  <script src="finish.js?v=20261214-13"></script>
   <script src="studio.js?v=20261214-12"></script>
 </body>
 </html>

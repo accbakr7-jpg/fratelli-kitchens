@@ -43,6 +43,7 @@
   const picker=$("finish-scene");
   function loadScene(next){
     if(next===scene)return;
+    clearComparison();
     scene=next;picker.value=String(next);
     base=null;parts=null;
     ui.disabled=$("finish-compare").disabled=$("finish-apply").disabled=true;
@@ -54,6 +55,63 @@
   }
 
   let pick,attached,compare=false,base,parts,ctx;
+  const split=$("finish-split"),divider=$("finish-divider"),reference=$("finish-reference");
+  const slide=$("finish-slide"),pin=$("finish-pin"),swap=$("finish-swap");
+  let sliding=false,pinned=null;
+  function clearComparison(){
+    sliding=false;
+    pinned=null;
+    divider.value="50";
+  }
+  function positionDivider(){
+    const percent=Number(divider.value);
+    split.style.setProperty("--seam",percent+"%");
+    reference.style.clipPath="inset(0 "+(100-percent)+"% 0 0)";
+    split.querySelector(".split-left").hidden=percent<34;
+    split.querySelector(".split-right").hidden=percent>66;
+    divider.setAttribute("aria-valuetext",percent+"% "+split.querySelector(".split-left").textContent+" / "+(100-percent)+"% "+split.querySelector(".split-right").textContent);
+  }
+  function showComparison(){
+    const active=!!(sliding&&base&&!compare);
+    slide.disabled=pin.disabled=!base;
+    slide.textContent=t(active?"إنهاء المقارنة|Close comparison":"قارن بالسحب|Slide to compare");
+    pin.textContent=t(pinned?"إلغاء التثبيت|Unpin":"ثبّت اختيارك|Pin finish");
+    slide.setAttribute("aria-pressed",String(active));
+    pin.setAttribute("aria-pressed",String(!!pinned));
+    split.hidden=reference.hidden=$("split-tools").hidden=!active;
+    swap.hidden=!pinned;
+    swap.textContent=t("بدّل الاختيارين|Swap finishes");
+    if(!active)return;
+    split.querySelector(".split-left").textContent=t(pinned?"المثبّت|Pinned":"الصورة الأصلية|Original");
+    split.querySelector(".split-right").textContent=t("تصوّرك|Your design");
+    divider.setAttribute("aria-label",t("نسبة ظهور الجانب الأيسر|Left image visibility"));
+    $("split-help").textContent=t(pinned?
+      "غيّر التشطيب وقارن بالسحب. الاختيار الحالي هو اللي بيتضاف للطلب.|Change a finish and drag to compare. The current selection goes into your enquiry.":
+      "اسحب الفاصل أو استخدم الأسهم لمقارنة الصورة بالتصوّر.|Drag the divider or use the arrow keys to compare.");
+    if(!pinned)reference.getContext("2d").putImageData(base,0,0);
+    positionDivider();
+  }
+  divider.oninput=positionDivider;
+  slide.onclick=()=>{
+    if(sliding)clearComparison();
+    else{compare=false;sliding=true;}
+    refresh();
+  };
+  pin.onclick=()=>{
+    compare=false;sliding=true;divider.value="50";
+    if(pinned)pinned=null;
+    else{
+      pinned=pick.slice();
+      reference.getContext("2d").drawImage(canvas,0,0);
+    }
+    refresh();
+  };
+  swap.onclick=()=>{
+    if(!pinned)return;
+    reference.getContext("2d").drawImage(canvas,0,0);
+    [pick,pinned]=[pinned,pick];
+    save();paint();refresh();
+  };
   const summary=$("finish-summary");
   function optionName(i,j){
     return i===4&&j===0&&scene!==2?t("الأصلي|Original"):t(rows[i][1][j][0]);
@@ -89,9 +147,11 @@
     canvas.hidden=compare||!base;
     original.style.visibility=canvas.hidden?"visible":"hidden";
     canvas.setAttribute("aria-label",describe());
+    showComparison();
     sync();
   }
   function restore(){
+    clearComparison();
     const data=preferences.read("finish");
     const valid=Array.isArray(data?.pick)&&data.pick.length===rows.length&&rows.every((row,i)=>Number.isInteger(data.pick[i])&&!!row[1][data.pick[i]]);
     pick=valid?data.pick.slice():initial.slice();
@@ -118,9 +178,9 @@
     ui.append(group);
   });
   picker.onchange=()=>{compare=false;loadScene(Number(picker.value));save();refresh();};
-  $("finish-reset").onclick=()=>{pick=initial.slice();attached=false;compare=false;save();paint();refresh();};
+  $("finish-reset").onclick=()=>{clearComparison();pick=initial.slice();attached=false;compare=false;save();paint();refresh();};
   $("finish-remove").onclick=()=>{attached=false;save();};
-  $("finish-compare").onclick=()=>{compare=!compare;refresh();};
+  $("finish-compare").onclick=()=>{clearComparison();compare=!compare;refresh();};
   $("finish-apply").onclick=()=>{
     projectType.selectedIndex=Array.from(projectType.options).findIndex(o=>o.dataset.key==="kitchens");
     projectType.dispatchEvent(new Event("change",{bubbles:true}));

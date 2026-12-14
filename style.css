@@ -706,3 +706,24 @@ html[dir=rtl] #brands h4 {text-align:right}
 #finish-controls [data-finish^="3-"]:not([data-finish="3-0"]){background:linear-gradient(135deg,transparent 37%,#9a84664a 40%,transparent 42%,transparent 60%,#ece4d3a8 64%,transparent 65%),var(--chip)}
 @media(min-width:901px){.finish-photo{max-width:calc((100vh - 225px)*4/3);margin:auto}.finish-stage{top:99px}}
 @media(max-width:900px){.finish-photo{width:min(100%,44vh);max-height:none}.scene-choice{padding:4px 0}#finish-scene{padding:6px}}
+
+/* Photo and finish share a pixel grid, independent of page direction. */
+#finish-split{direction:ltr;isolation:isolate;overflow:hidden;color:white}
+#finish-split span{position:absolute;top:10px;padding:5px 10px;background:#161412db;font-size:clamp(.72rem,1vw,.93rem);font-weight:600;border-radius:4px}
+.split-left{left:10px}.split-right{right:10px}
+#finish-split i{position:absolute;inset:0 auto 0 var(--seam);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #0006}
+#finish-split i::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#84142a;box-shadow:0 2px 14px #23140d55;font:700 23px Arial}
+#finish-divider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;direction:ltr}
+#finish-split:focus-within{outline:3px solid #fff;outline-offset:-5px}
+.finish-actions{flex-wrap:wrap;justify-content:flex-start;gap:4px 16px;align-items:center}
+.finish-actions #finish-slide{padding:6px 12px;background:#88142a;color:white;border-radius:4px;text-decoration:none;font-weight:600}
+#finish-pin[aria-pressed=true]{font-weight:700}
+#split-tools:not([hidden]){display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;line-height:1.4}
+#finish-swap{flex:none;padding:5px 9px;background:#272422;color:white;font-size:.83rem;border:0;border-radius:4px;cursor:pointer}
+@media(max-width:900px){
+.finish-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 4px;padding-top:3px}
+.finish-actions button,.finish-actions #finish-slide{font-size:.8rem;padding:2px;min-height:34px}
+#split-tools small{font-size:.75rem}
+#finish-split span{font-size:.68rem;padding:3px 5px}
+}
+@media(max-height:700px) and (max-width:900px){.finish-stage{position:static}}

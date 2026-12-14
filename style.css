@@ -751,3 +751,18 @@ html[dir=rtl] #brands h4 {text-align:right}
 @media(max-width:900px){#assistant{grid-template-columns:minmax(0,1fr)}#assistant:has(#guide-result[hidden])::after{display:none}}
 @media(max-width:520px){#guide-form label:has(select){grid-column:1/-1}#guide-form{gap:10px}}
 #assistant .button-primary{background:#971728;color:white;border-color:#971728;cursor:pointer}#assistant .button-primary:hover{background:#741226}#guide-layout{scroll-margin-top:115px}
+
+#visits{scroll-margin-top:94px;background:#22201f;color:white;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-block:45px;align-items:center}
+#visits h2{font-size:clamp(1.5rem,3vw,2.4rem);margin-bottom:15px}
+#visit-track>div{display:flex;margin-block:8px;flex-wrap:wrap}
+#visit-track input{min-width:0;width:100%;flex:1 1 145px;border:0;padding:12px;font:15px monospace}
+#visit-track button,#visit-ticket button,#visit-ticket a{cursor:pointer;background:#8c182a;color:#fff;border:0;padding:10px 16px}
+#visit-track output{display:block;overflow-wrap:anywhere}
+#visit-ticket,#online-visit{padding:18px;border:1px solid #d4c8bf;background:#f8f4ed;min-width:0;overflow-wrap:anywhere;color:#29221b}
+#online-visit label{display:flex;flex-direction:row;align-items:center;gap:10px;margin:14px 0}
+#online-visit input{width:20px;height:20px;flex:none;accent-color:#94172b}
+#online-visit p,#visit-ticket p{margin:8px 0;font-size:.93rem}
+#visit-ticket code{display:block;user-select:all;background:white;padding:12px;margin-bottom:12px}
+#visit-ticket a,#visit-ticket button{display:inline-block;margin:4px}
+#online-visit button{width:100%;white-space:normal}
+@media(max-width:820px){#visits{grid-template-columns:minmax(0,1fr)}}

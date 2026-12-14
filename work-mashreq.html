@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23151515'/%3E%3Cpath d='M9 27 32 12l23 15M15 27v24m34-24v24M15 51h34' fill='none' stroke='%23d5ad50' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 51V35h16v16' fill='none' stroke='%23f7f4eb' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261214-14">
+  <link rel="stylesheet" href="style.css?v=20261214-15">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "url": "https://mmfratelli.com/work-mashreq.html", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "فراتيللي", "item": "https://mmfratelli.com/"}, {"@type": "ListItem", "position": 2, "name": "تأثيث وتجهيز مقر شركة المشرق", "item": "https://mmfratelli.com/work-mashreq.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageGallery", "name": "تأثيث وتجهيز مقر شركة المشرق", "url": "https://mmfratelli.com/work-mashreq.html", "image": ["https://mmfratelli.com/mashreq-01.webp", "https://mmfratelli.com/mashreq-02.webp", "https://mmfratelli.com/mashreq-03.webp", "https://mmfratelli.com/mashreq-04.webp"], "isPartOf": {"@id": "https://mmfratelli.com/#website"}}</script></head>
 <body>
   <a class="skip-link" href="#main">
@@ -213,6 +213,16 @@
       <div class="fit-next"><strong id="fit-status" role="status"></strong><a class="button button-primary" href="#quote"><span class="lang-ar">كمّل طلبك</span><span class="lang-en">Continue to enquiry</span> ↗</a></div>
     </section>
 
+    <section class="visit-entry section" id="visits">
+      <div><h2><span class="lang-ar">حدّد موعد المعاينة</span><span class="lang-en">Plan your site survey</span></h2>
+        <a class="button button-primary" id="visit-start" href="#quote"><span class="lang-ar">اطلب معاينة</span><span class="lang-en">Request a visit</span> ↗</a>
+      </div>
+      <form id="visit-track">
+        <label for="tracking-code"><span class="lang-ar">تابع طلبك برمز المتابعة الخاص</span><span class="lang-en">Track with your private code</span></label>
+        <div><input id="tracking-code" dir="ltr" required autocomplete="off" maxlength="42" placeholder="FR-…"><button><span class="lang-ar">متابعة</span><span class="lang-en">Check status</span></button></div>
+        <output id="visit-status" role="status"></output>
+      </form>
+    </section>
     <section class="quote-section" id="quote">
       <div class="quote-copy reveal">
         <p class="eyebrow"><span></span><span class="lang-ar">ابدأ مشروعك</span><span class="lang-en">Start your project</span></p>
@@ -305,8 +315,23 @@
         </details>
         <label class="form-wide"><span class="lang-ar">الأبعاد التقريبية أو تفاصيل المشروع</span><span class="lang-en">Approximate dimensions or project details</span><textarea id="project-details" name="details" rows="4"></textarea></label>
         <button class="form-wide" id="preview-brief" type="button"><span class="lang-ar">راجع ملخص طلبك واطبعه</span><span class="lang-en">Review and print your brief</span> ↗</button>
+        <div id="online-visit" class="form-wide" hidden>
+          <strong><span class="lang-ar">طلب معاينة إلكتروني</span><span class="lang-en">Online survey request</span></strong>
+          <p><span class="lang-ar">اختر يومًا خلال ٩٠ يومًا بتوقيت القاهرة. الموعد المقترح بانتظار تأكيد الفريق. للتنسيق بدون تاريخ استخدم واتساب.</span><span class="lang-en">Choose a day within 90 days, Cairo time. A team member must confirm it. For an open date use WhatsApp.</span></p>
+          <label><input type="checkbox" id="visit-consent"><span class="lang-ar">أوافق على حفظ بيانات الطلب والتواصل معي لترتيب المعاينة.</span><span class="lang-en">I agree to storage of my enquiry and contact to arrange the visit.</span></label>
+          <button id="book-visit" type="button" class="button button-primary"><span class="lang-ar">سجّل طلب المعاينة</span><span class="lang-en">Request a survey</span></button>
+          <p id="visit-notice" role="status"></p>
+        </div>
         <button class="button button-primary form-wide" type="submit"><span class="lang-ar">أرسل الطلب عبر واتساب</span><span class="lang-en">Send request via WhatsApp</span><b aria-hidden="true">↗</b></button>
       </form>
+      <div id="visit-ticket" class="form-wide" hidden tabindex="-1">
+        <h3><span class="lang-ar">تم تسجيل الطلب</span><span class="lang-en">Request registered</span></h3>
+        <p id="visit-reference"></p>
+        <p><span class="lang-ar">احتفظ برمز المتابعة في مكان خاص. تأكيد الموعد منفصل عن تسجيل الطلب.</span><span class="lang-en">Keep this code private. Registration is separate from confirmation.</span></p>
+        <code id="visit-code" dir="ltr"></code>
+        <button type="button" id="copy-visit"><span class="lang-ar">نسخ الرمز</span><span class="lang-en">Copy code</span></button>
+        <a href="#visits" id="visit-follow"><span class="lang-ar">تابع الحالة</span><span class="lang-en">Track status</span></a>
+      </div>
     </section>
   </main>
 
@@ -366,11 +391,13 @@
     <div class="brief-tools"><button type="button" id="back-brief"><span class="lang-ar">العودة للتعديل</span><span class="lang-en">Back to edit</span></button><button id="print-brief" type="button"><span class="lang-ar">طباعة أو حفظ PDF</span><span class="lang-en">Print or save PDF</span></button></div>
     <article id="brief-paper"></article>
   </dialog>
-  <script src="script.js?v=20261214-14"></script>
+  <script src="script.js?v=20261214-15"></script>
   <script src="showroom.js?v=20261213-12"></script>
   <script src="guide.js?v=20261214-14"></script>
   <script src="atelier.js?v=20261214-14"></script>
   <script src="finish.js?v=20261214-13"></script>
+  <script src="visit-api.js?v=15"></script>
+  <script src="booking.js?v=15"></script>
   <script src="studio.js?v=20261214-12"></script>
 </body>
 </html>

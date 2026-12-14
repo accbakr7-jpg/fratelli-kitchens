@@ -85,3 +85,10 @@ Run python tools/test_split.py and tools/test_finish.py with Playwright to check
 Open /#assistant. Local rules in guide.js use six product categories, 18 priorities, the fit-out level, optional paired dimensions and kitchen wall availability. The 230 and 280 cm cutoffs on the shorter room side are conservative prompts for discussion. They do not validate clearances, openings, services or manufacturing dimensions. The project photo is illustrative and sample details come from atelier.js. No external model, pricing engine or automatic submission is used.
 
 Only adding to the enquiry stores the recommendation inputs locally. The shared level and active project determine what appears in the request. Test using python tools/test_guide.py alongside the existing catalog, work, studio, choices, finishes, split and atelier checks.
+
+### WEB.15 · Site surveys
+Use /#visits to request or track a proposed Cairo-time visit. Keep the private FR code. Retry the same submission without reloading on uncertain delivery. WhatsApp is independent. The owner confirms appointments manually at /visits/ and contacts the customer separately. Use consistent team names for slot conflict detection.
+
+The deployed fratelli-visits function uses backend/visits/index.js with gateway JWT verification off for public actions. Staff actions independently verify Supabase Auth, AAL2, session and private membership. Apply schema.sql once in a new environment. Provision only approved MFA-enabled owner UUIDs in fratelli_visits.managers through trusted SQL. Never ship database credentials or service keys. Removing membership revokes access. To roll back disable the function and revert the site release, retaining the private data. No ERP tables are written.
+
+Run python tools/test_booking.py with Playwright Chromium (optional CHROMIUM_PATH). It intercepts auth and API traffic. Rebuild project pages with python tools/catalog.py after template changes.

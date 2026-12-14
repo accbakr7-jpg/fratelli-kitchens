@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self';connect-src https://eqkvijbqesmxmmuuycrb.supabase.co;object-src 'none';base-uri 'none';form-action 'none'"
+  >
+  <title>إدارة المعاينات | فراتيللي</title>
+  <link rel="stylesheet" href="admin.css?v=15">
+  <header><b>FRATELLI</b><button hidden id="exit">خروج</button></header>
+  <main>
+    <h1>إدارة المعاينات</h1>
+    <p role="status" id="msg"></p>
+    <form id="login">
+      <label>بريد الإدارة<input
+          type="email"
+          autocomplete="username"
+          id="email"
+          dir="ltr"
+          required
+        ></label><label>كلمة المرور<input
+          type="password"
+          id="pass"
+          dir="ltr"
+          autocomplete="current-password"
+          required
+        ></label><button>متابعة</button>
+    </form>
+    <form id="verify" hidden>
+      <label>الرمز من تطبيق المصادقة<input
+          id="otp"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          required
+        ></label><button>تحقق وادخل</button>
+    </form>
+    <section id="board" hidden>
+      <strong id="stats"></strong>
+      <div class="bar">
+        <input
+          type="search"
+          id="query"
+          placeholder="الاسم، الهاتف، المدينة، الفريق أو المرجع"
+          aria-label="بحث"
+        ><select id="filter" aria-label="الحالة">
+          <option value="">كل الحالات</option>
+        </select><input type="date" id="date" aria-label="يوم المعاينة"><button
+          id="reload"
+        >
+          تحديث
+        </button>
+      </div>
+      <p>
+        المواعيد بتوقيت القاهرة. اتصل بالعميل لتأكيد أي تغيير. تظهر الحالة في
+        المتابعة دون إرسال رسالة تلقائية.
+      </p>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <script src="../visit-api.js?v=15"></script>
+  <script src="admin.js?v=15"></script>
+</html>

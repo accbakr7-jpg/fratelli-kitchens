@@ -362,6 +362,7 @@ document.addEventListener("languagechange",displayFit);
 restoreFit();
 function refreshRequest() {
   visit.disabled = visit.hidden = intent.selectedIndex !== 1;
+  document.getElementById("online-visit").hidden=visit.hidden;
   document.getElementById("visit-day").min = new Intl.DateTimeFormat("sv-SE",{
     timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"
   }).format(new Date());

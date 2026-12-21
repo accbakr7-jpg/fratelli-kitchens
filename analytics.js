@@ -1,5 +1,5 @@
 // FRATELLI kitchens — GA4 conversion events (P0, 2026-12-21)
-// Events: whatsapp_click, phone_click, quote_click.
+// Events: whatsapp_click, phone_click, quote_click, maps_click.
 // No personal data is sent: no typed form values, no WhatsApp prefilled text.
 (function () {
   "use strict";
@@ -24,6 +24,10 @@
     if (wa || /whatsapp/i.test(href)) {
       var num = wa ? (wa[1] || wa[2] || "") : "";
       send("whatsapp_click", { market: marketOf(num), link_text: text });
+      return;
+    }
+    if (/google\.com\/maps|maps\.app\.goo\.gl/.test(href)) {
+      send("maps_click", { link_text: text });
       return;
     }
     if (href.indexOf("tel:") === 0) {

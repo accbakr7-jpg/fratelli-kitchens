@@ -9,7 +9,7 @@ The site is static and ready for GitHub Pages. Publish the repository root from 
 ## Contact
 
 - Phone / WhatsApp: +20 100 240 0999
-- Location: Industrial City, Kafr El-Batikh, Damietta, Egypt
+- Location: Industrial City, New Damietta, Egypt
 
 
 ### PLAY & DESIGN V1 · GAME.01–04

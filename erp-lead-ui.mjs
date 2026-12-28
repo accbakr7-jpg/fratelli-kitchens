@@ -17,7 +17,7 @@ export function mountQuoteIntake({collectBrief,currentLanguage,endpoint,form=doc
  const t=(ar,en)=>currentLanguage()==='ar'?ar:en;
  let last=null, attempt=null, busy=false, editedWhileBusy=false, state='';
  function present(){
-  box.hidden=intent.value!=='price';
+  box.hidden=intent.selectedIndex!==0;
   caption.textContent=t('أوافق على حفظ طلب عرض السعر والتواصل معي.','I agree to storage of this quotation request and contact.');
   save.textContent=t('سجّل طلب عرض السعر','Record quotation request');
   follow.textContent=t('تابع عبر واتساب برقم الطلب','Continue on WhatsApp with reference');
@@ -33,14 +33,14 @@ export function mountQuoteIntake({collectBrief,currentLanguage,endpoint,form=doc
  form.addEventListener('input',clearResult);intent.addEventListener('change',clearResult);document.addEventListener('languagechange',present);
  reset.addEventListener('click',()=>{if(busy)return;client.reset();attempt=null;last=null;save.disabled=false;reset.hidden=true;clearResult();});
  save.addEventListener('click',async()=>{
-  if(busy||last||state==='changed'||intent.value!=='price'||!form.reportValidity())return;
+  if(busy||last||state==='changed'||intent.selectedIndex!==0||!form.reportValidity())return;
   if(!check.checked){state='consent';present();check.focus();return;}
   if(!attempt){const selected=type.selectedOptions[0];attempt={brief:collectBrief(),category:selected?.dataset.key||'other',sourcePath:location.pathname};}
   const {brief,category,sourcePath}=attempt;
   busy=true;editedWhileBusy=false;save.disabled=true;state='pending';follow.hidden=true;present();
   try{
    const result=await client.submit(brief,{category,intent:'price',sourcePath,consent:true});
-   if(intent.value!=='price'||editedWhileBusy){last=result;state='saved';reset.hidden=false;return;}
+   if(intent.selectedIndex!==0||editedWhileBusy){last=result;state='saved';reset.hidden=false;return;}
    last=result;state='saved';follow.href=buildWhatsAppLink(brief,result.reference);follow.hidden=false;reset.hidden=false;
   }catch(err){state=err?.message==='request_changed'?'changed':'error';reset.hidden=false;if(editedWhileBusy)state='changed';}
   finally{busy=false;save.disabled=!!last||state==='changed';present();}

@@ -6,13 +6,14 @@ export function mountQuoteIntake({collectBrief,currentLanguage,endpoint,form=doc
  const old=form.querySelector('button[type=submit]');if(!old||!intent||!type)return;
  let keyStore=null;try{keyStore=sessionStorage;}catch{}
  const client=createLeadSubmission({endpoint,keyStore});
- const box=document.createElement('div');box.id='erp-lead-box';box.className='form-wide';box.hidden=true;
+ const box=document.createElement('div');box.id='erp-lead-box';box.className='form-wide';box.hidden=true;box.style.minWidth='0';box.style.maxWidth='100%';box.style.overflowWrap='anywhere';
  const label=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');
- check.type='checkbox';check.id='erp-lead-consent';label.append(check,caption);
+ check.type='checkbox';check.id='erp-lead-consent';label.style.display='flex';label.style.alignItems='center';label.style.flexWrap='wrap';check.style.width='auto';caption.style.minWidth='0';label.append(check,caption);
  const save=document.createElement('button');save.id='erp-lead-save';save.type='button';save.className='button button-secondary';
  const status=document.createElement('p');status.id='erp-lead-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const follow=document.createElement('a');follow.id='erp-lead-whatsapp';follow.className='button button-ghost';follow.target='_blank';follow.rel='noopener noreferrer';follow.hidden=true;
  const reset=document.createElement('button');reset.id='erp-lead-reset';reset.type='button';reset.className='button button-ghost';reset.hidden=true;
+ for(const item of [save,status,follow,reset]){item.style.maxWidth='100%';item.style.minWidth='0';item.style.whiteSpace='normal';item.style.overflowWrap='anywhere';}
  box.append(label,save,status,follow,reset);old.before(box);
  const t=(ar,en)=>currentLanguage()==='ar'?ar:en;
  let last=null, attempt=null, busy=false, editedWhileBusy=false, state='';

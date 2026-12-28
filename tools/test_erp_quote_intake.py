@@ -51,7 +51,7 @@ with sync_playwright() as pw:
             expect(page.locator("#erp-lead-save")).to_be_disabled()
             for width in (360,390,1440):
                 page.set_viewport_size({"width":width,"height":900});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            page.select_option("#intent",value="visit")
+            page.select_option("#intent",index=1)
             expect(page.locator("#erp-lead-box")).to_be_hidden()
             expect(page.locator("#book-visit")).to_be_visible()
             # Original direct WhatsApp still opens only a prefilled draft; stub it, do not send.

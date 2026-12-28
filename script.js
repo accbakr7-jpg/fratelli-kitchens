@@ -466,6 +466,11 @@ document.querySelector("#quote-form").addEventListener("submit", event => {
   window.open(`https://wa.me/201002400999?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 });
 
+// Isolated QA only; no live endpoint is configured. Existing WhatsApp and survey booking are unchanged.
+if (location.hostname === "fratelli.test" && new URLSearchParams(location.search).get("erpLeadQA") === "1") {
+  import("./erp-lead-ui.mjs").then(({mountQuoteIntake})=>mountQuoteIntake({collectBrief,currentLanguage,endpoint:"/api/website/lead"})).catch(()=>{});
+}
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
